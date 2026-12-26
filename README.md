@@ -105,6 +105,18 @@ dotnet run --project Sources/Panda.Server -- --urls http://localhost:5080
 
 Le serveur limite le nombre de requêtes par adresse, en particulier les essais de codes d'invitation.
 
+### L'installer sur un NAS ou un serveur
+
+Avec Docker, pas d'image à construire : l'image officielle `mcr.microsoft.com/dotnet/aspnet:11.0` (x64 et ARM 64 bits) fait tourner le serveur publié, posé à côté de `Sources/Panda.Server/docker-compose.yml`.
+
+```
+dotnet publish Sources/Panda.Server -c Release -o <dossier>/app
+```
+
+Le dossier à déposer contient `docker-compose.yml`, `app` (le serveur publié) et `data` (vide au départ, il recevra la base). Lancer ensuite `docker compose up -d` dans ce dossier, ou créer un projet à partir de ce dossier dans l'outil de conteneurs du NAS.
+
+Le serveur n'écoute que sur `127.0.0.1:5080` de la machine : il faut un proxy inverse en HTTPS devant lui (celui du NAS, nginx, Caddy...) qui transmet vers `http://localhost:5080` et laisse les requêtes ouvertes au moins 60 secondes. Pour mettre à jour : publier de nouveau, remplacer le contenu de `app`, redémarrer le conteneur. La base est dans `data` : c'est le seul dossier à sauvegarder.
+
 ## Ajouter une langue
 
 Une langue, c'est un fichier `Strings.<code>.resx` dans `Sources/Panda.Core/Localization`, les noms du catalogue dans `Sources/Panda.Core/Catalog/catalog.json` et une ligne dans `AppLanguages`. Les tests vérifient que chaque texte et chaque nom existe dans toutes les langues.
