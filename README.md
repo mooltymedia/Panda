@@ -45,6 +45,23 @@ Les réglages sont dans `config.json`, à côté de l'exécutable. Les données 
 | `--Panda:Animations=false` | Coupe les animations |
 | `--Panda:CaptureDirectory=<dossier>` | Enregistre une capture de chaque écran, en clair et en sombre, puis quitte |
 
+## Publier
+
+Le profil `Sources/Panda/Properties/PublishProfiles/Portable.pubxml` publie `Panda.exe` et `e_sqlite3.dll` (le moteur SQLite) dans `Sources\Panda\bin\publish`, pour Windows x64. Il faut .NET 11 sur le PC. Pour publier ailleurs, créer à la racine du dépôt un fichier `Local.props`, ignoré par git :
+
+```xml
+<Project>
+  <PropertyGroup>
+    <PandaPublishDir>D:\Applications\Panda\</PandaPublishDir>
+  </PropertyGroup>
+</Project>
+```
+
+```
+dotnet publish Sources/Panda -p:PublishProfile=Portable
+```
+
+La publication ne remplace que ces deux fichiers : `config.json`, la base, les sauvegardes et les journaux, rangés à côté de l'exécutable, sont conservés.
 ## Ajouter une langue
 
 Une langue, c'est un fichier `Strings.<code>.resx` dans `Sources/Panda.Core/Localization`, les noms du catalogue dans `Sources/Panda.Core/Catalog/catalog.json` et une ligne dans `AppLanguages`. Les tests vérifient que chaque texte et chaque nom existe dans toutes les langues.
