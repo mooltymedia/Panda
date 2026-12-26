@@ -1,6 +1,7 @@
 using System.ComponentModel;
 using System.Globalization;
 using System.IO;
+using System.Net.Http;
 using System.Runtime.InteropServices;
 using System.Windows;
 using System.Windows.Threading;
@@ -17,6 +18,7 @@ using Panda.Core.Household;
 using Panda.Core.Localization;
 using Panda.Core.Sounds;
 using Panda.Core.Stats;
+using Panda.Core.Sync;
 using Panda.Core.Ticks;
 using Panda.Core.ViewModels;
 using Panda.Services;
@@ -100,6 +102,12 @@ public partial class App : Application
         IPandaSettingsStore store = _isCapturing ? new MemorySettingsStore(settings) : new PandaSettingsStore(settings, settingsPath);
         ConfigureServices(builder.Services, settings, paths, store);
 
+        if (HttpSyncServer.ParseAddress(settings.SyncServer) is { } serverAddress)
+        {
+            builder.Services.AddSingleton(_ => new HttpClient { BaseAddress = serverAddress });
+            builder.Services.AddSingleton<ISyncServer, HttpSyncServer>();
+        }
+
         _host = builder.Build();
         await _host.StartAsync();
 
@@ -111,7 +119,11 @@ public partial class App : Application
             await services.GetRequiredService<DemoHousehold>().SeedAsync();
         }
 
+        var sync = services.GetRequiredService<SyncService>();
+        await sync.InitializeAsync();
+
         _main = services.GetRequiredService<MainViewModel>();
+        _main.Sharing.Refresh();
         await _main.InitializeAsync();
         _main.Preferences.PropertyChanged += OnPreferencesChanged;
 
@@ -122,6 +134,12 @@ public partial class App : Application
         {
             await ScreenCapture.RunAsync(window, _main, settings.CaptureDirectory);
             Shutdown();
+        }
+        else if (sync.IsAvailable)
+        {
+            sync.StatusChanged += OnSyncStatusChanged;
+            sync.RemoteChangesApplied += OnRemoteChangesApplied;
+            services.GetRequiredService<SyncRunner>().Start();
         }
     }
 
@@ -143,6 +161,19 @@ public partial class App : Application
         services.AddSingleton<ITickService, TickService>();
         services.AddSingleton<IStatsService, StatsService>();
         services.AddSingleton<ISoundPlayer, WaveSoundPlayer>();
+        services.AddSingleton(provider => new DatabaseBackup(
+            provider.GetRequiredService<ISqliteConnectionFactory>(),
+            paths.BackupsDirectory,
+            provider.GetRequiredService<TimeProvider>()));
+        services.AddSingleton<SyncStore>();
+        services.AddSingleton(provider => new SyncService(
+            provider.GetRequiredService<SyncStore>(),
+            provider.GetService<ISyncServer>(),
+            provider.GetRequiredService<ICatalogSynchronizer>(),
+            provider.GetRequiredService<DatabaseBackup>(),
+            provider.GetRequiredService<TimeProvider>()));
+        services.AddSingleton<SyncRunner>();
+        services.AddSingleton<SharingViewModel>();
         services.AddSingleton<HouseholdSession>();
         services.AddSingleton<DemoHousehold>();
         services.AddSingleton<AppPreferences>();
@@ -207,6 +238,29 @@ public partial class App : Application
         {
             await _main.RefreshAsync();
             ShowWindow();
+        }
+    }
+
+    private void OnSyncStatusChanged(object? sender, EventArgs e) =>
+        Dispatcher.InvokeAsync(() => _main?.Sharing.Refresh());
+
+    private void OnRemoteChangesApplied(object? sender, EventArgs e) =>
+        Dispatcher.InvokeAsync(ReloadAfterRemoteChangesAsync);
+
+    private async Task ReloadAfterRemoteChangesAsync()
+    {
+        if (_main is null)
+        {
+            return;
+        }
+
+        try
+        {
+            await _main.ReloadAsync();
+        }
+        catch (Exception exception)
+        {
+            WriteLog(exception);
         }
     }
 

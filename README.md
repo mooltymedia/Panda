@@ -2,7 +2,7 @@
 
 Le ménage à deux, en points et dans la bonne humeur : chacun coche les tâches qu'il a faites, elles rapportent des points, et la semaine désigne son gagnant.
 
-L'application est en cours de construction. Le dépôt contient le socle et l'application Windows, qui fonctionne sur un seul PC avec deux profils. Le foyer partagé entre plusieurs appareils et les versions mobiles viendront ensuite.
+L'application est en cours de construction. Le dépôt contient le socle, l'application Windows et le petit serveur qui permet de partager un foyer entre plusieurs appareils. Sans serveur, l'application fonctionne sur un seul PC avec deux profils. Les versions mobiles viendront ensuite.
 
 ## Les écrans
 
@@ -11,7 +11,7 @@ L'application est en cours de construction. Le dépôt contient le socle et l'ap
 | Accueil | Le duel de la semaine, les catégories et les tâches : un clic sur une tâche = une croix pour le profil choisi, un clic droit pour ajouter un commentaire |
 | Semaine | Les croix jour par jour, filtrées par profil, avec la possibilité d'en supprimer une |
 | Classement | Les points par semaine, le cumul et qui fait quoi par catégorie |
-| Foyer | Les profils, et les catégories et tâches à masquer, noter ou ajouter |
+| Foyer | Les profils, le partage du foyer avec un autre appareil, et les catégories et tâches à masquer, noter ou ajouter |
 
 Deux petits boutons en bas à gauche ouvrent les Réglages (langue, thème clair ou sombre, sons, animations) et l'À propos (aussi avec F1). Échap les referme.
 
@@ -22,8 +22,10 @@ L'application existe en français, anglais, espagnol, portugais, allemand et ita
 | Dossier | Contenu |
 |---|---|
 | `Sources/Panda.Core` | Catalogue des tâches et textes dans les six langues, base SQLite, profils, tâches, croix, semaines, statistiques et modèles de vue des écrans |
+| `Sources/Panda.Core/Sync` | Le partage du foyer : chiffrement, code d'invitation, file des changements à envoyer, échanges avec le serveur |
 | `Sources/Panda` | L'application Windows (WPF) : fenêtre, écrans, thèmes clair et sombre, mascotte, animations, sons |
-| `Tests/Panda.Tests` | Tests de la logique et des modèles de vue |
+| `Sources/Panda.Server` | Le serveur du foyer partagé (ASP.NET Core, base SQLite) |
+| `Tests/Panda.Tests` | Tests de la logique, des modèles de vue, du serveur et de la synchronisation entre deux appareils |
 
 ## Compiler, tester, lancer
 
@@ -43,6 +45,7 @@ Les réglages sont dans `config.json`, à côté de l'exécutable. Les données 
 | `--Panda:Demo=true` | Remplit un foyer vide avec deux profils de démonstration et quelques semaines de croix |
 | `--Panda:Language=en` | Lance l'application dans cette langue : `fr`, `en`, `es`, `pt`, `de` ou `it` |
 | `--Panda:Animations=false` | Coupe les animations |
+| `--Panda:SyncServer=<adresse>` | Adresse du serveur du foyer partagé (voir plus bas) |
 | `--Panda:CaptureDirectory=<dossier>` | Enregistre une capture de chaque écran, en clair et en sombre, puis quitte |
 
 ## Publier
@@ -62,6 +65,46 @@ dotnet publish Sources/Panda -p:PublishProfile=Portable
 ```
 
 La publication ne remplace que ces deux fichiers : `config.json`, la base, les sauvegardes et les journaux, rangés à côté de l'exécutable, sont conservés.
+
+## Le foyer partagé
+
+Deux appareils peuvent partager le même foyer : les profils, les tâches et les croix se retrouvent des deux côtés en quelques secondes. Chaque appareil garde sa base complète et continue de fonctionner sans connexion ; les changements partent au retour du réseau.
+
+Tant qu'aucun serveur n'est réglé, l'application ne montre rien du partage. Pour l'activer, indiquer l'adresse du serveur dans `config.json` (ou avec `--Panda:SyncServer=`). L'adresse doit être en `https`, sauf pour un serveur local (`http://localhost:...`).
+
+```json
+{
+  "Panda": {
+    "SyncServer": "https://panda.example.org"
+  }
+}
+```
+
+Pour lier deux appareils :
+
+1. Sur le premier, écran Foyer, "Inviter mon ou ma partenaire" : un code de 8 caractères s'affiche, valable 15 minutes.
+2. Sur le second, "J'ai un code d'invitation" (écran de bienvenue ou écran Foyer), saisir le code, puis choisir son profil.
+
+Les deux appareils doivent être ouverts en même temps pendant cette étape. Si le second appareil avait déjà des données, elles sont remplacées par celles du foyer rejoint, après une sauvegarde dans `Sauvegardes`.
+
+### Ce que voit le serveur
+
+Les données sont chiffrées sur l'appareil (AES-GCM) avec une clé que seuls les appareils du foyer possèdent ; le serveur ne range que des paquets chiffrés, un identifiant de foyer et l'empreinte d'un jeton d'accès. La clé passe d'un appareil à l'autre par un échange de clés protégé par le code d'invitation. Quand deux appareils modifient la même chose, la modification la plus récente l'emporte.
+
+### Lancer le serveur
+
+```
+dotnet run --project Sources/Panda.Server -- --urls http://localhost:5080
+```
+
+| Réglage (`appsettings.json`, variable d'environnement ou ligne de commande) | Effet |
+|---|---|
+| `Panda:DataDirectory` | Dossier de la base `panda-server.db` (`data` par défaut) |
+| `Panda:TrustProxy` | `true` derrière un proxy inverse, pour lire l'adresse du client dans `X-Forwarded-For` |
+| `Panda:InviteMinutes` | Durée de validité d'un code d'invitation (15 par défaut) |
+
+Le serveur limite le nombre de requêtes par adresse, en particulier les essais de codes d'invitation.
+
 ## Ajouter une langue
 
 Une langue, c'est un fichier `Strings.<code>.resx` dans `Sources/Panda.Core/Localization`, les noms du catalogue dans `Sources/Panda.Core/Catalog/catalog.json` et une ligne dans `AppLanguages`. Les tests vérifient que chaque texte et chaque nom existe dans toutes les langues.

@@ -17,12 +17,15 @@ public partial class HouseholdViewModel : ObservableObject
     private readonly IChoreRepository _chores;
     private string? _selectedCategoryId;
 
-    public HouseholdViewModel(HouseholdSession session, IMemberRepository members, IChoreRepository chores)
+    public HouseholdViewModel(HouseholdSession session, IMemberRepository members, IChoreRepository chores, SharingViewModel sharing)
     {
+        Sharing = sharing;
         _session = session;
         _members = members;
         _chores = chores;
     }
+
+    public SharingViewModel Sharing { get; }
 
     public ObservableCollection<ProfileDraftViewModel> Members { get; } = [];
 

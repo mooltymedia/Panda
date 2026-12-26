@@ -13,8 +13,9 @@ public partial class WelcomeViewModel : ObservableObject
     private readonly IMemberRepository _members;
     private readonly IChoreRepository _chores;
 
-    public WelcomeViewModel(HouseholdSession session, IMemberRepository members, IChoreRepository chores)
+    public WelcomeViewModel(HouseholdSession session, IMemberRepository members, IChoreRepository chores, SharingViewModel sharing)
     {
+        Sharing = sharing;
         _session = session;
         _members = members;
         _chores = chores;
@@ -27,6 +28,8 @@ public partial class WelcomeViewModel : ObservableObject
     }
 
     public event EventHandler? Completed;
+
+    public SharingViewModel Sharing { get; }
 
     public ProfileDraftViewModel First { get; }
 

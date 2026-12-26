@@ -51,6 +51,9 @@
   <data name="Celebration_Title_Format" xml:space="preserve">
     <value>{0} hat die letzte Woche gewonnen!</value>
   </data>
+  <data name="Common_Cancel" xml:space="preserve">
+    <value>Abbrechen</value>
+  </data>
   <data name="Common_Close" xml:space="preserve">
     <value>Schließen</value>
   </data>
@@ -168,6 +171,51 @@
   <data name="Household_Visible_Tip" xml:space="preserve">
     <value>Ein- oder ausblenden</value>
   </data>
+  <data name="Invite_Done" xml:space="preserve">
+    <value>Geschafft! Ihr teilt jetzt denselben Haushalt.</value>
+  </data>
+  <data name="Invite_Expired" xml:space="preserve">
+    <value>Dieser Code ist abgelaufen. Erstelle eine neue Einladung.</value>
+  </data>
+  <data name="Invite_Expires_Format" xml:space="preserve">
+    <value>Gültig bis {0}. Lass dieses Fenster so lange geöffnet.</value>
+  </data>
+  <data name="Invite_Intro" xml:space="preserve">
+    <value>Öffne Panda auf dem anderen Gerät, wähle "Ich habe einen Einladungscode" und gib diesen Code ein.</value>
+  </data>
+  <data name="Invite_Preparing" xml:space="preserve">
+    <value>Einladung wird vorbereitet…</value>
+  </data>
+  <data name="Invite_Title" xml:space="preserve">
+    <value>Einladung</value>
+  </data>
+  <data name="Invite_Waiting" xml:space="preserve">
+    <value>Warte auf das andere Gerät…</value>
+  </data>
+  <data name="Join_Action" xml:space="preserve">
+    <value>Beitreten</value>
+  </data>
+  <data name="Join_Code" xml:space="preserve">
+    <value>Einladungscode</value>
+  </data>
+  <data name="Join_Error_NoAnswer" xml:space="preserve">
+    <value>Das andere Gerät antwortet nicht. Prüfe, ob die Einladung dort noch angezeigt wird, und versuche es erneut.</value>
+  </data>
+  <data name="Join_Error_Unknown" xml:space="preserve">
+    <value>Dieser Code ist unbekannt oder abgelaufen.</value>
+  </data>
+  <data name="Join_Intro" xml:space="preserve">
+    <value>Gib den Code ein, der auf dem anderen Gerät angezeigt wird.</value>
+  </data>
+  <data name="Join_Replace" xml:space="preserve">
+    <value>Die Profile und abgehakten Aufgaben auf diesem Gerät werden durch die des Haushalts ersetzt, dem du beitrittst. Vorher wird eine Sicherung erstellt.</value>
+  </data>
+  <data name="Join_Title" xml:space="preserve">
+    <value>Einem Haushalt beitreten</value>
+  </data>
+  <data name="Join_Working" xml:space="preserve">
+    <value>Verbindung zum Haushalt…</value>
+  </data>
   <data name="Nav_Home" xml:space="preserve">
     <value>Start</value>
   </data>
@@ -237,6 +285,42 @@
   <data name="Settings_Title" xml:space="preserve">
     <value>Einstellungen</value>
   </data>
+  <data name="Sharing_Error_Failed" xml:space="preserve">
+    <value>Das Teilen hat nicht geklappt. Versuche es gleich noch einmal.</value>
+  </data>
+  <data name="Sharing_Error_Offline" xml:space="preserve">
+    <value>Der Server ist nicht erreichbar. Prüfe deine Verbindung und versuche es erneut.</value>
+  </data>
+  <data name="Sharing_Intro" xml:space="preserve">
+    <value>Nutzt Panda zu zweit, jeder auf seinem Gerät: Abgehakte Aufgaben und Punkte erscheinen auf beiden.</value>
+  </data>
+  <data name="Sharing_Invite" xml:space="preserve">
+    <value>Partner oder Partnerin einladen</value>
+  </data>
+  <data name="Sharing_InviteDevice" xml:space="preserve">
+    <value>Weiteres Gerät einladen</value>
+  </data>
+  <data name="Sharing_Join" xml:space="preserve">
+    <value>Ich habe einen Einladungscode</value>
+  </data>
+  <data name="Sharing_Leave" xml:space="preserve">
+    <value>Teilen beenden</value>
+  </data>
+  <data name="Sharing_Leave_Confirm" xml:space="preserve">
+    <value>Dieses Gerät behält seine Daten, erhält aber keine Änderungen des anderen mehr.</value>
+  </data>
+  <data name="Sharing_Leave_Yes" xml:space="preserve">
+    <value>Beenden</value>
+  </data>
+  <data name="Sharing_Status_Offline" xml:space="preserve">
+    <value>Offline: Deine Änderungen werden gesendet, sobald die Verbindung zurück ist.</value>
+  </data>
+  <data name="Sharing_Status_Synced" xml:space="preserve">
+    <value>Geteilt und aktuell</value>
+  </data>
+  <data name="Sharing_Title" xml:space="preserve">
+    <value>Geteilter Haushalt</value>
+  </data>
   <data name="Startup_Failed_Format" xml:space="preserve">
     <value>Panda konnte nicht gestartet werden: {0}</value>
   </data>
@@ -305,5 +389,11 @@
   </data>
   <data name="Welcome_Title" xml:space="preserve">
     <value>Willkommen bei Panda</value>
+  </data>
+  <data name="Who_Intro" xml:space="preserve">
+    <value>Wähle dein Profil auf diesem Gerät.</value>
+  </data>
+  <data name="Who_Title" xml:space="preserve">
+    <value>Wer bist du?</value>
   </data>
 </root>

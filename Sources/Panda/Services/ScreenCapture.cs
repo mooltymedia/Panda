@@ -1,5 +1,6 @@
 using System.Diagnostics;
 using System.IO;
+using Panda.Core.Localization;
 using Panda.Core.ViewModels;
 
 namespace Panda.Services;
@@ -61,6 +62,11 @@ public static class ScreenCapture
             await main.NavigateCommand.ExecuteAsync(AppScreen.Household);
             await SaveAsync(window, directory, "Foyer", theme);
 
+            if (main.Sharing.IsAvailable)
+            {
+                await SaveSharingAsync(window, main, directory, theme);
+            }
+
             main.OpenSettingsCommand.Execute(null);
             await SaveAsync(window, directory, "Réglages", theme);
 
@@ -68,6 +74,37 @@ public static class ScreenCapture
             await SaveAsync(window, directory, "À propos", theme);
             main.ClosePanelCommand.Execute(null);
         }
+    }
+
+    private static async Task SaveSharingAsync(MainWindow window, MainViewModel main, string directory, string theme)
+    {
+        var sharing = main.Sharing;
+
+        sharing.InviteCode = "K7PM-2XQ9";
+        sharing.InviteMessage = Strings.Invite_Waiting;
+        sharing.InviteHint = TextFormat.Fill(Strings.Invite_Expires_Format, TextFormat.Time(new DateTimeOffset(2026, 12, 26, 18, 45, 0, TimeSpan.Zero)));
+        sharing.IsInviteVisible = true;
+        await SaveAsync(window, directory, "Invitation", theme);
+        sharing.CloseCommand.Execute(null);
+
+        sharing.JoinCode = "K7PM-2X";
+        sharing.WillReplace = true;
+        sharing.IsJoinVisible = true;
+        await SaveAsync(window, directory, "Rejoindre", theme);
+        sharing.CloseCommand.Execute(null);
+
+        sharing.Profiles.Clear();
+        foreach (var player in new[] { main.Home.Left, main.Home.Right })
+        {
+            if (player is not null)
+            {
+                sharing.Profiles.Add(player);
+            }
+        }
+
+        sharing.IsWhoVisible = true;
+        await SaveAsync(window, directory, "Qui es-tu", theme);
+        sharing.CloseCommand.Execute(null);
     }
 
     private static Task SaveAsync(MainWindow window, string directory, string screen, string theme) =>

@@ -51,6 +51,9 @@
   <data name="Celebration_Title_Format" xml:space="preserve">
     <value>{0} won last week!</value>
   </data>
+  <data name="Common_Cancel" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
   <data name="Common_Close" xml:space="preserve">
     <value>Close</value>
   </data>
@@ -168,6 +171,51 @@
   <data name="Household_Visible_Tip" xml:space="preserve">
     <value>Show or hide</value>
   </data>
+  <data name="Invite_Done" xml:space="preserve">
+    <value>Done! You now share the same household.</value>
+  </data>
+  <data name="Invite_Expired" xml:space="preserve">
+    <value>This code has expired. Create a new invitation.</value>
+  </data>
+  <data name="Invite_Expires_Format" xml:space="preserve">
+    <value>Valid until {0}. Keep this panel open in the meantime.</value>
+  </data>
+  <data name="Invite_Intro" xml:space="preserve">
+    <value>On the other device, open Panda, choose "I have an invitation code" and enter this code.</value>
+  </data>
+  <data name="Invite_Preparing" xml:space="preserve">
+    <value>Preparing the invitation…</value>
+  </data>
+  <data name="Invite_Title" xml:space="preserve">
+    <value>Invitation</value>
+  </data>
+  <data name="Invite_Waiting" xml:space="preserve">
+    <value>Waiting for the other device…</value>
+  </data>
+  <data name="Join_Action" xml:space="preserve">
+    <value>Join</value>
+  </data>
+  <data name="Join_Code" xml:space="preserve">
+    <value>Invitation code</value>
+  </data>
+  <data name="Join_Error_NoAnswer" xml:space="preserve">
+    <value>The other device isn't answering. Check that the invitation is still shown there, then try again.</value>
+  </data>
+  <data name="Join_Error_Unknown" xml:space="preserve">
+    <value>This code isn't recognised or has expired.</value>
+  </data>
+  <data name="Join_Intro" xml:space="preserve">
+    <value>Enter the code shown on the other device.</value>
+  </data>
+  <data name="Join_Replace" xml:space="preserve">
+    <value>The profiles and ticked chores on this device will be replaced by those of the household you join. A backup is made first.</value>
+  </data>
+  <data name="Join_Title" xml:space="preserve">
+    <value>Join a household</value>
+  </data>
+  <data name="Join_Working" xml:space="preserve">
+    <value>Connecting to the household…</value>
+  </data>
   <data name="Nav_Home" xml:space="preserve">
     <value>Home</value>
   </data>
@@ -237,6 +285,42 @@
   <data name="Settings_Title" xml:space="preserve">
     <value>Settings</value>
   </data>
+  <data name="Sharing_Error_Failed" xml:space="preserve">
+    <value>Sharing didn't work. Try again in a moment.</value>
+  </data>
+  <data name="Sharing_Error_Offline" xml:space="preserve">
+    <value>Can't reach the server. Check your connection and try again.</value>
+  </data>
+  <data name="Sharing_Intro" xml:space="preserve">
+    <value>Use Panda together, each on your own device: ticked chores and points show up on both.</value>
+  </data>
+  <data name="Sharing_Invite" xml:space="preserve">
+    <value>Invite my partner</value>
+  </data>
+  <data name="Sharing_InviteDevice" xml:space="preserve">
+    <value>Invite another device</value>
+  </data>
+  <data name="Sharing_Join" xml:space="preserve">
+    <value>I have an invitation code</value>
+  </data>
+  <data name="Sharing_Leave" xml:space="preserve">
+    <value>Stop sharing</value>
+  </data>
+  <data name="Sharing_Leave_Confirm" xml:space="preserve">
+    <value>This device keeps its data but will no longer receive changes from the other one.</value>
+  </data>
+  <data name="Sharing_Leave_Yes" xml:space="preserve">
+    <value>Stop</value>
+  </data>
+  <data name="Sharing_Status_Offline" xml:space="preserve">
+    <value>Offline: your changes will be sent when the connection is back.</value>
+  </data>
+  <data name="Sharing_Status_Synced" xml:space="preserve">
+    <value>Shared and up to date</value>
+  </data>
+  <data name="Sharing_Title" xml:space="preserve">
+    <value>Shared household</value>
+  </data>
   <data name="Startup_Failed_Format" xml:space="preserve">
     <value>Panda could not start: {0}</value>
   </data>
@@ -305,5 +389,11 @@
   </data>
   <data name="Welcome_Title" xml:space="preserve">
     <value>Welcome to Panda</value>
+  </data>
+  <data name="Who_Intro" xml:space="preserve">
+    <value>Choose your profile on this device.</value>
+  </data>
+  <data name="Who_Title" xml:space="preserve">
+    <value>Who are you?</value>
   </data>
 </root>

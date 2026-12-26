@@ -6,6 +6,9 @@
 # Local settings
 Local.props
 
+# Panda server data
+Sources/Panda.Server/data/
+
 # dotenv files
 .env
 

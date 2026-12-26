@@ -1,0 +1,278 @@
+using System.Collections.ObjectModel;
+using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
+using Panda.Core.Household;
+using Panda.Core.Localization;
+using Panda.Core.Sync;
+
+namespace Panda.Core.ViewModels;
+
+public partial class SharingViewModel : ObservableObject, IDisposable
+{
+    private readonly SyncService _sync;
+    private readonly HouseholdSession _session;
+    private readonly TimeProvider _timeProvider;
+    private CancellationTokenSource? _inviteCancellation;
+
+    public SharingViewModel(SyncService sync, HouseholdSession session, TimeProvider timeProvider)
+    {
+        _sync = sync;
+        _session = session;
+        _timeProvider = timeProvider;
+        Refresh();
+    }
+
+    public event EventHandler? HouseholdChanged;
+
+    public ObservableCollection<PlayerViewModel> Profiles { get; } = [];
+
+    public bool IsAvailable => _sync.IsAvailable;
+
+    public bool IsPanelOpen => IsInviteVisible || IsJoinVisible || IsWhoVisible;
+
+    [ObservableProperty]
+    public partial bool IsLinked { get; set; }
+
+    [ObservableProperty]
+    public partial bool IsOffline { get; set; }
+
+    [ObservableProperty]
+    public partial string Status { get; set; } = string.Empty;
+
+    [ObservableProperty]
+    public partial bool IsLeaveAsked { get; set; }
+
+    [ObservableProperty]
+    public partial bool IsInviteVisible { get; set; }
+
+    [ObservableProperty]
+    public partial string InviteCode { get; set; } = string.Empty;
+
+    [ObservableProperty]
+    public partial string InviteHint { get; set; } = string.Empty;
+
+    [ObservableProperty]
+    public partial string InviteMessage { get; set; } = string.Empty;
+
+    [ObservableProperty]
+    public partial bool IsInviteDone { get; set; }
+
+    [ObservableProperty]
+    public partial bool IsJoinVisible { get; set; }
+
+    [ObservableProperty]
+    [NotifyCanExecuteChangedFor(nameof(JoinCommand))]
+    public partial string JoinCode { get; set; } = string.Empty;
+
+    [ObservableProperty]
+    public partial string JoinError { get; set; } = string.Empty;
+
+    [ObservableProperty]
+    [NotifyCanExecuteChangedFor(nameof(JoinCommand))]
+    public partial bool IsJoining { get; set; }
+
+    [ObservableProperty]
+    public partial bool WillReplace { get; set; }
+
+    [ObservableProperty]
+    public partial bool IsWhoVisible { get; set; }
+
+    private bool CanJoin => !IsJoining && Sync.InviteCode.Normalize(JoinCode) is not null;
+
+    public void Refresh()
+    {
+        IsLinked = _sync.IsLinked;
+        IsOffline = IsLinked && _sync.IsOffline;
+        Status = !IsLinked ? string.Empty : IsOffline ? Strings.Sharing_Status_Offline : Strings.Sharing_Status_Synced;
+
+        if (!IsLinked)
+        {
+            IsLeaveAsked = false;
+        }
+    }
+
+    public void Dispose()
+    {
+        CancelInvitation();
+        GC.SuppressFinalize(this);
+    }
+
+    private static string Describe(SyncServerException exception) =>
+        exception.Failure is SyncFailure.Offline or SyncFailure.Busy ? Strings.Sharing_Error_Offline : Strings.Sharing_Error_Failed;
+
+    [RelayCommand(AllowConcurrentExecutions = true)]
+    private async Task InviteAsync()
+    {
+        if (!IsAvailable)
+        {
+            return;
+        }
+
+        CancelInvitation();
+        var cancellation = new CancellationTokenSource();
+        _inviteCancellation = cancellation;
+
+        IsLeaveAsked = false;
+        IsJoinVisible = false;
+        IsWhoVisible = false;
+        IsInviteDone = false;
+        InviteCode = string.Empty;
+        InviteHint = string.Empty;
+        InviteMessage = Strings.Invite_Preparing;
+        IsInviteVisible = true;
+
+        try
+        {
+            using var invitation = await _sync.InviteAsync(cancellation.Token);
+            Refresh();
+
+            var expiresAt = TimeZoneInfo.ConvertTime(invitation.ExpiresAt, _timeProvider.LocalTimeZone);
+            InviteCode = invitation.DisplayCode;
+            InviteHint = TextFormat.Fill(Strings.Invite_Expires_Format, TextFormat.Time(expiresAt));
+            InviteMessage = Strings.Invite_Waiting;
+
+            var hasJoined = await _sync.WaitForGuestAsync(invitation, cancellation.Token);
+
+            IsInviteDone = hasJoined;
+            InviteHint = string.Empty;
+            InviteMessage = hasJoined ? Strings.Invite_Done : Strings.Invite_Expired;
+            if (!hasJoined)
+            {
+                InviteCode = string.Empty;
+            }
+        }
+        catch (OperationCanceledException)
+        {
+            return;
+        }
+        catch (SyncServerException exception)
+        {
+            InviteCode = string.Empty;
+            InviteHint = string.Empty;
+            InviteMessage = Describe(exception);
+        }
+        finally
+        {
+            if (ReferenceEquals(_inviteCancellation, cancellation))
+            {
+                _inviteCancellation = null;
+            }
+
+            cancellation.Dispose();
+        }
+    }
+
+    [RelayCommand]
+    private async Task OpenJoinAsync()
+    {
+        if (!IsAvailable)
+        {
+            return;
+        }
+
+        CancelInvitation();
+        IsInviteVisible = false;
+        IsWhoVisible = false;
+        IsLeaveAsked = false;
+        JoinCode = string.Empty;
+        JoinError = string.Empty;
+        WillReplace = await _sync.HasLocalHouseholdAsync();
+        IsJoinVisible = true;
+    }
+
+    [RelayCommand(CanExecute = nameof(CanJoin))]
+    private async Task JoinAsync()
+    {
+        IsJoining = true;
+        JoinError = string.Empty;
+
+        try
+        {
+            var outcome = await _sync.JoinAsync(JoinCode);
+            if (outcome != JoinOutcome.Joined)
+            {
+                JoinError = outcome switch
+                {
+                    JoinOutcome.UnknownCode => Strings.Join_Error_Unknown,
+                    JoinOutcome.NoAnswer => Strings.Join_Error_NoAnswer,
+                    JoinOutcome.Offline => Strings.Sharing_Error_Offline,
+                    _ => Strings.Sharing_Error_Failed,
+                };
+                return;
+            }
+
+            await _session.ReloadAsync();
+            Refresh();
+
+            Profiles.Clear();
+            foreach (var member in _session.Members)
+            {
+                Profiles.Add(new PlayerViewModel(member));
+            }
+
+            IsJoinVisible = false;
+            IsWhoVisible = Profiles.Count > 1;
+            HouseholdChanged?.Invoke(this, EventArgs.Empty);
+        }
+        finally
+        {
+            IsJoining = false;
+        }
+    }
+
+    [RelayCommand]
+    private void Choose(PlayerViewModel? profile)
+    {
+        if (profile is null)
+        {
+            return;
+        }
+
+        _session.SetActive(profile.MemberId);
+        IsWhoVisible = false;
+        HouseholdChanged?.Invoke(this, EventArgs.Empty);
+    }
+
+    [RelayCommand]
+    private void AskLeave() => IsLeaveAsked = true;
+
+    [RelayCommand]
+    private void CancelLeave() => IsLeaveAsked = false;
+
+    [RelayCommand]
+    private async Task LeaveAsync()
+    {
+        CancelInvitation();
+        await _sync.LeaveAsync();
+        Refresh();
+    }
+
+    [RelayCommand]
+    private void Close()
+    {
+        if (IsJoining)
+        {
+            return;
+        }
+
+        CancelInvitation();
+        IsInviteVisible = false;
+        IsJoinVisible = false;
+        IsWhoVisible = false;
+    }
+
+    private void CancelInvitation()
+    {
+        var cancellation = _inviteCancellation;
+        _inviteCancellation = null;
+
+        try
+        {
+            cancellation?.Cancel();
+        }
+        catch (ObjectDisposedException)
+        {
+            return;
+        }
+    }
+}

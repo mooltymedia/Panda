@@ -21,7 +21,7 @@ public sealed class DatabaseMigratorTests : IDisposable
     }
 
     [Fact]
-    public async Task MigrateAsync_OnNewDatabase_CreatesTheFourTables()
+    public async Task MigrateAsync_OnNewDatabase_CreatesTheTables()
     {
         var migrator = CreateMigrator();
 
@@ -31,8 +31,39 @@ public sealed class DatabaseMigratorTests : IDisposable
         Assert.Null(result.BackupPath);
         Assert.Equal(migrator.LatestVersion, await _database.ExecuteScalarAsync("PRAGMA user_version;"));
         Assert.Equal(
-            ["categories", "chores", "members", "ticks"],
-            await _database.QueryStringsAsync("SELECT name FROM sqlite_schema WHERE type = 'table' ORDER BY name;"));
+            ["categories", "chores", "members", "sync_outbox", "sync_state", "ticks"],
+            await _database.QueryStringsAsync(
+                "SELECT name FROM sqlite_schema WHERE type = 'table' AND name NOT LIKE 'sqlite_%' ORDER BY name;"));
+    }
+
+    [Fact]
+    public async Task MigrateAsync_FromTheFirstVersion_AddsSyncAfterABackup()
+    {
+        var first = DatabaseMigration.LoadEmbedded().Single(migration => migration.Version == 1);
+        await _database.ExecuteAsync(first.Sql);
+        await _database.ExecuteAsync("PRAGMA user_version = 1;");
+        await _database.ExecuteAsync(
+            $"INSERT INTO members (id, name, color, position, created_at, updated_at) VALUES ('m1', 'Léa', 'bamboo', 1, '{Now}', '{Now}');");
+
+        var result = await CreateMigrator().MigrateAsync(TestContext.Current.CancellationToken);
+        await _database.ExecuteAsync($"UPDATE members SET name = 'Léa B.', updated_at = '{Now}' WHERE id = 'm1';");
+
+        Assert.True(result.WasUpgraded);
+        Assert.True(File.Exists(result.BackupPath));
+        Assert.Equal(["Léa B."], await _database.QueryStringsAsync("SELECT name FROM members;"));
+        Assert.Equal(1, await _database.ExecuteScalarAsync("SELECT COUNT(*) FROM sync_state WHERE household_id IS NULL AND length(device_id) = 32;"));
+        Assert.Equal(0, await _database.ExecuteScalarAsync("SELECT COUNT(*) FROM sync_outbox;"));
+    }
+
+    [Fact]
+    public async Task Schema_KeepsASingleSyncState()
+    {
+        await CreateMigrator().MigrateAsync(TestContext.Current.CancellationToken);
+
+        await Assert.ThrowsAsync<SqliteException>(() => _database.ExecuteAsync(
+            "INSERT INTO sync_state (id, device_id) VALUES (2, 'x');"));
+        await Assert.ThrowsAsync<SqliteException>(() => _database.ExecuteAsync(
+            "UPDATE sync_state SET household_id = 'x' WHERE id = 1;"));
     }
 
     [Fact]

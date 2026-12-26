@@ -1,0 +1,223 @@
+using Panda.Core.Household;
+using Panda.Core.Localization;
+using Panda.Core.Sync;
+using Panda.Tests.Sync;
+
+namespace Panda.Tests.ViewModels;
+
+[Collection(TestApp.Collection)]
+public sealed class SharingViewModelTests
+{
+    [Fact]
+    public async Task WithoutAServer_NothingIsOffered()
+    {
+        using var app = await TestApp.CreateAsync();
+
+        await app.Sharing.InviteCommand.ExecuteAsync(null);
+        await app.Sharing.OpenJoinCommand.ExecuteAsync(null);
+
+        Assert.False(app.Sharing.IsAvailable);
+        Assert.False(app.Sharing.IsLinked);
+        Assert.False(app.Sharing.IsPanelOpen);
+        Assert.Equal(string.Empty, app.Sharing.Status);
+    }
+
+    [Fact]
+    public async Task Invite_ShowsACodeThenCelebrates()
+    {
+        await using var server = await LocalServer.StartAsync();
+        using var app = await TestApp.CreateAsync(server: server.CreateClient());
+        using var guest = await SyncedDevice.CreateAsync(server.CreateClient());
+
+        var inviting = app.Sharing.InviteCommand.ExecuteAsync(null);
+        await TestApp.WaitForAsync(() => app.Sharing.InviteCode.Length > 0);
+
+        Assert.True(app.Sharing.IsInviteVisible);
+        Assert.True(app.Sharing.IsLinked);
+        Assert.Equal(Strings.Sharing_Status_Synced, app.Sharing.Status);
+        Assert.Matches("^[A-Z2-9]{4}-[A-Z2-9]{4}$", app.Sharing.InviteCode);
+        Assert.Equal(Strings.Invite_Waiting, app.Sharing.InviteMessage);
+        Assert.Contains("10:15", app.Sharing.InviteHint, StringComparison.Ordinal);
+        Assert.False(app.Sharing.IsInviteDone);
+
+        var outcome = await guest.Service.JoinAsync(app.Sharing.InviteCode, TestContext.Current.CancellationToken);
+        await inviting;
+
+        Assert.Equal(JoinOutcome.Joined, outcome);
+        Assert.True(app.Sharing.IsInviteDone);
+        Assert.Equal(Strings.Invite_Done, app.Sharing.InviteMessage);
+        Assert.Equal(["Léa", "Tom"], await guest.NamesAsync());
+
+        app.Main.ClosePanelCommand.Execute(null);
+        Assert.False(app.Sharing.IsPanelOpen);
+    }
+
+    [Fact]
+    public async Task Invite_Closed_StopsWaiting()
+    {
+        await using var server = await LocalServer.StartAsync();
+        using var app = await TestApp.CreateAsync(server: server.CreateClient());
+
+        var inviting = app.Sharing.InviteCommand.ExecuteAsync(null);
+        await TestApp.WaitForAsync(() => app.Sharing.InviteCode.Length > 0);
+        app.Sharing.CloseCommand.Execute(null);
+        await inviting.WaitAsync(TimeSpan.FromSeconds(10), TestContext.Current.CancellationToken);
+
+        Assert.False(app.Sharing.IsInviteVisible);
+        Assert.False(app.Sharing.IsInviteDone);
+        Assert.True(app.Sharing.IsLinked);
+    }
+
+    [Fact]
+    public async Task Invite_WithoutConnection_SaysSo()
+    {
+        await using var server = await LocalServer.StartAsync();
+        using var app = await TestApp.CreateAsync(server: server.CreateClient());
+        await server.StopAsync();
+
+        await app.Sharing.InviteCommand.ExecuteAsync(null);
+
+        Assert.True(app.Sharing.IsInviteVisible);
+        Assert.Equal(string.Empty, app.Sharing.InviteCode);
+        Assert.Equal(Strings.Sharing_Error_Offline, app.Sharing.InviteMessage);
+        Assert.False(app.Sharing.IsLinked);
+    }
+
+    [Fact]
+    public async Task Join_FromTheWelcomeScreen_OpensTheSharedHousehold()
+    {
+        await using var server = await LocalServer.StartAsync();
+        using var host = await SyncedDevice.CreateAsync(server.CreateClient());
+        using var app = await TestApp.CreateAsync(withMembers: false, server: server.CreateClient());
+        var cancellationToken = TestContext.Current.CancellationToken;
+        var lea = await host.Household.Members.AddAsync("Léa", MemberColors.Bamboo, cancellationToken);
+        var tom = await host.Household.Members.AddAsync("Tom", MemberColors.Mandarin, cancellationToken);
+        await host.Household.TickOnAsync(lea, (await host.Household.Database.QueryStringsAsync("SELECT id FROM chores ORDER BY id LIMIT 1;"))[0], TestHousehold.Monday);
+        await app.Main.InitializeAsync(cancellationToken);
+        Assert.True(app.Main.IsWelcomeVisible);
+
+        await app.Sharing.OpenJoinCommand.ExecuteAsync(null);
+        Assert.True(app.Sharing.IsJoinVisible);
+        Assert.False(app.Sharing.WillReplace);
+        Assert.False(app.Sharing.JoinCommand.CanExecute(null));
+
+        using var invitation = await host.Service.InviteAsync(cancellationToken);
+        var waiting = host.Service.WaitForGuestAsync(invitation, cancellationToken);
+        app.Sharing.JoinCode = invitation.DisplayCode.ToLowerInvariant();
+        Assert.True(app.Sharing.JoinCommand.CanExecute(null));
+        await app.Sharing.JoinCommand.ExecuteAsync(null);
+
+        Assert.True(await waiting);
+        Assert.Equal(string.Empty, app.Sharing.JoinError);
+        Assert.False(app.Sharing.IsJoinVisible);
+        Assert.True(app.Sharing.IsWhoVisible);
+        Assert.True(app.Sharing.IsLinked);
+        Assert.Equal(["Léa", "Tom"], app.Sharing.Profiles.Select(profile => profile.Name));
+        await TestApp.WaitForAsync(() => !app.Main.IsWelcomeVisible);
+        await TestApp.WaitForAsync(() => app.Home.Left is not null && app.Home.Right is not null);
+        Assert.Equal(1, app.Home.Left!.Points + app.Home.Right!.Points > 0 ? 1 : 0);
+
+        app.Sharing.ChooseCommand.Execute(app.Sharing.Profiles[1]);
+
+        Assert.False(app.Sharing.IsPanelOpen);
+        Assert.Equal(tom.Id, app.Session.ActiveMemberId);
+        Assert.Equal(tom.Id, app.Store.Settings.ActiveMemberId);
+    }
+
+    [Fact]
+    public async Task Join_WithAWrongCode_ExplainsAndStaysOpen()
+    {
+        await using var server = await LocalServer.StartAsync();
+        using var app = await TestApp.CreateAsync(server: server.CreateClient());
+
+        await app.Sharing.OpenJoinCommand.ExecuteAsync(null);
+        Assert.True(app.Sharing.WillReplace);
+
+        app.Sharing.JoinCode = "AAAA-AAA";
+        Assert.False(app.Sharing.JoinCommand.CanExecute(null));
+
+        app.Sharing.JoinCode = "AAAA-AAAA";
+        await app.Sharing.JoinCommand.ExecuteAsync(null);
+
+        Assert.Equal(Strings.Join_Error_Unknown, app.Sharing.JoinError);
+        Assert.True(app.Sharing.IsJoinVisible);
+        Assert.False(app.Sharing.IsJoining);
+        Assert.False(app.Sharing.IsLinked);
+        Assert.Equal(2, app.Session.Members.Count);
+
+        app.Main.ClosePanelCommand.Execute(null);
+        Assert.False(app.Sharing.IsJoinVisible);
+    }
+
+    [Fact]
+    public async Task Leave_AsksFirst()
+    {
+        await using var server = await LocalServer.StartAsync();
+        using var app = await TestApp.CreateAsync(server: server.CreateClient());
+        await app.Sync.ShareAsync(TestContext.Current.CancellationToken);
+        app.Sharing.Refresh();
+        Assert.True(app.Sharing.IsLinked);
+
+        app.Sharing.AskLeaveCommand.Execute(null);
+        Assert.True(app.Sharing.IsLeaveAsked);
+        app.Sharing.CancelLeaveCommand.Execute(null);
+        Assert.False(app.Sharing.IsLeaveAsked);
+        Assert.True(app.Sharing.IsLinked);
+
+        app.Sharing.AskLeaveCommand.Execute(null);
+        await app.Sharing.LeaveCommand.ExecuteAsync(null);
+
+        Assert.False(app.Sharing.IsLinked);
+        Assert.False(app.Sharing.IsLeaveAsked);
+        Assert.Equal(string.Empty, app.Sharing.Status);
+        Assert.Equal(2, app.Session.Members.Count);
+    }
+
+    [Fact]
+    public async Task ChangesFromTheOtherDevice_ShowAfterAReload()
+    {
+        await using var server = await LocalServer.StartAsync();
+        using var app = await TestApp.CreateAsync(server: server.CreateClient());
+        using var guest = await SyncedDevice.CreateAsync(server.CreateClient());
+        var cancellationToken = TestContext.Current.CancellationToken;
+        await app.Main.InitializeAsync(cancellationToken);
+        using (var invitation = await app.Sync.InviteAsync(cancellationToken))
+        {
+            var waiting = app.Sync.WaitForGuestAsync(invitation, cancellationToken);
+            Assert.Equal(JoinOutcome.Joined, await guest.Service.JoinAsync(invitation.Code, cancellationToken));
+            Assert.True(await waiting);
+        }
+
+        var chore = (await guest.Household.Database.QueryStringsAsync("SELECT id FROM chores WHERE is_hidden = 0 ORDER BY id LIMIT 1;"))[0];
+        await guest.Household.TickOnAsync(app.Tom, chore, TestHousehold.Monday);
+        guest.Household.Clock.Set(new DateTimeOffset(2026, 12, 23, 12, 0, 0, TimeSpan.Zero));
+        await guest.Household.Members.UpdateAsync(app.Tom.Id, "Thomas", MemberColors.Lagoon, cancellationToken);
+        await guest.SyncAsync();
+
+        Assert.True(await app.Sync.PullAsync(0, cancellationToken) > 0);
+        await app.Main.ReloadAsync(cancellationToken);
+
+        var tom = new[] { app.Home.Left, app.Home.Right }.Single(player => player?.MemberId == app.Tom.Id)!;
+        Assert.Equal("Thomas", tom.Name);
+        Assert.True(tom.Points > 0);
+    }
+
+    [Fact]
+    public async Task Offline_IsShownInTheStatus()
+    {
+        await using var server = await LocalServer.StartAsync();
+        using var app = await TestApp.CreateAsync(server: server.CreateClient());
+        var cancellationToken = TestContext.Current.CancellationToken;
+        await app.Sync.ShareAsync(cancellationToken);
+        await server.StopAsync();
+        using var runner = new SyncRunner(app.Sync);
+
+        runner.Start();
+        await TestApp.WaitForAsync(() => app.Sync.IsOffline);
+        app.Sharing.Refresh();
+
+        Assert.True(runner.IsRunning);
+        Assert.True(app.Sharing.IsOffline);
+        Assert.Equal(Strings.Sharing_Status_Offline, app.Sharing.Status);
+    }
+}

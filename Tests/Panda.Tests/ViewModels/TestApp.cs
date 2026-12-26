@@ -2,7 +2,10 @@ using Panda.Core.Chores;
 using Panda.Core.Configuration;
 using Panda.Core.Household;
 using Panda.Core.Localization;
+using Panda.Core.Catalog;
+using Panda.Core.Data;
 using Panda.Core.Sounds;
+using Panda.Core.Sync;
 using Panda.Core.ViewModels;
 
 namespace Panda.Tests.ViewModels;
@@ -11,7 +14,7 @@ internal sealed class TestApp : IDisposable
 {
     public const string Collection = "Textes";
 
-    private TestApp(TestHousehold household)
+    private TestApp(TestHousehold household, ISyncServer? server)
     {
         Household = household;
         Store = new RecordingSettingsStore();
@@ -21,14 +24,21 @@ internal sealed class TestApp : IDisposable
         Home = new HomeViewModel(Session, household.Chores, household.Ticks, household.Stats, Store, Sounds, household.Clock);
         Week = new WeekViewModel(Session, household.Chores, household.Ticks, household.Stats, household.Clock);
         Ranking = new RankingViewModel(Session, household.Chores, household.Stats, household.Clock);
-        Settings = new HouseholdViewModel(Session, household.Members, household.Chores);
-        Welcome = new WelcomeViewModel(Session, household.Members, household.Chores);
+        Sync = new SyncService(
+            new SyncStore(household.Database.ConnectionFactory, household.Clock),
+            server,
+            new CatalogSynchronizer(household.Database.ConnectionFactory, ChoreCatalog.Embedded, household.Clock),
+            new DatabaseBackup(household.Database.ConnectionFactory, household.Database.BackupsDirectory, household.Clock),
+            household.Clock);
+        Sharing = new SharingViewModel(Sync, Session, household.Clock);
+        Settings = new HouseholdViewModel(Session, household.Members, household.Chores, Sharing);
+        Welcome = new WelcomeViewModel(Session, household.Members, household.Chores, Sharing);
         Launcher = new RecordingLauncher();
         About = new AboutViewModel(
             new AppDetails("Panda", "1.2.3", "Auteur", "© Auteur", "Essai"),
             new PandaPaths(AppContext.BaseDirectory),
             Launcher);
-        Main = new MainViewModel(Session, Preferences, Home, Week, Ranking, Settings, Welcome, About);
+        Main = new MainViewModel(Session, Preferences, Home, Week, Ranking, Settings, Welcome, About, Sharing);
     }
 
     public TestHousehold Household { get; }
@@ -55,17 +65,23 @@ internal sealed class TestApp : IDisposable
 
     public AboutViewModel About { get; }
 
+    public SyncService Sync { get; }
+
+    public SharingViewModel Sharing { get; }
+
     public MainViewModel Main { get; }
 
     public Member Lea { get; private set; } = null!;
 
     public Member Tom { get; private set; } = null!;
 
-    public static async Task<TestApp> CreateAsync(bool withMembers = true)
+    public static async Task<TestApp> CreateAsync(bool withMembers = true, ISyncServer? server = null)
     {
         TextFormat.Use(AppLanguages.FromCode(AppLanguages.French));
 
-        var app = new TestApp(await TestHousehold.CreateAsync());
+        var app = new TestApp(await TestHousehold.CreateAsync(), server);
+        await app.Sync.InitializeAsync(TestContext.Current.CancellationToken);
+        app.Sharing.Refresh();
         app.Store.Settings.Language = AppLanguages.French;
 
         if (withMembers)
@@ -98,6 +114,8 @@ internal sealed class TestApp : IDisposable
     public void Dispose()
     {
         Home.Dispose();
+        Sharing.Dispose();
+        Sync.Dispose();
         Household.Dispose();
     }
 }

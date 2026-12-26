@@ -97,6 +97,8 @@
                            IsAnimated="{Binding DataContext.Preferences.Animations, ElementName=Shell}"
                            Visibility="{Binding DataContext.IsWelcomeVisible, ElementName=Shell, Converter={StaticResource Visible}}" />
 
+        <views:SharingView Grid.ColumnSpan="2" />
+
         <views:SettingsView Grid.ColumnSpan="2" Visibility="{Binding IsSettingsVisible, Converter={StaticResource Visible}}" />
 
         <views:AboutView Grid.ColumnSpan="2" Visibility="{Binding IsAboutVisible, Converter={StaticResource Visible}}" />

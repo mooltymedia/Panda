@@ -10,6 +10,7 @@
   <Folder Name="/Sources/">
     <Project Path="Sources/Panda/Panda.csproj" />
     <Project Path="Sources/Panda.Core/Panda.Core.csproj" />
+    <Project Path="Sources/Panda.Server/Panda.Server.csproj" />
   </Folder>
   <Folder Name="/Tests/">
     <Project Path="Tests/Panda.Tests/Panda.Tests.csproj" />

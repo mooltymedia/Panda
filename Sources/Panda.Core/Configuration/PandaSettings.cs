@@ -18,6 +18,8 @@ public sealed class PandaSettings
 
     public string CelebratedWeek { get; set; } = string.Empty;
 
+    public string SyncServer { get; set; } = string.Empty;
+
     public bool Demo { get; set; }
 
     public string CaptureDirectory { get; set; } = string.Empty;

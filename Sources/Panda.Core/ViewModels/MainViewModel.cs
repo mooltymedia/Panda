@@ -17,9 +17,11 @@ public partial class MainViewModel : ObservableObject
         RankingViewModel ranking,
         HouseholdViewModel household,
         WelcomeViewModel welcome,
-        AboutViewModel about)
+        AboutViewModel about,
+        SharingViewModel sharing)
     {
         ArgumentNullException.ThrowIfNull(welcome);
+        ArgumentNullException.ThrowIfNull(sharing);
 
         _session = session;
         Preferences = preferences;
@@ -29,7 +31,9 @@ public partial class MainViewModel : ObservableObject
         Household = household;
         Welcome = welcome;
         About = about;
+        Sharing = sharing;
         Welcome.Completed += OnWelcomeCompleted;
+        Sharing.HouseholdChanged += OnHouseholdChanged;
     }
 
     public AppPreferences Preferences { get; }
@@ -45,6 +49,8 @@ public partial class MainViewModel : ObservableObject
     public WelcomeViewModel Welcome { get; }
 
     public AboutViewModel About { get; }
+
+    public SharingViewModel Sharing { get; }
 
     [ObservableProperty]
     public partial AppScreen Screen { get; set; }
@@ -71,6 +77,31 @@ public partial class MainViewModel : ObservableObject
 
         IsWelcomeVisible = false;
         await RefreshAsync(cancellationToken);
+    }
+
+    public async Task ReloadAsync(CancellationToken cancellationToken = default)
+    {
+        var wasWelcomeVisible = IsWelcomeVisible;
+        await _session.ReloadAsync(cancellationToken);
+
+        if (_session.Members.Count == 0)
+        {
+            if (!wasWelcomeVisible)
+            {
+                await Welcome.PrepareAsync(cancellationToken);
+                IsWelcomeVisible = true;
+            }
+
+            return;
+        }
+
+        if (wasWelcomeVisible)
+        {
+            Screen = AppScreen.Home;
+        }
+
+        await RefreshAsync(cancellationToken);
+        IsWelcomeVisible = false;
     }
 
     public Task RefreshAsync(CancellationToken cancellationToken = default) => Screen switch
@@ -121,6 +152,7 @@ public partial class MainViewModel : ObservableObject
     {
         IsSettingsVisible = false;
         IsAboutVisible = false;
+        Sharing.CloseCommand.Execute(null);
     }
 
     partial void OnScreenChanged(AppScreen value)
@@ -132,6 +164,8 @@ public partial class MainViewModel : ObservableObject
     }
 
     private async void RefreshCurrentScreen() => await RefreshAsync();
+
+    private async void OnHouseholdChanged(object? sender, EventArgs e) => await ReloadAsync();
 
     private async void OnWelcomeCompleted(object? sender, EventArgs e)
     {

@@ -80,6 +80,9 @@
                                Visibility="{Binding Error, Converter={StaticResource Visible}}" />
                     <Button Style="{StaticResource PrimaryButton}" Content="{x:Static text:Strings.Welcome_Start}" Command="{Binding StartCommand}"
                             HorizontalAlignment="Center" Margin="0,22,0,0" Padding="40,13" IsDefault="True" />
+                    <Button Style="{StaticResource ChipButton}" Content="{x:Static text:Strings.Sharing_Join}" Command="{Binding Sharing.OpenJoinCommand}"
+                            HorizontalAlignment="Center" Margin="0,14,0,0"
+                            Visibility="{Binding Sharing.IsAvailable, Converter={StaticResource Visible}}" />
                 </StackPanel>
             </ContentControl>
         </ScrollViewer>

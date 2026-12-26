@@ -13,6 +13,7 @@
 
   <ItemGroup>
     <ProjectReference Include="$(MSBuildThisFileDirectory)..\..\Sources\Panda.Core\Panda.Core.csproj" />
+    <ProjectReference Include="$(MSBuildThisFileDirectory)..\..\Sources\Panda.Server\Panda.Server.csproj" />
   </ItemGroup>
 
   <ItemGroup>
