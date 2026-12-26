@@ -1,0 +1,133 @@
+[
+  {
+    "id": "home", "icon": "home", "color": "#5B6CF0", "colorLight": "#8C99FF",
+    "name": { "fr": "Maison", "en": "Home" },
+    "chores": [
+      { "id": "home.dusting", "points": 4, "name": { "fr": "Poussière", "en": "Dusting" } },
+      { "id": "home.vacuuming", "points": 5, "name": { "fr": "Aspirateur", "en": "Vacuuming" } },
+      { "id": "home.sweeping", "points": 2, "name": { "fr": "Balai", "en": "Sweeping" } },
+      { "id": "home.mopping", "points": 8, "name": { "fr": "Lavage des sols", "en": "Mopping the floors" } },
+      { "id": "home.tidying", "points": 4, "name": { "fr": "Rangement", "en": "Tidying up" } },
+      { "id": "home.quick-tidy", "points": 1, "name": { "fr": "Rangement rapide", "en": "Quick tidy" } },
+      { "id": "home.windows", "points": 6, "name": { "fr": "Vitres", "en": "Windows" } },
+      { "id": "home.handles", "points": 3, "name": { "fr": "Poignées et interrupteurs", "en": "Handles and switches" } },
+      { "id": "home.bins", "points": 4, "name": { "fr": "Poubelles", "en": "Taking out the trash" } },
+      { "id": "home.recycling", "points": 6, "name": { "fr": "Tri et recyclage", "en": "Recycling" } }
+    ]
+  },
+  {
+    "id": "kitchen", "icon": "kitchen", "color": "#0FA89A", "colorLight": "#3DD6C2",
+    "name": { "fr": "Cuisine", "en": "Kitchen" },
+    "chores": [
+      { "id": "kitchen.meal", "points": 2, "name": { "fr": "Repas", "en": "Cooking a meal" } },
+      { "id": "kitchen.fancy-meal", "points": 3, "name": { "fr": "Repas élaboré", "en": "Elaborate meal" } },
+      { "id": "kitchen.feast", "points": 5, "name": { "fr": "Repas de fête", "en": "Festive meal" } },
+      { "id": "kitchen.dishes", "points": 3, "name": { "fr": "Vaisselle", "en": "Doing the dishes" } },
+      { "id": "kitchen.dishwasher", "points": 4, "name": { "fr": "Vider le lave-vaisselle", "en": "Emptying the dishwasher" } },
+      { "id": "kitchen.clearing", "points": 1, "name": { "fr": "Débarrasser la table", "en": "Clearing the table" } },
+      { "id": "kitchen.cleaning", "points": 4, "name": { "fr": "Nettoyage de la cuisine", "en": "Cleaning the kitchen" } },
+      { "id": "kitchen.stove-oven", "points": 4, "name": { "fr": "Plaques et four", "en": "Stove and oven" } },
+      { "id": "kitchen.microwave", "points": 1, "name": { "fr": "Micro-ondes", "en": "Microwave" } },
+      { "id": "kitchen.fridge", "points": 5, "name": { "fr": "Frigo", "en": "Fridge" } },
+      { "id": "kitchen.cabinets", "points": 5, "name": { "fr": "Façades", "en": "Cabinet fronts" } }
+    ]
+  },
+  {
+    "id": "laundry", "icon": "laundry", "color": "#A455E0", "colorLight": "#CE8CFF",
+    "name": { "fr": "Linge", "en": "Laundry" },
+    "chores": [
+      { "id": "laundry.washing", "points": 5, "name": { "fr": "Lessive", "en": "Running a wash" } },
+      { "id": "laundry.hanging", "points": 3, "name": { "fr": "Étendre le linge", "en": "Hanging the laundry" } },
+      { "id": "laundry.folding", "points": 5, "name": { "fr": "Plier et ranger", "en": "Folding and putting away" } },
+      { "id": "laundry.ironing", "points": 5, "name": { "fr": "Repassage", "en": "Ironing" } },
+      { "id": "laundry.sheets", "points": 5, "name": { "fr": "Changer les draps", "en": "Changing the sheets" } }
+    ]
+  },
+  {
+    "id": "bathroom", "icon": "bathroom", "color": "#1F8FF0", "colorLight": "#5CC0FF",
+    "name": { "fr": "Salle de bain et WC", "en": "Bathroom and toilet" },
+    "chores": [
+      { "id": "bathroom.toilet", "points": 4, "name": { "fr": "Toilettes", "en": "Toilet" } },
+      { "id": "bathroom.sink", "points": 3, "name": { "fr": "Lavabo et miroir", "en": "Sink and mirror" } },
+      { "id": "bathroom.shower", "points": 5, "name": { "fr": "Douche ou baignoire", "en": "Shower or bathtub" } },
+      { "id": "bathroom.full", "points": 5, "name": { "fr": "Salle de bain complète", "en": "Full bathroom clean" } },
+      { "id": "bathroom.drains", "points": 5, "name": { "fr": "Canalisations", "en": "Drains" } }
+    ]
+  },
+  {
+    "id": "shopping", "icon": "shopping", "color": "#F57C2A", "colorLight": "#FFB35C",
+    "name": { "fr": "Courses", "en": "Groceries" },
+    "chores": [
+      { "id": "shopping.list", "points": 3, "name": { "fr": "Liste de courses", "en": "Shopping list" } },
+      { "id": "shopping.big", "points": 6, "name": { "fr": "Grandes courses", "en": "Big grocery run" } },
+      { "id": "shopping.top-up", "points": 2, "name": { "fr": "Courses d'appoint", "en": "Quick grocery run" } },
+      { "id": "shopping.unpacking", "points": 2, "name": { "fr": "Ranger les courses", "en": "Putting groceries away" } }
+    ]
+  },
+  {
+    "id": "living-room", "icon": "living-room", "color": "#E8507A", "colorLight": "#FF8FA8",
+    "name": { "fr": "Salon", "en": "Living room" },
+    "chores": [
+      { "id": "living-room.table", "points": 4, "name": { "fr": "Table", "en": "Table" } },
+      { "id": "living-room.sofa", "points": 2, "name": { "fr": "Canapé et coussins", "en": "Sofa and cushions" } },
+      { "id": "living-room.blinds", "points": 5, "name": { "fr": "Stores et rideaux", "en": "Blinds and curtains" } }
+    ]
+  },
+  {
+    "id": "outdoors", "icon": "outdoors", "color": "#55AE3C", "colorLight": "#92D86A", "optional": true,
+    "name": { "fr": "Extérieur", "en": "Outdoors" },
+    "chores": [
+      { "id": "outdoors.mowing", "points": 6, "name": { "fr": "Tondre", "en": "Mowing the lawn" } },
+      { "id": "outdoors.sweeping", "points": 3, "name": { "fr": "Balayer", "en": "Sweeping outside" } },
+      { "id": "outdoors.watering", "points": 2, "name": { "fr": "Arroser", "en": "Watering" } },
+      { "id": "outdoors.leaves", "points": 5, "name": { "fr": "Ramasser les feuilles", "en": "Raking leaves" } },
+      { "id": "outdoors.snow", "points": 5, "name": { "fr": "Déneiger", "en": "Shovelling snow" } },
+      { "id": "outdoors.garden-furniture", "points": 3, "name": { "fr": "Salon de jardin", "en": "Garden furniture" } },
+      { "id": "outdoors.car", "points": 5, "name": { "fr": "Laver la voiture", "en": "Washing the car" } }
+    ]
+  },
+  {
+    "id": "children", "icon": "children", "color": "#E8A200", "colorLight": "#FFD045", "optional": true,
+    "name": { "fr": "Enfants", "en": "Children" },
+    "chores": [
+      { "id": "children.bath", "points": 4, "name": { "fr": "Bain", "en": "Bath time" } },
+      { "id": "children.day-bottle", "points": 2, "name": { "fr": "Biberon de jour", "en": "Daytime bottle" } },
+      { "id": "children.night-bottle", "points": 3, "name": { "fr": "Biberon de nuit", "en": "Night bottle" } },
+      { "id": "children.night-waking", "points": 4, "name": { "fr": "Réveil de nuit", "en": "Night waking" } },
+      { "id": "children.diaper", "points": 1, "name": { "fr": "Couches", "en": "Diaper change" } },
+      { "id": "children.school-run", "points": 2, "name": { "fr": "Trajets école", "en": "School run" } },
+      { "id": "children.homework", "points": 3, "name": { "fr": "Devoirs", "en": "Homework" } },
+      { "id": "children.bedtime", "points": 2, "name": { "fr": "Coucher", "en": "Bedtime" } },
+      { "id": "children.doctor", "points": 5, "name": { "fr": "Rendez-vous médical", "en": "Doctor's appointment" } }
+    ]
+  },
+  {
+    "id": "pets", "icon": "pets", "color": "#9C6B48", "colorLight": "#CBA07A", "optional": true,
+    "name": { "fr": "Animaux", "en": "Pets" },
+    "chores": [
+      { "id": "pets.feeding", "points": 1, "name": { "fr": "Nourrir", "en": "Feeding" } },
+      { "id": "pets.walk", "points": 3, "name": { "fr": "Promenade", "en": "Walk" } },
+      { "id": "pets.litter", "points": 3, "name": { "fr": "Litière", "en": "Litter box" } },
+      { "id": "pets.brushing", "points": 2, "name": { "fr": "Brossage", "en": "Brushing" } },
+      { "id": "pets.vet", "points": 5, "name": { "fr": "Vétérinaire", "en": "Vet visit" } }
+    ]
+  },
+  {
+    "id": "paperwork", "icon": "paperwork", "color": "#5E7C8F", "colorLight": "#8FB0C4", "optional": true,
+    "name": { "fr": "Papiers", "en": "Paperwork" },
+    "chores": [
+      { "id": "paperwork.bills", "points": 3, "name": { "fr": "Factures et courrier", "en": "Bills and mail" } },
+      { "id": "paperwork.appointments", "points": 2, "name": { "fr": "Prise de rendez-vous", "en": "Booking appointments" } },
+      { "id": "paperwork.repairs", "points": 4, "name": { "fr": "Petites réparations", "en": "Small repairs" } }
+    ]
+  },
+  {
+    "id": "sport", "icon": "sport", "color": "#2E4BE0", "colorLight": "#6F86FF", "optional": true,
+    "name": { "fr": "Sport", "en": "Exercise" },
+    "chores": [
+      { "id": "sport.15-minutes", "points": 1, "name": { "fr": "15 minutes", "en": "15 minutes" } },
+      { "id": "sport.30-minutes", "points": 3, "name": { "fr": "30 minutes", "en": "30 minutes" } },
+      { "id": "sport.1-hour", "points": 6, "name": { "fr": "1 heure", "en": "1 hour" } }
+    ]
+  }
+]
