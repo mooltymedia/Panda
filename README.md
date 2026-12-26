@@ -11,13 +11,17 @@ L'application est en cours de construction. Le dépôt contient le socle et l'ap
 | Accueil | Le duel de la semaine, les catégories et les tâches : un clic sur une tâche = une croix pour le profil choisi, un clic droit pour ajouter un commentaire |
 | Semaine | Les croix jour par jour, filtrées par profil, avec la possibilité d'en supprimer une |
 | Classement | Les points par semaine, le cumul et qui fait quoi par catégorie |
-| Foyer | Les profils, la langue, le thème, les sons, les animations, et les catégories et tâches à masquer, noter ou ajouter |
+| Foyer | Les profils, et les catégories et tâches à masquer, noter ou ajouter |
+
+Deux petits boutons en bas à gauche ouvrent les Réglages (langue, thème clair ou sombre, sons, animations) et l'À propos (aussi avec F1). Échap les referme.
+
+L'application existe en français, anglais, espagnol, portugais, allemand et italien. Au premier lancement, elle prend la langue de Windows si elle fait partie de la liste, l'anglais sinon.
 
 ## Organisation
 
 | Dossier | Contenu |
 |---|---|
-| `Sources/Panda.Core` | Catalogue français et anglais, base SQLite, profils, tâches, croix, semaines, statistiques, textes des deux langues et modèles de vue des écrans |
+| `Sources/Panda.Core` | Catalogue des tâches et textes dans les six langues, base SQLite, profils, tâches, croix, semaines, statistiques et modèles de vue des écrans |
 | `Sources/Panda` | L'application Windows (WPF) : fenêtre, écrans, thèmes clair et sombre, mascotte, animations, sons |
 | `Tests/Panda.Tests` | Tests de la logique et des modèles de vue |
 
@@ -37,9 +41,13 @@ Les réglages sont dans `config.json`, à côté de l'exécutable. Les données 
 |---|---|
 | `--Panda:DataDirectory=<dossier>` | Range les données dans ce dossier |
 | `--Panda:Demo=true` | Remplit un foyer vide avec deux profils de démonstration et quelques semaines de croix |
-| `--Panda:Language=en` | Lance l'application en anglais |
+| `--Panda:Language=en` | Lance l'application dans cette langue : `fr`, `en`, `es`, `pt`, `de` ou `it` |
 | `--Panda:Animations=false` | Coupe les animations |
 | `--Panda:CaptureDirectory=<dossier>` | Enregistre une capture de chaque écran, en clair et en sombre, puis quitte |
+
+## Ajouter une langue
+
+Une langue, c'est un fichier `Strings.<code>.resx` dans `Sources/Panda.Core/Localization`, les noms du catalogue dans `Sources/Panda.Core/Catalog/catalog.json` et une ligne dans `AppLanguages`. Les tests vérifient que chaque texte et chaque nom existe dans toutes les langues.
 
 ## Vocabulaire du code
 

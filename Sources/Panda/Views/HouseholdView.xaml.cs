@@ -13,7 +13,6 @@ public partial class HouseholdView : UserControl
     public HouseholdView()
     {
         InitializeComponent();
-        Version.Text = $"{AppInfo.Name} {AppInfo.Version}";
     }
 
     public bool IsAnimated

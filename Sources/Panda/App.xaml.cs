@@ -1,6 +1,7 @@
 using System.ComponentModel;
 using System.Globalization;
 using System.IO;
+using System.Runtime.InteropServices;
 using System.Windows;
 using System.Windows.Threading;
 using Microsoft.Extensions.Configuration;
@@ -150,6 +151,14 @@ public partial class App : Application
         services.AddSingleton<RankingViewModel>();
         services.AddSingleton<HouseholdViewModel>();
         services.AddSingleton<WelcomeViewModel>();
+        services.AddSingleton(new AppDetails(
+            AppInfo.Name,
+            AppInfo.Version,
+            AppInfo.Author,
+            AppInfo.Copyright,
+            $"{RuntimeInformation.FrameworkDescription} · {RuntimeInformation.OSDescription}"));
+        services.AddSingleton<IShellLauncher, ShellLauncher>();
+        services.AddSingleton<AboutViewModel>();
         services.AddSingleton<MainViewModel>();
     }
 

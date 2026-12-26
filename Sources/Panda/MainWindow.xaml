@@ -16,6 +16,10 @@
         Foreground="{DynamicResource TextBrush}"
         FontFamily="Segoe UI"
         UseLayoutRounding="True">
+    <Window.InputBindings>
+        <KeyBinding Key="F1" Command="{Binding OpenAboutCommand}" />
+        <KeyBinding Key="Escape" Command="{Binding ClosePanelCommand}" />
+    </Window.InputBindings>
     <Grid x:Name="Shell" Background="{DynamicResource BackgroundBrush}" TextElement.Foreground="{DynamicResource TextBrush}">
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="92" />
@@ -26,6 +30,18 @@
             <DockPanel Margin="0,20,0,14">
                 <Image DockPanel.Dock="Top" Source="/Assets/panda.png" Width="54" Height="54" Margin="0,0,0,20"
                        RenderOptions.BitmapScalingMode="HighQuality" />
+                <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,12,0,0">
+                    <Button Style="{StaticResource IconButton}" Command="{Binding OpenSettingsCommand}"
+                            ToolTip="{x:Static text:Strings.Settings_Title}" AutomationProperties.Name="{x:Static text:Strings.Settings_Title}">
+                        <controls:Glyph Kind="settings" Width="17" Height="17"
+                                        Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                    </Button>
+                    <Button Style="{StaticResource IconButton}" Margin="8,0,0,0" Command="{Binding OpenAboutCommand}"
+                            ToolTip="{x:Static text:Strings.About_Title}" AutomationProperties.Name="{x:Static text:Strings.About_Title}">
+                        <controls:Glyph Kind="info" Width="17" Height="17"
+                                        Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                    </Button>
+                </StackPanel>
                 <RadioButton DockPanel.Dock="Bottom" Style="{StaticResource NavButton}" GroupName="Navigation" Tag="household"
                              Content="{x:Static text:Strings.Nav_Household}"
                              IsChecked="{Binding Screen, Converter={StaticResource Same}, ConverterParameter={x:Static vm:AppScreen.Household}}" />
@@ -80,5 +96,9 @@
         <views:WelcomeView Grid.ColumnSpan="2" DataContext="{Binding Welcome}"
                            IsAnimated="{Binding DataContext.Preferences.Animations, ElementName=Shell}"
                            Visibility="{Binding DataContext.IsWelcomeVisible, ElementName=Shell, Converter={StaticResource Visible}}" />
+
+        <views:SettingsView Grid.ColumnSpan="2" Visibility="{Binding IsSettingsVisible, Converter={StaticResource Visible}}" />
+
+        <views:AboutView Grid.ColumnSpan="2" Visibility="{Binding IsAboutVisible, Converter={StaticResource Visible}}" />
     </Grid>
 </Window>

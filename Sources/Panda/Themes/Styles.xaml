@@ -385,7 +385,7 @@
         <Setter Property="ItemsPanel">
             <Setter.Value>
                 <ItemsPanelTemplate>
-                    <StackPanel Orientation="Horizontal" />
+                    <WrapPanel />
                 </ItemsPanelTemplate>
             </Setter.Value>
         </Setter>
@@ -396,7 +396,7 @@
                     <Setter Property="FontSize" Value="13" />
                     <Setter Property="FontWeight" Value="SemiBold" />
                     <Setter Property="Cursor" Value="Hand" />
-                    <Setter Property="Margin" Value="8,0,0,0" />
+                    <Setter Property="Margin" Value="0,0,8,8" />
                     <Setter Property="Template">
                         <Setter.Value>
                             <ControlTemplate TargetType="ListBoxItem">
@@ -416,6 +416,39 @@
                         </Setter.Value>
                     </Setter>
                 </Style>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="SettingLabel" TargetType="TextBlock">
+        <Setter Property="FontSize" Value="15" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+
+    <Style TargetType="controls:Popover">
+        <Setter Property="Focusable" Value="False" />
+        <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="controls:Popover">
+                    <Grid>
+                        <Border x:Name="PART_Backdrop" Background="{DynamicResource OverlayBrush}" />
+                        <ContentControl x:Name="PART_Panel" Style="{StaticResource Card}" Width="{TemplateBinding PanelWidth}" Padding="30,24,30,26"
+                                        Margin="0,24" HorizontalAlignment="Center" VerticalAlignment="Center">
+                            <DockPanel>
+                                <DockPanel DockPanel.Dock="Top" Margin="0,0,0,12">
+                                    <Button x:Name="PART_Close" DockPanel.Dock="Right" Style="{StaticResource IconButton}" Command="{TemplateBinding CloseCommand}">
+                                        <controls:Glyph Kind="close" Width="14" Height="14" Thickness="2.4"
+                                                        Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                                    </Button>
+                                    <TextBlock Text="{TemplateBinding Title}" Style="{StaticResource SectionTitle}" VerticalAlignment="Center" />
+                                </DockPanel>
+                                <ContentPresenter />
+                            </DockPanel>
+                        </ContentControl>
+                    </Grid>
+                </ControlTemplate>
             </Setter.Value>
         </Setter>
     </Style>

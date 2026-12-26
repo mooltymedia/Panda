@@ -101,6 +101,58 @@ public sealed class WelcomeAndMainViewModelTests
     }
 
     [Fact]
+    public async Task Panels_OpenOneAtATimeAndClose()
+    {
+        using var app = await TestApp.CreateAsync();
+        await app.Main.InitializeAsync(TestContext.Current.CancellationToken);
+
+        app.Main.OpenSettingsCommand.Execute(null);
+        Assert.True(app.Main.IsSettingsVisible);
+
+        app.Main.OpenAboutCommand.Execute(null);
+        Assert.True(app.Main.IsAboutVisible);
+        Assert.False(app.Main.IsSettingsVisible);
+
+        app.Main.ClosePanelCommand.Execute(null);
+        Assert.False(app.Main.IsAboutVisible);
+        Assert.False(app.Main.IsSettingsVisible);
+    }
+
+    [Fact]
+    public async Task Settings_StayClosedDuringTheWelcome()
+    {
+        using var app = await TestApp.CreateAsync(withMembers: false);
+        await app.Main.InitializeAsync(TestContext.Current.CancellationToken);
+
+        app.Main.OpenSettingsCommand.Execute(null);
+        app.Main.OpenAboutCommand.Execute(null);
+
+        Assert.False(app.Main.IsSettingsVisible);
+        Assert.True(app.Main.IsAboutVisible);
+    }
+
+    [Fact]
+    public async Task About_ShowsTheAppDetailsAndOpensTheDataFolder()
+    {
+        using var app = await TestApp.CreateAsync();
+
+        Assert.Equal("1.2.3", app.About.Version);
+        Assert.Equal("Auteur", app.About.Author);
+
+        app.About.OpenDataDirectoryCommand.Execute(null);
+
+        Assert.Equal([app.About.DataDirectory], app.Launcher.Opened);
+    }
+
+    [Fact]
+    public async Task Preferences_OfferSixLanguages()
+    {
+        using var app = await TestApp.CreateAsync();
+
+        Assert.Equal(["fr", "en", "es", "pt", "de", "it"], app.Preferences.Languages.Select(language => language.Code));
+    }
+
+    [Fact]
     public async Task Preferences_SaveEachChange()
     {
         using var app = await TestApp.CreateAsync();

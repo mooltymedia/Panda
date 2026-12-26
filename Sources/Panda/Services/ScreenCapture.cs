@@ -60,6 +60,13 @@ public static class ScreenCapture
 
             await main.NavigateCommand.ExecuteAsync(AppScreen.Household);
             await SaveAsync(window, directory, "Foyer", theme);
+
+            main.OpenSettingsCommand.Execute(null);
+            await SaveAsync(window, directory, "Réglages", theme);
+
+            main.OpenAboutCommand.Execute(null);
+            await SaveAsync(window, directory, "À propos", theme);
+            main.ClosePanelCommand.Execute(null);
         }
     }
 

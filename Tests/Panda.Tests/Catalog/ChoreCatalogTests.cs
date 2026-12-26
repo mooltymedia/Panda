@@ -54,16 +54,25 @@ public sealed partial class ChoreCatalogTests
     }
 
     [Fact]
-    public void Embedded_EveryNameExistsInFrenchAndEnglish()
+    public void Embedded_EveryNameExistsInEveryLanguage()
     {
         var names = Catalog.Categories.Select(category => category.Name)
-            .Concat(Catalog.Categories.SelectMany(category => category.Chores).Select(chore => chore.Name));
+            .Concat(Catalog.Categories.SelectMany(category => category.Chores).Select(chore => chore.Name))
+            .ToList();
 
-        Assert.All(names, name =>
-        {
-            Assert.False(string.IsNullOrWhiteSpace(name.Fr));
-            Assert.False(string.IsNullOrWhiteSpace(name.En));
-        });
+        Assert.All(names, name => Assert.All(
+            AppLanguages.All,
+            language => Assert.False(string.IsNullOrWhiteSpace(name.GetValueOrDefault(language.Code)), $"{name.In(AppLanguages.French)} ({language.Code})")));
+    }
+
+    [Fact]
+    public void FindChoreName_KnowsTheFourNewLanguages()
+    {
+        Assert.Equal("Vaciar el lavavajillas", Catalog.FindChoreName("kitchen.dishwasher", AppLanguages.Spanish));
+        Assert.Equal("Esvaziar a lava-louças", Catalog.FindChoreName("kitchen.dishwasher", AppLanguages.Portuguese));
+        Assert.Equal("Spülmaschine ausräumen", Catalog.FindChoreName("kitchen.dishwasher", AppLanguages.German));
+        Assert.Equal("Svuotare la lavastoviglie", Catalog.FindChoreName("kitchen.dishwasher", AppLanguages.Italian));
+        Assert.Equal("Vider le lave-vaisselle", Catalog.FindChoreName("kitchen.dishwasher", "ja"));
     }
 
     [Fact]

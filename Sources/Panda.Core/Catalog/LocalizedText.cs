@@ -2,12 +2,20 @@ using Panda.Core.Localization;
 
 namespace Panda.Core.Catalog;
 
-public sealed class LocalizedText
+public sealed class LocalizedText : Dictionary<string, string>
 {
-    public required string Fr { get; init; }
+    public LocalizedText()
+        : base(StringComparer.OrdinalIgnoreCase)
+    {
+    }
 
-    public required string En { get; init; }
+    public string In(string? language)
+    {
+        if (language is not null && TryGetValue(language.Trim(), out var text) && !string.IsNullOrWhiteSpace(text))
+        {
+            return text;
+        }
 
-    public string In(string? language) =>
-        string.Equals(language, AppLanguages.English, StringComparison.OrdinalIgnoreCase) ? En : Fr;
+        return TryGetValue(AppLanguages.French, out var fallback) ? fallback : string.Empty;
+    }
 }

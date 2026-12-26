@@ -12,6 +12,33 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
+  <data name="About_Artwork" xml:space="preserve">
+    <value>Logo, mascotte et sons créés pour Panda.</value>
+  </data>
+  <data name="About_Author" xml:space="preserve">
+    <value>Auteur</value>
+  </data>
+  <data name="About_Brand" xml:space="preserve">
+    <value>Panda est un logiciel MooltyMedia, la marque sous laquelle Mathieu Colin publie ses créations.</value>
+  </data>
+  <data name="About_Credits" xml:space="preserve">
+    <value>Développé avec l'aide de Claude, l'assistant IA d'Anthropic.</value>
+  </data>
+  <data name="About_Data" xml:space="preserve">
+    <value>Tes données</value>
+  </data>
+  <data name="About_Description" xml:space="preserve">
+    <value>Le ménage à deux, en points et dans la bonne humeur : chacun coche ce qu'il a fait, les tâches rapportent des points, et la semaine désigne son gagnant.</value>
+  </data>
+  <data name="About_OpenFolder" xml:space="preserve">
+    <value>Ouvrir le dossier</value>
+  </data>
+  <data name="About_Title" xml:space="preserve">
+    <value>À propos</value>
+  </data>
+  <data name="About_Version" xml:space="preserve">
+    <value>Version</value>
+  </data>
   <data name="App_Name" xml:space="preserve">
     <value>Panda</value>
   </data>
@@ -23,6 +50,9 @@
   </data>
   <data name="Celebration_Title_Format" xml:space="preserve">
     <value>{0} a gagné la semaine dernière !</value>
+  </data>
+  <data name="Common_Close" xml:space="preserve">
+    <value>Fermer</value>
   </data>
   <data name="Count_Chores_One" xml:space="preserve">
     <value>{0} tâche</value>
@@ -102,9 +132,6 @@
   <data name="Home_You" xml:space="preserve">
     <value>C'EST TOI</value>
   </data>
-  <data name="Household_Animations" xml:space="preserve">
-    <value>Animations</value>
-  </data>
   <data name="Household_Categories_Hint" xml:space="preserve">
     <value>Masquer ne supprime rien : l'historique est conservé.</value>
   </data>
@@ -113,9 +140,6 @@
   </data>
   <data name="Household_Error_Name" xml:space="preserve">
     <value>Le prénom doit faire entre 1 et 30 caractères.</value>
-  </data>
-  <data name="Household_Language" xml:space="preserve">
-    <value>Langue</value>
   </data>
   <data name="Household_Me" xml:space="preserve">
     <value>C'est moi</value>
@@ -137,15 +161,6 @@
   </data>
   <data name="Household_Profiles_Title" xml:space="preserve">
     <value>Profils</value>
-  </data>
-  <data name="Household_Settings_Title" xml:space="preserve">
-    <value>Réglages</value>
-  </data>
-  <data name="Household_Sounds" xml:space="preserve">
-    <value>Sons</value>
-  </data>
-  <data name="Household_Theme" xml:space="preserve">
-    <value>Thème sombre</value>
   </data>
   <data name="Household_Title" xml:space="preserve">
     <value>Foyer</value>
@@ -206,6 +221,21 @@
   </data>
   <data name="Ranking_Weekly_Title" xml:space="preserve">
     <value>Points par semaine</value>
+  </data>
+  <data name="Settings_Animations" xml:space="preserve">
+    <value>Animations</value>
+  </data>
+  <data name="Settings_Language" xml:space="preserve">
+    <value>Langue</value>
+  </data>
+  <data name="Settings_Sounds" xml:space="preserve">
+    <value>Sons</value>
+  </data>
+  <data name="Settings_Theme" xml:space="preserve">
+    <value>Thème sombre</value>
+  </data>
+  <data name="Settings_Title" xml:space="preserve">
+    <value>Réglages</value>
   </data>
   <data name="Startup_Failed_Format" xml:space="preserve">
     <value>Panda n'a pas pu démarrer : {0}</value>

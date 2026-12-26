@@ -16,7 +16,8 @@ public partial class MainViewModel : ObservableObject
         WeekViewModel week,
         RankingViewModel ranking,
         HouseholdViewModel household,
-        WelcomeViewModel welcome)
+        WelcomeViewModel welcome,
+        AboutViewModel about)
     {
         ArgumentNullException.ThrowIfNull(welcome);
 
@@ -27,6 +28,7 @@ public partial class MainViewModel : ObservableObject
         Ranking = ranking;
         Household = household;
         Welcome = welcome;
+        About = about;
         Welcome.Completed += OnWelcomeCompleted;
     }
 
@@ -42,8 +44,16 @@ public partial class MainViewModel : ObservableObject
 
     public WelcomeViewModel Welcome { get; }
 
+    public AboutViewModel About { get; }
+
     [ObservableProperty]
     public partial AppScreen Screen { get; set; }
+
+    [ObservableProperty]
+    public partial bool IsSettingsVisible { get; set; }
+
+    [ObservableProperty]
+    public partial bool IsAboutVisible { get; set; }
 
     [ObservableProperty]
     public partial bool IsWelcomeVisible { get; set; }
@@ -85,6 +95,32 @@ public partial class MainViewModel : ObservableObject
         }
 
         await RefreshAsync();
+    }
+
+    [RelayCommand]
+    private void OpenSettings()
+    {
+        if (IsWelcomeVisible)
+        {
+            return;
+        }
+
+        IsAboutVisible = false;
+        IsSettingsVisible = true;
+    }
+
+    [RelayCommand]
+    private void OpenAbout()
+    {
+        IsSettingsVisible = false;
+        IsAboutVisible = true;
+    }
+
+    [RelayCommand]
+    private void ClosePanel()
+    {
+        IsSettingsVisible = false;
+        IsAboutVisible = false;
     }
 
     partial void OnScreenChanged(AppScreen value)

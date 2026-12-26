@@ -12,6 +12,33 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
+  <data name="About_Artwork" xml:space="preserve">
+    <value>Logo, mascot and sounds made for Panda.</value>
+  </data>
+  <data name="About_Author" xml:space="preserve">
+    <value>Author</value>
+  </data>
+  <data name="About_Brand" xml:space="preserve">
+    <value>Panda is a MooltyMedia app, the label Mathieu Colin publishes under.</value>
+  </data>
+  <data name="About_Credits" xml:space="preserve">
+    <value>Built with the help of Claude, Anthropic's AI assistant.</value>
+  </data>
+  <data name="About_Data" xml:space="preserve">
+    <value>Your data</value>
+  </data>
+  <data name="About_Description" xml:space="preserve">
+    <value>Household chores for two, in points and good spirits: each of you ticks what you did, chores earn points, and every week crowns a winner.</value>
+  </data>
+  <data name="About_OpenFolder" xml:space="preserve">
+    <value>Open folder</value>
+  </data>
+  <data name="About_Title" xml:space="preserve">
+    <value>About</value>
+  </data>
+  <data name="About_Version" xml:space="preserve">
+    <value>Version</value>
+  </data>
   <data name="App_Name" xml:space="preserve">
     <value>Panda</value>
   </data>
@@ -23,6 +50,9 @@
   </data>
   <data name="Celebration_Title_Format" xml:space="preserve">
     <value>{0} won last week!</value>
+  </data>
+  <data name="Common_Close" xml:space="preserve">
+    <value>Close</value>
   </data>
   <data name="Count_Chores_One" xml:space="preserve">
     <value>{0} chore</value>
@@ -102,9 +132,6 @@
   <data name="Home_You" xml:space="preserve">
     <value>THAT'S YOU</value>
   </data>
-  <data name="Household_Animations" xml:space="preserve">
-    <value>Animations</value>
-  </data>
   <data name="Household_Categories_Hint" xml:space="preserve">
     <value>Hiding never deletes anything: history is kept.</value>
   </data>
@@ -113,9 +140,6 @@
   </data>
   <data name="Household_Error_Name" xml:space="preserve">
     <value>A name must be 1 to 30 characters long.</value>
-  </data>
-  <data name="Household_Language" xml:space="preserve">
-    <value>Language</value>
   </data>
   <data name="Household_Me" xml:space="preserve">
     <value>That's me</value>
@@ -137,15 +161,6 @@
   </data>
   <data name="Household_Profiles_Title" xml:space="preserve">
     <value>Profiles</value>
-  </data>
-  <data name="Household_Settings_Title" xml:space="preserve">
-    <value>Settings</value>
-  </data>
-  <data name="Household_Sounds" xml:space="preserve">
-    <value>Sounds</value>
-  </data>
-  <data name="Household_Theme" xml:space="preserve">
-    <value>Dark theme</value>
   </data>
   <data name="Household_Title" xml:space="preserve">
     <value>Household</value>
@@ -206,6 +221,21 @@
   </data>
   <data name="Ranking_Weekly_Title" xml:space="preserve">
     <value>Points per week</value>
+  </data>
+  <data name="Settings_Animations" xml:space="preserve">
+    <value>Animations</value>
+  </data>
+  <data name="Settings_Language" xml:space="preserve">
+    <value>Language</value>
+  </data>
+  <data name="Settings_Sounds" xml:space="preserve">
+    <value>Sounds</value>
+  </data>
+  <data name="Settings_Theme" xml:space="preserve">
+    <value>Dark theme</value>
+  </data>
+  <data name="Settings_Title" xml:space="preserve">
+    <value>Settings</value>
   </data>
   <data name="Startup_Failed_Format" xml:space="preserve">
     <value>Panda could not start: {0}</value>

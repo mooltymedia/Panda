@@ -1,133 +1,133 @@
 [
   {
     "id": "home", "icon": "home", "color": "#5B6CF0", "colorLight": "#8C99FF",
-    "name": { "fr": "Maison", "en": "Home" },
+    "name": { "fr": "Maison", "en": "Home", "es": "Casa", "pt": "Casa", "de": "Zuhause", "it": "Casa" },
     "chores": [
-      { "id": "home.dusting", "points": 4, "name": { "fr": "Poussière", "en": "Dusting" } },
-      { "id": "home.vacuuming", "points": 5, "name": { "fr": "Aspirateur", "en": "Vacuuming" } },
-      { "id": "home.sweeping", "points": 2, "name": { "fr": "Balai", "en": "Sweeping" } },
-      { "id": "home.mopping", "points": 8, "name": { "fr": "Lavage des sols", "en": "Mopping the floors" } },
-      { "id": "home.tidying", "points": 4, "name": { "fr": "Rangement", "en": "Tidying up" } },
-      { "id": "home.quick-tidy", "points": 1, "name": { "fr": "Rangement rapide", "en": "Quick tidy" } },
-      { "id": "home.windows", "points": 6, "name": { "fr": "Vitres", "en": "Windows" } },
-      { "id": "home.handles", "points": 3, "name": { "fr": "Poignées et interrupteurs", "en": "Handles and switches" } },
-      { "id": "home.bins", "points": 4, "name": { "fr": "Poubelles", "en": "Taking out the trash" } },
-      { "id": "home.recycling", "points": 6, "name": { "fr": "Tri et recyclage", "en": "Recycling" } }
+      { "id": "home.dusting", "points": 4, "name": { "fr": "Poussière", "en": "Dusting", "es": "Quitar el polvo", "pt": "Tirar o pó", "de": "Staubwischen", "it": "Spolverare" } },
+      { "id": "home.vacuuming", "points": 5, "name": { "fr": "Aspirateur", "en": "Vacuuming", "es": "Aspiradora", "pt": "Aspirador", "de": "Staubsaugen", "it": "Aspirapolvere" } },
+      { "id": "home.sweeping", "points": 2, "name": { "fr": "Balai", "en": "Sweeping", "es": "Barrer", "pt": "Varrer", "de": "Kehren", "it": "Scopa" } },
+      { "id": "home.mopping", "points": 8, "name": { "fr": "Lavage des sols", "en": "Mopping the floors", "es": "Fregar el suelo", "pt": "Lavar o chão", "de": "Böden wischen", "it": "Lavare i pavimenti" } },
+      { "id": "home.tidying", "points": 4, "name": { "fr": "Rangement", "en": "Tidying up", "es": "Ordenar", "pt": "Arrumação", "de": "Aufräumen", "it": "Riordinare" } },
+      { "id": "home.quick-tidy", "points": 1, "name": { "fr": "Rangement rapide", "en": "Quick tidy", "es": "Orden rápido", "pt": "Arrumação rápida", "de": "Kurz aufräumen", "it": "Riordino veloce" } },
+      { "id": "home.windows", "points": 6, "name": { "fr": "Vitres", "en": "Windows", "es": "Cristales", "pt": "Vidros", "de": "Fenster putzen", "it": "Vetri" } },
+      { "id": "home.handles", "points": 3, "name": { "fr": "Poignées et interrupteurs", "en": "Handles and switches", "es": "Pomos e interruptores", "pt": "Maçanetas e interruptores", "de": "Türgriffe und Lichtschalter", "it": "Maniglie e interruttori" } },
+      { "id": "home.bins", "points": 4, "name": { "fr": "Poubelles", "en": "Taking out the trash", "es": "Sacar la basura", "pt": "Levar o lixo", "de": "Müll rausbringen", "it": "Portare fuori la spazzatura" } },
+      { "id": "home.recycling", "points": 6, "name": { "fr": "Tri et recyclage", "en": "Recycling", "es": "Reciclaje", "pt": "Reciclagem", "de": "Mülltrennung", "it": "Raccolta differenziata" } }
     ]
   },
   {
     "id": "kitchen", "icon": "kitchen", "color": "#0FA89A", "colorLight": "#3DD6C2",
-    "name": { "fr": "Cuisine", "en": "Kitchen" },
+    "name": { "fr": "Cuisine", "en": "Kitchen", "es": "Cocina", "pt": "Cozinha", "de": "Küche", "it": "Cucina" },
     "chores": [
-      { "id": "kitchen.meal", "points": 2, "name": { "fr": "Repas", "en": "Cooking a meal" } },
-      { "id": "kitchen.fancy-meal", "points": 3, "name": { "fr": "Repas élaboré", "en": "Elaborate meal" } },
-      { "id": "kitchen.feast", "points": 5, "name": { "fr": "Repas de fête", "en": "Festive meal" } },
-      { "id": "kitchen.dishes", "points": 3, "name": { "fr": "Vaisselle", "en": "Doing the dishes" } },
-      { "id": "kitchen.dishwasher", "points": 4, "name": { "fr": "Vider le lave-vaisselle", "en": "Emptying the dishwasher" } },
-      { "id": "kitchen.clearing", "points": 1, "name": { "fr": "Débarrasser la table", "en": "Clearing the table" } },
-      { "id": "kitchen.cleaning", "points": 4, "name": { "fr": "Nettoyage de la cuisine", "en": "Cleaning the kitchen" } },
-      { "id": "kitchen.stove-oven", "points": 4, "name": { "fr": "Plaques et four", "en": "Stove and oven" } },
-      { "id": "kitchen.microwave", "points": 1, "name": { "fr": "Micro-ondes", "en": "Microwave" } },
-      { "id": "kitchen.fridge", "points": 5, "name": { "fr": "Frigo", "en": "Fridge" } },
-      { "id": "kitchen.cabinets", "points": 5, "name": { "fr": "Façades", "en": "Cabinet fronts" } }
+      { "id": "kitchen.meal", "points": 2, "name": { "fr": "Repas", "en": "Cooking a meal", "es": "Comida", "pt": "Refeição", "de": "Kochen", "it": "Pasto" } },
+      { "id": "kitchen.fancy-meal", "points": 3, "name": { "fr": "Repas élaboré", "en": "Elaborate meal", "es": "Comida elaborada", "pt": "Refeição elaborada", "de": "Aufwendiges Essen", "it": "Pasto elaborato" } },
+      { "id": "kitchen.feast", "points": 5, "name": { "fr": "Repas de fête", "en": "Festive meal", "es": "Comida de fiesta", "pt": "Refeição de festa", "de": "Festessen", "it": "Pranzo delle feste" } },
+      { "id": "kitchen.dishes", "points": 3, "name": { "fr": "Vaisselle", "en": "Doing the dishes", "es": "Lavar los platos", "pt": "Lavar a louça", "de": "Abwasch", "it": "Lavare i piatti" } },
+      { "id": "kitchen.dishwasher", "points": 4, "name": { "fr": "Vider le lave-vaisselle", "en": "Emptying the dishwasher", "es": "Vaciar el lavavajillas", "pt": "Esvaziar a lava-louças", "de": "Spülmaschine ausräumen", "it": "Svuotare la lavastoviglie" } },
+      { "id": "kitchen.clearing", "points": 1, "name": { "fr": "Débarrasser la table", "en": "Clearing the table", "es": "Recoger la mesa", "pt": "Tirar a mesa", "de": "Tisch abräumen", "it": "Sparecchiare" } },
+      { "id": "kitchen.cleaning", "points": 4, "name": { "fr": "Nettoyage de la cuisine", "en": "Cleaning the kitchen", "es": "Limpiar la cocina", "pt": "Limpar a cozinha", "de": "Küche putzen", "it": "Pulire la cucina" } },
+      { "id": "kitchen.stove-oven", "points": 4, "name": { "fr": "Plaques et four", "en": "Stove and oven", "es": "Placas y horno", "pt": "Fogão e forno", "de": "Herd und Backofen", "it": "Fornelli e forno" } },
+      { "id": "kitchen.microwave", "points": 1, "name": { "fr": "Micro-ondes", "en": "Microwave", "es": "Microondas", "pt": "Micro-ondas", "de": "Mikrowelle", "it": "Microonde" } },
+      { "id": "kitchen.fridge", "points": 5, "name": { "fr": "Frigo", "en": "Fridge", "es": "Nevera", "pt": "Geladeira", "de": "Kühlschrank", "it": "Frigorifero" } },
+      { "id": "kitchen.cabinets", "points": 5, "name": { "fr": "Façades", "en": "Cabinet fronts", "es": "Frentes de armarios", "pt": "Portas dos armários", "de": "Schrankfronten", "it": "Ante dei mobili" } }
     ]
   },
   {
     "id": "laundry", "icon": "laundry", "color": "#A455E0", "colorLight": "#CE8CFF",
-    "name": { "fr": "Linge", "en": "Laundry" },
+    "name": { "fr": "Linge", "en": "Laundry", "es": "Ropa", "pt": "Roupa", "de": "Wäsche", "it": "Bucato" },
     "chores": [
-      { "id": "laundry.washing", "points": 5, "name": { "fr": "Lessive", "en": "Running a wash" } },
-      { "id": "laundry.hanging", "points": 3, "name": { "fr": "Étendre le linge", "en": "Hanging the laundry" } },
-      { "id": "laundry.folding", "points": 5, "name": { "fr": "Plier et ranger", "en": "Folding and putting away" } },
-      { "id": "laundry.ironing", "points": 5, "name": { "fr": "Repassage", "en": "Ironing" } },
-      { "id": "laundry.sheets", "points": 5, "name": { "fr": "Changer les draps", "en": "Changing the sheets" } }
+      { "id": "laundry.washing", "points": 5, "name": { "fr": "Lessive", "en": "Running a wash", "es": "Lavadora", "pt": "Lavar a roupa", "de": "Waschmaschine", "it": "Lavatrice" } },
+      { "id": "laundry.hanging", "points": 3, "name": { "fr": "Étendre le linge", "en": "Hanging the laundry", "es": "Tender la ropa", "pt": "Estender a roupa", "de": "Wäsche aufhängen", "it": "Stendere il bucato" } },
+      { "id": "laundry.folding", "points": 5, "name": { "fr": "Plier et ranger", "en": "Folding and putting away", "es": "Doblar y guardar", "pt": "Dobrar e guardar", "de": "Zusammenlegen und einräumen", "it": "Piegare e riporre" } },
+      { "id": "laundry.ironing", "points": 5, "name": { "fr": "Repassage", "en": "Ironing", "es": "Planchar", "pt": "Passar roupa", "de": "Bügeln", "it": "Stirare" } },
+      { "id": "laundry.sheets", "points": 5, "name": { "fr": "Changer les draps", "en": "Changing the sheets", "es": "Cambiar las sábanas", "pt": "Trocar os lençóis", "de": "Betten beziehen", "it": "Cambiare le lenzuola" } }
     ]
   },
   {
     "id": "bathroom", "icon": "bathroom", "color": "#1F8FF0", "colorLight": "#5CC0FF",
-    "name": { "fr": "Salle de bain et WC", "en": "Bathroom and toilet" },
+    "name": { "fr": "Salle de bain et WC", "en": "Bathroom and toilet", "es": "Baño y aseo", "pt": "Banheiro", "de": "Bad und WC", "it": "Bagno e WC" },
     "chores": [
-      { "id": "bathroom.toilet", "points": 4, "name": { "fr": "Toilettes", "en": "Toilet" } },
-      { "id": "bathroom.sink", "points": 3, "name": { "fr": "Lavabo et miroir", "en": "Sink and mirror" } },
-      { "id": "bathroom.shower", "points": 5, "name": { "fr": "Douche ou baignoire", "en": "Shower or bathtub" } },
-      { "id": "bathroom.full", "points": 5, "name": { "fr": "Salle de bain complète", "en": "Full bathroom clean" } },
-      { "id": "bathroom.drains", "points": 5, "name": { "fr": "Canalisations", "en": "Drains" } }
+      { "id": "bathroom.toilet", "points": 4, "name": { "fr": "Toilettes", "en": "Toilet", "es": "Inodoro", "pt": "Vaso sanitário", "de": "Toilette", "it": "WC" } },
+      { "id": "bathroom.sink", "points": 3, "name": { "fr": "Lavabo et miroir", "en": "Sink and mirror", "es": "Lavabo y espejo", "pt": "Pia e espelho", "de": "Waschbecken und Spiegel", "it": "Lavandino e specchio" } },
+      { "id": "bathroom.shower", "points": 5, "name": { "fr": "Douche ou baignoire", "en": "Shower or bathtub", "es": "Ducha o bañera", "pt": "Chuveiro ou banheira", "de": "Dusche oder Badewanne", "it": "Doccia o vasca" } },
+      { "id": "bathroom.full", "points": 5, "name": { "fr": "Salle de bain complète", "en": "Full bathroom clean", "es": "Baño completo", "pt": "Banheiro completo", "de": "Bad komplett", "it": "Bagno completo" } },
+      { "id": "bathroom.drains", "points": 5, "name": { "fr": "Canalisations", "en": "Drains", "es": "Desagües", "pt": "Ralos", "de": "Abflüsse", "it": "Scarichi" } }
     ]
   },
   {
     "id": "shopping", "icon": "shopping", "color": "#F57C2A", "colorLight": "#FFB35C",
-    "name": { "fr": "Courses", "en": "Groceries" },
+    "name": { "fr": "Courses", "en": "Groceries", "es": "Compras", "pt": "Compras", "de": "Einkauf", "it": "Spesa" },
     "chores": [
-      { "id": "shopping.list", "points": 3, "name": { "fr": "Liste de courses", "en": "Shopping list" } },
-      { "id": "shopping.big", "points": 6, "name": { "fr": "Grandes courses", "en": "Big grocery run" } },
-      { "id": "shopping.top-up", "points": 2, "name": { "fr": "Courses d'appoint", "en": "Quick grocery run" } },
-      { "id": "shopping.unpacking", "points": 2, "name": { "fr": "Ranger les courses", "en": "Putting groceries away" } }
+      { "id": "shopping.list", "points": 3, "name": { "fr": "Liste de courses", "en": "Shopping list", "es": "Lista de la compra", "pt": "Lista de compras", "de": "Einkaufsliste", "it": "Lista della spesa" } },
+      { "id": "shopping.big", "points": 6, "name": { "fr": "Grandes courses", "en": "Big grocery run", "es": "Compra grande", "pt": "Compra grande", "de": "Großeinkauf", "it": "Spesa grande" } },
+      { "id": "shopping.top-up", "points": 2, "name": { "fr": "Courses d'appoint", "en": "Quick grocery run", "es": "Compra rápida", "pt": "Compra rápida", "de": "Kleiner Einkauf", "it": "Spesa veloce" } },
+      { "id": "shopping.unpacking", "points": 2, "name": { "fr": "Ranger les courses", "en": "Putting groceries away", "es": "Guardar la compra", "pt": "Guardar as compras", "de": "Einkäufe einräumen", "it": "Sistemare la spesa" } }
     ]
   },
   {
     "id": "living-room", "icon": "living-room", "color": "#E8507A", "colorLight": "#FF8FA8",
-    "name": { "fr": "Salon", "en": "Living room" },
+    "name": { "fr": "Salon", "en": "Living room", "es": "Salón", "pt": "Sala", "de": "Wohnzimmer", "it": "Soggiorno" },
     "chores": [
-      { "id": "living-room.table", "points": 4, "name": { "fr": "Table", "en": "Table" } },
-      { "id": "living-room.sofa", "points": 2, "name": { "fr": "Canapé et coussins", "en": "Sofa and cushions" } },
-      { "id": "living-room.blinds", "points": 5, "name": { "fr": "Stores et rideaux", "en": "Blinds and curtains" } }
+      { "id": "living-room.table", "points": 4, "name": { "fr": "Table", "en": "Table", "es": "Mesa", "pt": "Mesa", "de": "Tisch", "it": "Tavolo" } },
+      { "id": "living-room.sofa", "points": 2, "name": { "fr": "Canapé et coussins", "en": "Sofa and cushions", "es": "Sofá y cojines", "pt": "Sofá e almofadas", "de": "Sofa und Kissen", "it": "Divano e cuscini" } },
+      { "id": "living-room.blinds", "points": 5, "name": { "fr": "Stores et rideaux", "en": "Blinds and curtains", "es": "Estores y cortinas", "pt": "Persianas e cortinas", "de": "Rollos und Vorhänge", "it": "Tende e tapparelle" } }
     ]
   },
   {
     "id": "outdoors", "icon": "outdoors", "color": "#55AE3C", "colorLight": "#92D86A", "optional": true,
-    "name": { "fr": "Extérieur", "en": "Outdoors" },
+    "name": { "fr": "Extérieur", "en": "Outdoors", "es": "Exterior", "pt": "Área externa", "de": "Draußen", "it": "Esterno" },
     "chores": [
-      { "id": "outdoors.mowing", "points": 6, "name": { "fr": "Tondre", "en": "Mowing the lawn" } },
-      { "id": "outdoors.sweeping", "points": 3, "name": { "fr": "Balayer", "en": "Sweeping outside" } },
-      { "id": "outdoors.watering", "points": 2, "name": { "fr": "Arroser", "en": "Watering" } },
-      { "id": "outdoors.leaves", "points": 5, "name": { "fr": "Ramasser les feuilles", "en": "Raking leaves" } },
-      { "id": "outdoors.snow", "points": 5, "name": { "fr": "Déneiger", "en": "Shovelling snow" } },
-      { "id": "outdoors.garden-furniture", "points": 3, "name": { "fr": "Salon de jardin", "en": "Garden furniture" } },
-      { "id": "outdoors.car", "points": 5, "name": { "fr": "Laver la voiture", "en": "Washing the car" } }
+      { "id": "outdoors.mowing", "points": 6, "name": { "fr": "Tondre", "en": "Mowing the lawn", "es": "Cortar el césped", "pt": "Cortar a grama", "de": "Rasen mähen", "it": "Tagliare il prato" } },
+      { "id": "outdoors.sweeping", "points": 3, "name": { "fr": "Balayer", "en": "Sweeping outside", "es": "Barrer fuera", "pt": "Varrer fora", "de": "Draußen kehren", "it": "Spazzare fuori" } },
+      { "id": "outdoors.watering", "points": 2, "name": { "fr": "Arroser", "en": "Watering", "es": "Regar", "pt": "Regar", "de": "Gießen", "it": "Annaffiare" } },
+      { "id": "outdoors.leaves", "points": 5, "name": { "fr": "Ramasser les feuilles", "en": "Raking leaves", "es": "Recoger las hojas", "pt": "Recolher as folhas", "de": "Laub rechen", "it": "Raccogliere le foglie" } },
+      { "id": "outdoors.snow", "points": 5, "name": { "fr": "Déneiger", "en": "Shovelling snow", "es": "Quitar la nieve", "pt": "Tirar a neve", "de": "Schnee räumen", "it": "Spalare la neve" } },
+      { "id": "outdoors.garden-furniture", "points": 3, "name": { "fr": "Salon de jardin", "en": "Garden furniture", "es": "Muebles de jardín", "pt": "Móveis de jardim", "de": "Gartenmöbel", "it": "Mobili da giardino" } },
+      { "id": "outdoors.car", "points": 5, "name": { "fr": "Laver la voiture", "en": "Washing the car", "es": "Lavar el coche", "pt": "Lavar o carro", "de": "Auto waschen", "it": "Lavare l'auto" } }
     ]
   },
   {
     "id": "children", "icon": "children", "color": "#E8A200", "colorLight": "#FFD045", "optional": true,
-    "name": { "fr": "Enfants", "en": "Children" },
+    "name": { "fr": "Enfants", "en": "Children", "es": "Niños", "pt": "Crianças", "de": "Kinder", "it": "Bambini" },
     "chores": [
-      { "id": "children.bath", "points": 4, "name": { "fr": "Bain", "en": "Bath time" } },
-      { "id": "children.day-bottle", "points": 2, "name": { "fr": "Biberon de jour", "en": "Daytime bottle" } },
-      { "id": "children.night-bottle", "points": 3, "name": { "fr": "Biberon de nuit", "en": "Night bottle" } },
-      { "id": "children.night-waking", "points": 4, "name": { "fr": "Réveil de nuit", "en": "Night waking" } },
-      { "id": "children.diaper", "points": 1, "name": { "fr": "Couches", "en": "Diaper change" } },
-      { "id": "children.school-run", "points": 2, "name": { "fr": "Trajets école", "en": "School run" } },
-      { "id": "children.homework", "points": 3, "name": { "fr": "Devoirs", "en": "Homework" } },
-      { "id": "children.bedtime", "points": 2, "name": { "fr": "Coucher", "en": "Bedtime" } },
-      { "id": "children.doctor", "points": 5, "name": { "fr": "Rendez-vous médical", "en": "Doctor's appointment" } }
+      { "id": "children.bath", "points": 4, "name": { "fr": "Bain", "en": "Bath time", "es": "Baño", "pt": "Banho", "de": "Baden", "it": "Bagnetto" } },
+      { "id": "children.day-bottle", "points": 2, "name": { "fr": "Biberon de jour", "en": "Daytime bottle", "es": "Biberón de día", "pt": "Mamadeira de dia", "de": "Fläschchen tagsüber", "it": "Biberon di giorno" } },
+      { "id": "children.night-bottle", "points": 3, "name": { "fr": "Biberon de nuit", "en": "Night bottle", "es": "Biberón de noche", "pt": "Mamadeira de noite", "de": "Fläschchen nachts", "it": "Biberon di notte" } },
+      { "id": "children.night-waking", "points": 4, "name": { "fr": "Réveil de nuit", "en": "Night waking", "es": "Despertar nocturno", "pt": "Despertar noturno", "de": "Nachts aufstehen", "it": "Risveglio notturno" } },
+      { "id": "children.diaper", "points": 1, "name": { "fr": "Couches", "en": "Diaper change", "es": "Pañales", "pt": "Fraldas", "de": "Windeln", "it": "Pannolini" } },
+      { "id": "children.school-run", "points": 2, "name": { "fr": "Trajets école", "en": "School run", "es": "Llevar al cole", "pt": "Levar à escola", "de": "Schulweg", "it": "Tragitto scuola" } },
+      { "id": "children.homework", "points": 3, "name": { "fr": "Devoirs", "en": "Homework", "es": "Deberes", "pt": "Lição de casa", "de": "Hausaufgaben", "it": "Compiti" } },
+      { "id": "children.bedtime", "points": 2, "name": { "fr": "Coucher", "en": "Bedtime", "es": "Acostar", "pt": "Hora de dormir", "de": "Ins Bett bringen", "it": "Messa a letto" } },
+      { "id": "children.doctor", "points": 5, "name": { "fr": "Rendez-vous médical", "en": "Doctor's appointment", "es": "Cita médica", "pt": "Consulta médica", "de": "Arzttermin", "it": "Visita medica" } }
     ]
   },
   {
     "id": "pets", "icon": "pets", "color": "#9C6B48", "colorLight": "#CBA07A", "optional": true,
-    "name": { "fr": "Animaux", "en": "Pets" },
+    "name": { "fr": "Animaux", "en": "Pets", "es": "Mascotas", "pt": "Animais", "de": "Haustiere", "it": "Animali" },
     "chores": [
-      { "id": "pets.feeding", "points": 1, "name": { "fr": "Nourrir", "en": "Feeding" } },
-      { "id": "pets.walk", "points": 3, "name": { "fr": "Promenade", "en": "Walk" } },
-      { "id": "pets.litter", "points": 3, "name": { "fr": "Litière", "en": "Litter box" } },
-      { "id": "pets.brushing", "points": 2, "name": { "fr": "Brossage", "en": "Brushing" } },
-      { "id": "pets.vet", "points": 5, "name": { "fr": "Vétérinaire", "en": "Vet visit" } }
+      { "id": "pets.feeding", "points": 1, "name": { "fr": "Nourrir", "en": "Feeding", "es": "Dar de comer", "pt": "Alimentar", "de": "Füttern", "it": "Dare da mangiare" } },
+      { "id": "pets.walk", "points": 3, "name": { "fr": "Promenade", "en": "Walk", "es": "Paseo", "pt": "Passeio", "de": "Gassi gehen", "it": "Passeggiata" } },
+      { "id": "pets.litter", "points": 3, "name": { "fr": "Litière", "en": "Litter box", "es": "Arenero", "pt": "Caixa de areia", "de": "Katzenklo", "it": "Lettiera" } },
+      { "id": "pets.brushing", "points": 2, "name": { "fr": "Brossage", "en": "Brushing", "es": "Cepillado", "pt": "Escovação", "de": "Bürsten", "it": "Spazzolata" } },
+      { "id": "pets.vet", "points": 5, "name": { "fr": "Vétérinaire", "en": "Vet visit", "es": "Veterinario", "pt": "Veterinário", "de": "Tierarzt", "it": "Veterinario" } }
     ]
   },
   {
     "id": "paperwork", "icon": "paperwork", "color": "#5E7C8F", "colorLight": "#8FB0C4", "optional": true,
-    "name": { "fr": "Papiers", "en": "Paperwork" },
+    "name": { "fr": "Papiers", "en": "Paperwork", "es": "Papeles", "pt": "Papelada", "de": "Papierkram", "it": "Documenti" },
     "chores": [
-      { "id": "paperwork.bills", "points": 3, "name": { "fr": "Factures et courrier", "en": "Bills and mail" } },
-      { "id": "paperwork.appointments", "points": 2, "name": { "fr": "Prise de rendez-vous", "en": "Booking appointments" } },
-      { "id": "paperwork.repairs", "points": 4, "name": { "fr": "Petites réparations", "en": "Small repairs" } }
+      { "id": "paperwork.bills", "points": 3, "name": { "fr": "Factures et courrier", "en": "Bills and mail", "es": "Facturas y correo", "pt": "Contas e correspondência", "de": "Rechnungen und Post", "it": "Bollette e posta" } },
+      { "id": "paperwork.appointments", "points": 2, "name": { "fr": "Prise de rendez-vous", "en": "Booking appointments", "es": "Pedir citas", "pt": "Marcar consultas", "de": "Termine vereinbaren", "it": "Prendere appuntamenti" } },
+      { "id": "paperwork.repairs", "points": 4, "name": { "fr": "Petites réparations", "en": "Small repairs", "es": "Pequeñas reparaciones", "pt": "Pequenos consertos", "de": "Kleine Reparaturen", "it": "Piccole riparazioni" } }
     ]
   },
   {
     "id": "sport", "icon": "sport", "color": "#2E4BE0", "colorLight": "#6F86FF", "optional": true,
-    "name": { "fr": "Sport", "en": "Exercise" },
+    "name": { "fr": "Sport", "en": "Exercise", "es": "Deporte", "pt": "Esporte", "de": "Sport", "it": "Sport" },
     "chores": [
-      { "id": "sport.15-minutes", "points": 1, "name": { "fr": "15 minutes", "en": "15 minutes" } },
-      { "id": "sport.30-minutes", "points": 3, "name": { "fr": "30 minutes", "en": "30 minutes" } },
-      { "id": "sport.1-hour", "points": 6, "name": { "fr": "1 heure", "en": "1 hour" } }
+      { "id": "sport.15-minutes", "points": 1, "name": { "fr": "15 minutes", "en": "15 minutes", "es": "15 minutos", "pt": "15 minutos", "de": "15 Minuten", "it": "15 minuti" } },
+      { "id": "sport.30-minutes", "points": 3, "name": { "fr": "30 minutes", "en": "30 minutes", "es": "30 minutos", "pt": "30 minutos", "de": "30 Minuten", "it": "30 minuti" } },
+      { "id": "sport.1-hour", "points": 6, "name": { "fr": "1 heure", "en": "1 hour", "es": "1 hora", "pt": "1 hora", "de": "1 Stunde", "it": "1 ora" } }
     ]
   }
 ]

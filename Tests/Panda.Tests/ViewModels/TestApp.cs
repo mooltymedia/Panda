@@ -21,9 +21,14 @@ internal sealed class TestApp : IDisposable
         Home = new HomeViewModel(Session, household.Chores, household.Ticks, household.Stats, Store, Sounds, household.Clock);
         Week = new WeekViewModel(Session, household.Chores, household.Ticks, household.Stats, household.Clock);
         Ranking = new RankingViewModel(Session, household.Chores, household.Stats, household.Clock);
-        Settings = new HouseholdViewModel(Session, household.Members, household.Chores, Preferences);
+        Settings = new HouseholdViewModel(Session, household.Members, household.Chores);
         Welcome = new WelcomeViewModel(Session, household.Members, household.Chores);
-        Main = new MainViewModel(Session, Preferences, Home, Week, Ranking, Settings, Welcome);
+        Launcher = new RecordingLauncher();
+        About = new AboutViewModel(
+            new AppDetails("Panda", "1.2.3", "Auteur", "© Auteur", "Essai"),
+            new PandaPaths(AppContext.BaseDirectory),
+            Launcher);
+        Main = new MainViewModel(Session, Preferences, Home, Week, Ranking, Settings, Welcome, About);
     }
 
     public TestHousehold Household { get; }
@@ -45,6 +50,10 @@ internal sealed class TestApp : IDisposable
     public HouseholdViewModel Settings { get; }
 
     public WelcomeViewModel Welcome { get; }
+
+    public RecordingLauncher Launcher { get; }
+
+    public AboutViewModel About { get; }
 
     public MainViewModel Main { get; }
 
@@ -107,4 +116,11 @@ internal sealed class RecordingSoundPlayer : ISoundPlayer
     public List<SoundEffect> Played { get; } = [];
 
     public void Play(SoundEffect effect) => Played.Add(effect);
+}
+
+internal sealed class RecordingLauncher : IShellLauncher
+{
+    public List<string> Opened { get; } = [];
+
+    public void Open(string target) => Opened.Add(target);
 }

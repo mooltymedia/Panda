@@ -6,11 +6,6 @@
              xmlns:text="clr-namespace:Panda.Core.Localization;assembly=Panda.Core"
              x:Name="Root">
     <UserControl.Resources>
-        <Style x:Key="SettingLabel" TargetType="TextBlock">
-            <Setter Property="FontSize" Value="15" />
-            <Setter Property="FontWeight" Value="SemiBold" />
-            <Setter Property="VerticalAlignment" Value="Center" />
-        </Style>
         <Style x:Key="CategoryRow" TargetType="Button">
             <Setter Property="Cursor" Value="Hand" />
             <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
@@ -50,7 +45,7 @@
 
             <ScrollViewer VerticalScrollBarVisibility="Auto" Focusable="False" Margin="-10,-6,0,-10" Padding="10,6,10,10">
                 <StackPanel>
-                    <ContentControl Style="{StaticResource Card}" Margin="0,0,0,20">
+                    <ContentControl Style="{StaticResource Card}">
                         <StackPanel>
                             <TextBlock Text="{x:Static text:Strings.Household_Profiles_Title}" Style="{StaticResource SectionTitle}" Margin="0,0,0,8" />
                             <ItemsControl ItemsSource="{Binding Members}" Focusable="False">
@@ -65,31 +60,6 @@
                                        Visibility="{Binding MemberError, Converter={StaticResource Visible}}" />
                         </StackPanel>
                     </ContentControl>
-
-                    <ContentControl Style="{StaticResource Card}">
-                        <StackPanel>
-                            <TextBlock Text="{x:Static text:Strings.Household_Settings_Title}" Style="{StaticResource SectionTitle}" Margin="0,0,0,8" />
-                            <DockPanel Margin="0,10,0,0">
-                                <ListBox DockPanel.Dock="Right" Style="{StaticResource ChipList}" ItemsSource="{Binding Preferences.Languages}"
-                                         SelectedItem="{Binding Preferences.Language}" DisplayMemberPath="Name" />
-                                <TextBlock Text="{x:Static text:Strings.Household_Language}" Style="{StaticResource SettingLabel}" />
-                            </DockPanel>
-                            <DockPanel Margin="0,18,0,0">
-                                <ToggleButton DockPanel.Dock="Right" Style="{StaticResource Switch}" IsChecked="{Binding Preferences.IsDarkTheme}" AutomationProperties.Name="{x:Static text:Strings.Household_Theme}" />
-                                <TextBlock Text="{x:Static text:Strings.Household_Theme}" Style="{StaticResource SettingLabel}" />
-                            </DockPanel>
-                            <DockPanel Margin="0,18,0,0">
-                                <ToggleButton DockPanel.Dock="Right" Style="{StaticResource Switch}" IsChecked="{Binding Preferences.Sounds}" AutomationProperties.Name="{x:Static text:Strings.Household_Sounds}" />
-                                <TextBlock Text="{x:Static text:Strings.Household_Sounds}" Style="{StaticResource SettingLabel}" />
-                            </DockPanel>
-                            <DockPanel Margin="0,18,0,4">
-                                <ToggleButton DockPanel.Dock="Right" Style="{StaticResource Switch}" IsChecked="{Binding Preferences.Animations}" AutomationProperties.Name="{x:Static text:Strings.Household_Animations}" />
-                                <TextBlock Text="{x:Static text:Strings.Household_Animations}" Style="{StaticResource SettingLabel}" />
-                            </DockPanel>
-                        </StackPanel>
-                    </ContentControl>
-
-                    <TextBlock x:Name="Version" Style="{StaticResource Muted}" FontSize="12" HorizontalAlignment="Center" Margin="0,16,0,0" />
                 </StackPanel>
             </ScrollViewer>
 
