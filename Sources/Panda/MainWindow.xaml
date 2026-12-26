@@ -1,0 +1,84 @@
+<Window x:Class="Panda.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="clr-namespace:Panda.Controls"
+        xmlns:views="clr-namespace:Panda.Views"
+        xmlns:vm="clr-namespace:Panda.Core.ViewModels;assembly=Panda.Core"
+        xmlns:text="clr-namespace:Panda.Core.Localization;assembly=Panda.Core"
+        Title="{x:Static text:Strings.App_Name}"
+        Icon="/Assets/panda.ico"
+        Width="1296"
+        Height="840"
+        MinWidth="1120"
+        MinHeight="700"
+        WindowStartupLocation="CenterScreen"
+        Background="{DynamicResource BackgroundBrush}"
+        Foreground="{DynamicResource TextBrush}"
+        FontFamily="Segoe UI"
+        UseLayoutRounding="True">
+    <Grid x:Name="Shell" Background="{DynamicResource BackgroundBrush}" TextElement.Foreground="{DynamicResource TextBrush}">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="92" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+
+        <Border Background="{DynamicResource RailBrush}" BorderBrush="{DynamicResource LineBrush}" BorderThickness="0,0,1,0">
+            <DockPanel Margin="0,20,0,14">
+                <Image DockPanel.Dock="Top" Source="/Assets/panda.png" Width="54" Height="54" Margin="0,0,0,20"
+                       RenderOptions.BitmapScalingMode="HighQuality" />
+                <RadioButton DockPanel.Dock="Bottom" Style="{StaticResource NavButton}" GroupName="Navigation" Tag="household"
+                             Content="{x:Static text:Strings.Nav_Household}"
+                             IsChecked="{Binding Screen, Converter={StaticResource Same}, ConverterParameter={x:Static vm:AppScreen.Household}}" />
+                <StackPanel>
+                    <RadioButton Style="{StaticResource NavButton}" GroupName="Navigation" Tag="home"
+                                 Content="{x:Static text:Strings.Nav_Home}"
+                                 IsChecked="{Binding Screen, Converter={StaticResource Same}, ConverterParameter={x:Static vm:AppScreen.Home}}" />
+                    <RadioButton Style="{StaticResource NavButton}" GroupName="Navigation" Tag="week"
+                                 Content="{x:Static text:Strings.Nav_Week}"
+                                 IsChecked="{Binding Screen, Converter={StaticResource Same}, ConverterParameter={x:Static vm:AppScreen.Week}}" />
+                    <RadioButton Style="{StaticResource NavButton}" GroupName="Navigation" Tag="ranking"
+                                 Content="{x:Static text:Strings.Nav_Ranking}"
+                                 IsChecked="{Binding Screen, Converter={StaticResource Same}, ConverterParameter={x:Static vm:AppScreen.Ranking}}" />
+                </StackPanel>
+            </DockPanel>
+        </Border>
+
+        <Grid x:Name="Screens" Grid.Column="1">
+            <Grid.RenderTransform>
+                <TranslateTransform x:Name="ScreenShift" />
+            </Grid.RenderTransform>
+            <views:HomeView DataContext="{Binding Home}" IsAnimated="{Binding DataContext.Preferences.Animations, ElementName=Shell}"
+                            Visibility="{Binding DataContext.Screen, ElementName=Shell, Converter={StaticResource Same}, ConverterParameter={x:Static vm:AppScreen.Home}}" />
+            <views:WeekView DataContext="{Binding Week}" IsAnimated="{Binding DataContext.Preferences.Animations, ElementName=Shell}"
+                            Visibility="{Binding DataContext.Screen, ElementName=Shell, Converter={StaticResource Same}, ConverterParameter={x:Static vm:AppScreen.Week}}" />
+            <views:RankingView DataContext="{Binding Ranking}" IsAnimated="{Binding DataContext.Preferences.Animations, ElementName=Shell}"
+                               Visibility="{Binding DataContext.Screen, ElementName=Shell, Converter={StaticResource Same}, ConverterParameter={x:Static vm:AppScreen.Ranking}}" />
+            <views:HouseholdView DataContext="{Binding Household}" IsAnimated="{Binding DataContext.Preferences.Animations, ElementName=Shell}"
+                                 Visibility="{Binding DataContext.Screen, ElementName=Shell, Converter={StaticResource Same}, ConverterParameter={x:Static vm:AppScreen.Household}}" />
+        </Grid>
+
+        <Button Grid.Column="1" Style="{StaticResource RoundButton}" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,25,30,0"
+                Command="{Binding Preferences.ToggleThemeCommand}" AutomationProperties.Name="{x:Static text:Strings.Home_Theme_Tip}" ToolTip="{x:Static text:Strings.Home_Theme_Tip}">
+            <controls:Glyph Width="20" Height="20" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}">
+                <controls:Glyph.Style>
+                    <Style TargetType="controls:Glyph">
+                        <Setter Property="Kind" Value="moon" />
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding Preferences.IsDarkTheme}" Value="True">
+                                <Setter Property="Kind" Value="sun" />
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </controls:Glyph.Style>
+            </controls:Glyph>
+        </Button>
+
+        <views:CelebrationView Grid.ColumnSpan="2" DataContext="{Binding Home}"
+                               IsAnimated="{Binding DataContext.Preferences.Animations, ElementName=Shell}"
+                               Visibility="{Binding IsCelebrationVisible, Converter={StaticResource Visible}}" />
+
+        <views:WelcomeView Grid.ColumnSpan="2" DataContext="{Binding Welcome}"
+                           IsAnimated="{Binding DataContext.Preferences.Animations, ElementName=Shell}"
+                           Visibility="{Binding DataContext.IsWelcomeVisible, ElementName=Shell, Converter={StaticResource Visible}}" />
+    </Grid>
+</Window>

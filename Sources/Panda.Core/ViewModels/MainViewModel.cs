@@ -1,0 +1,106 @@
+using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
+using Panda.Core.Household;
+
+namespace Panda.Core.ViewModels;
+
+public partial class MainViewModel : ObservableObject
+{
+    private readonly HouseholdSession _session;
+    private bool _isNavigating;
+
+    public MainViewModel(
+        HouseholdSession session,
+        AppPreferences preferences,
+        HomeViewModel home,
+        WeekViewModel week,
+        RankingViewModel ranking,
+        HouseholdViewModel household,
+        WelcomeViewModel welcome)
+    {
+        ArgumentNullException.ThrowIfNull(welcome);
+
+        _session = session;
+        Preferences = preferences;
+        Home = home;
+        Week = week;
+        Ranking = ranking;
+        Household = household;
+        Welcome = welcome;
+        Welcome.Completed += OnWelcomeCompleted;
+    }
+
+    public AppPreferences Preferences { get; }
+
+    public HomeViewModel Home { get; }
+
+    public WeekViewModel Week { get; }
+
+    public RankingViewModel Ranking { get; }
+
+    public HouseholdViewModel Household { get; }
+
+    public WelcomeViewModel Welcome { get; }
+
+    [ObservableProperty]
+    public partial AppScreen Screen { get; set; }
+
+    [ObservableProperty]
+    public partial bool IsWelcomeVisible { get; set; }
+
+    public async Task InitializeAsync(CancellationToken cancellationToken = default)
+    {
+        await _session.ReloadAsync(cancellationToken);
+
+        if (_session.Members.Count == 0)
+        {
+            await Welcome.PrepareAsync(cancellationToken);
+            IsWelcomeVisible = true;
+            return;
+        }
+
+        IsWelcomeVisible = false;
+        await RefreshAsync(cancellationToken);
+    }
+
+    public Task RefreshAsync(CancellationToken cancellationToken = default) => Screen switch
+    {
+        AppScreen.Week => Week.RefreshAsync(cancellationToken),
+        AppScreen.Ranking => Ranking.RefreshAsync(cancellationToken),
+        AppScreen.Household => Household.RefreshAsync(cancellationToken),
+        _ => Home.RefreshAsync(cancellationToken),
+    };
+
+    [RelayCommand]
+    private async Task NavigateAsync(AppScreen screen)
+    {
+        _isNavigating = true;
+        try
+        {
+            Screen = screen;
+        }
+        finally
+        {
+            _isNavigating = false;
+        }
+
+        await RefreshAsync();
+    }
+
+    partial void OnScreenChanged(AppScreen value)
+    {
+        if (!_isNavigating && !IsWelcomeVisible)
+        {
+            RefreshCurrentScreen();
+        }
+    }
+
+    private async void RefreshCurrentScreen() => await RefreshAsync();
+
+    private async void OnWelcomeCompleted(object? sender, EventArgs e)
+    {
+        Screen = AppScreen.Home;
+        await Home.RefreshAsync();
+        IsWelcomeVisible = false;
+    }
+}

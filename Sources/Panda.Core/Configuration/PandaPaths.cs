@@ -1,0 +1,42 @@
+namespace Panda.Core.Configuration;
+
+public sealed class PandaPaths
+{
+    public const string DatabaseFileName = "panda.db";
+
+    public PandaPaths(string dataDirectory)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(dataDirectory);
+
+        DataDirectory = Path.GetFullPath(dataDirectory);
+        DatabasePath = Path.Combine(DataDirectory, DatabaseFileName);
+        BackupsDirectory = Path.Combine(DataDirectory, "Sauvegardes");
+        LogsDirectory = Path.Combine(DataDirectory, "Journaux");
+    }
+
+    public string DataDirectory { get; }
+
+    public string DatabasePath { get; }
+
+    public string BackupsDirectory { get; }
+
+    public string LogsDirectory { get; }
+
+    public static PandaPaths FromSettings(PandaSettings settings, string applicationDirectory)
+    {
+        ArgumentNullException.ThrowIfNull(settings);
+
+        var dataDirectory = string.IsNullOrWhiteSpace(settings.DataDirectory)
+            ? applicationDirectory
+            : Path.Combine(applicationDirectory, Environment.ExpandEnvironmentVariables(settings.DataDirectory));
+
+        return new PandaPaths(dataDirectory);
+    }
+
+    public void EnsureDirectoriesExist()
+    {
+        Directory.CreateDirectory(DataDirectory);
+        Directory.CreateDirectory(BackupsDirectory);
+        Directory.CreateDirectory(LogsDirectory);
+    }
+}

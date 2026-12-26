@@ -1,0 +1,139 @@
+<UserControl x:Class="Panda.Controls.PandaAvatar"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Width="150"
+             Height="150"
+             Focusable="False">
+    <Viewbox>
+        <Canvas x:Name="Stage" Width="150" Height="150" RenderTransformOrigin="0.5,0.5">
+            <Canvas.RenderTransform>
+                <TransformGroup>
+                    <ScaleTransform x:Name="JumpScale" />
+                    <TranslateTransform x:Name="JumpShift" />
+                </TransformGroup>
+            </Canvas.RenderTransform>
+
+            <Ellipse x:Name="ActiveRing" Canvas.Left="-8" Canvas.Top="-8" Width="166" Height="166" StrokeThickness="4" Visibility="Collapsed" />
+
+            <Ellipse Width="150" Height="150">
+                <Ellipse.Fill>
+                    <LinearGradientBrush StartPoint="0.2,0" EndPoint="0.8,1">
+                        <GradientStop Color="White" Offset="0" />
+                        <GradientStop x:Name="DiscStop" Color="#C9F5D3" Offset="1" />
+                    </LinearGradientBrush>
+                </Ellipse.Fill>
+                <Ellipse.Effect>
+                    <DropShadowEffect Color="Black" BlurRadius="20" ShadowDepth="8" Direction="270" Opacity="0.18" />
+                </Ellipse.Effect>
+            </Ellipse>
+
+            <Canvas Width="150" Height="150">
+                <Canvas.Clip>
+                    <EllipseGeometry Center="75,75" RadiusX="75" RadiusY="75" />
+                </Canvas.Clip>
+                <Canvas>
+                    <Canvas.RenderTransform>
+                        <TransformGroup>
+                            <TranslateTransform X="14" Y="-70" />
+                            <ScaleTransform ScaleX="0.3125" ScaleY="0.3125" />
+                            <TranslateTransform x:Name="Breath" />
+                        </TransformGroup>
+                    </Canvas.RenderTransform>
+
+                    <Ellipse Canvas.Left="30" Canvas.Top="388" Width="392" Height="284" Fill="#23232B" />
+                    <Ellipse Canvas.Left="122" Canvas.Top="432" Width="208" Height="240" Fill="#F4F6F8" />
+                    <Path x:Name="Scarf" Data="M78,388 Q226,506 374,388 L378,436 Q226,568 74,436 Z" Fill="#2FA872" />
+
+                    <Ellipse Canvas.Left="56" Canvas.Top="122" Width="112" Height="112" Fill="#23232B" />
+                    <Ellipse Canvas.Left="284" Canvas.Top="122" Width="112" Height="112" Fill="#23232B" />
+                    <Ellipse Canvas.Left="87" Canvas.Top="153" Width="50" Height="50" Fill="#3D3D4A" />
+                    <Ellipse Canvas.Left="315" Canvas.Top="153" Width="50" Height="50" Fill="#3D3D4A" />
+
+                    <Ellipse Canvas.Left="66" Canvas.Top="148" Width="320" Height="280">
+                        <Ellipse.Fill>
+                            <RadialGradientBrush GradientOrigin="0.42,0.32" Center="0.42,0.32" RadiusX="0.8" RadiusY="0.8">
+                                <GradientStop Color="#FFFFFF" Offset="0.55" />
+                                <GradientStop Color="#E3E9EE" Offset="1" />
+                            </RadialGradientBrush>
+                        </Ellipse.Fill>
+                    </Ellipse>
+
+                    <Path x:Name="KnotTails" Data="M314,440 l40,50 l-46,-8 z M314,440 l-6,58 l-28,-32 z" Fill="#1F8257" />
+                    <Ellipse x:Name="Knot" Canvas.Left="297" Canvas.Top="423" Width="34" Height="34" Fill="#1F8257" />
+
+                    <Ellipse Canvas.Left="120" Canvas.Top="226" Width="88" Height="112" Fill="#23232B">
+                        <Ellipse.RenderTransform>
+                            <RotateTransform Angle="22" CenterX="44" CenterY="56" />
+                        </Ellipse.RenderTransform>
+                    </Ellipse>
+                    <Ellipse Canvas.Left="244" Canvas.Top="226" Width="88" Height="112" Fill="#23232B">
+                        <Ellipse.RenderTransform>
+                            <RotateTransform Angle="-22" CenterX="44" CenterY="56" />
+                        </Ellipse.RenderTransform>
+                    </Ellipse>
+
+                    <Canvas x:Name="OpenEyes">
+                        <Ellipse Canvas.Left="151" Canvas.Top="256" Width="40" Height="40" Fill="White" />
+                        <Ellipse Canvas.Left="261" Canvas.Top="256" Width="40" Height="40" Fill="White" />
+                        <Ellipse Canvas.Left="158.5" Canvas.Top="262.5" Width="31" Height="31" Fill="#23232B" />
+                        <Ellipse Canvas.Left="262.5" Canvas.Top="262.5" Width="31" Height="31" Fill="#23232B" />
+                        <Ellipse Canvas.Left="173.5" Canvas.Top="264.5" Width="13" Height="13" Fill="White" />
+                        <Ellipse Canvas.Left="277.5" Canvas.Top="264.5" Width="13" Height="13" Fill="White" />
+                        <Ellipse Canvas.Left="166" Canvas.Top="282" Width="6" Height="6" Fill="White" />
+                        <Ellipse Canvas.Left="270" Canvas.Top="282" Width="6" Height="6" Fill="White" />
+                    </Canvas>
+                    <Canvas x:Name="HappyEyes" Visibility="Collapsed">
+                        <Path Data="M152,286 Q171,260 190,286" Stroke="White" StrokeThickness="9" StrokeStartLineCap="Round" StrokeEndLineCap="Round" />
+                        <Path Data="M262,286 Q281,260 300,286" Stroke="White" StrokeThickness="9" StrokeStartLineCap="Round" StrokeEndLineCap="Round" />
+                    </Canvas>
+
+                    <Ellipse Canvas.Left="91" Canvas.Top="324" Width="50" Height="32" Fill="#FFAFC0" Opacity="0.9" />
+                    <Ellipse Canvas.Left="311" Canvas.Top="324" Width="50" Height="32" Fill="#FFAFC0" Opacity="0.9" />
+
+                    <Ellipse Canvas.Left="207" Canvas.Top="313" Width="38" Height="26" Fill="#23232B" />
+                    <Path Data="M226,338 V348" Stroke="#23232B" StrokeThickness="5" StrokeStartLineCap="Round" StrokeEndLineCap="Round" />
+
+                    <Canvas x:Name="BigSmile">
+                        <Path Data="M194,348 Q226,398 258,348 Q226,360 194,348 Z" Fill="#23232B" Stroke="#23232B" StrokeThickness="5" StrokeLineJoin="Round" />
+                        <Ellipse Canvas.Left="214" Canvas.Top="361" Width="24" Height="14" Fill="#FF8FA8" />
+                    </Canvas>
+                    <Canvas x:Name="Effort" Visibility="Collapsed">
+                        <Path Data="M206,350 Q226,364 246,350" Stroke="#23232B" StrokeThickness="7" StrokeStartLineCap="Round" StrokeEndLineCap="Round" />
+                        <Path Data="M362,184 c10,16 16,24 16,33 a16,16 0 0 1 -32,0 c0,-9 6,-17 16,-33 z" Fill="#8FD3FF" />
+                        <Path Data="M356,214 a8,8 0 0 0 6,10" Stroke="White" StrokeThickness="3.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round" />
+                    </Canvas>
+                </Canvas>
+            </Canvas>
+
+            <Ellipse x:Name="Ring" Width="150" Height="150" StrokeThickness="5" Stroke="#2FA872" />
+
+            <Canvas x:Name="Crown" Canvas.Left="43" Canvas.Top="-30" Width="64" Height="44" Visibility="Collapsed" RenderTransformOrigin="0.5,0.5">
+                <Canvas.RenderTransform>
+                    <TransformGroup>
+                        <RotateTransform Angle="-8" />
+                        <TranslateTransform x:Name="CrownShift" />
+                    </TransformGroup>
+                </Canvas.RenderTransform>
+                <Canvas.Effect>
+                    <DropShadowEffect Color="#BE7800" BlurRadius="6" ShadowDepth="4" Direction="270" Opacity="0.4" />
+                </Canvas.Effect>
+                <Canvas>
+                    <Canvas.RenderTransform>
+                        <ScaleTransform ScaleX="1.4545" ScaleY="1.4545" />
+                    </Canvas.RenderTransform>
+                    <Path Data="M3,26 L6,7 l9,9 l7,-14 l7,14 l9,-9 l3,19 z" Stroke="#E79B2C" StrokeThickness="1.5" StrokeLineJoin="Round">
+                        <Path.Fill>
+                            <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                <GradientStop Color="#FFE27A" Offset="0" />
+                                <GradientStop Color="#FFB52E" Offset="1" />
+                            </LinearGradientBrush>
+                        </Path.Fill>
+                    </Path>
+                    <Ellipse Canvas.Left="3" Canvas.Top="3" Width="6" Height="6" Fill="#FFE27A" />
+                    <Ellipse Canvas.Left="19" Canvas.Top="-0.2" Width="6" Height="6" Fill="#FFE27A" />
+                    <Ellipse Canvas.Left="35" Canvas.Top="3" Width="6" Height="6" Fill="#FFE27A" />
+                </Canvas>
+            </Canvas>
+        </Canvas>
+    </Viewbox>
+</UserControl>

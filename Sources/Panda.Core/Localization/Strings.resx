@@ -1,0 +1,279 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="App_Name" xml:space="preserve">
+    <value>Panda</value>
+  </data>
+  <data name="Celebration_Button" xml:space="preserve">
+    <value>Bravo !</value>
+  </data>
+  <data name="Celebration_Score_Format" xml:space="preserve">
+    <value>{0} à {1}</value>
+  </data>
+  <data name="Celebration_Title_Format" xml:space="preserve">
+    <value>{0} a gagné la semaine dernière !</value>
+  </data>
+  <data name="Count_Chores_One" xml:space="preserve">
+    <value>{0} tâche</value>
+  </data>
+  <data name="Count_Chores_Other" xml:space="preserve">
+    <value>{0} tâches</value>
+  </data>
+  <data name="Count_Points_One" xml:space="preserve">
+    <value>{0} point</value>
+  </data>
+  <data name="Count_Points_Other" xml:space="preserve">
+    <value>{0} points</value>
+  </data>
+  <data name="Format_Gain" xml:space="preserve">
+    <value>+{0}</value>
+  </data>
+  <data name="Format_LongDay" xml:space="preserve">
+    <value>{0:dddd d MMMM}</value>
+  </data>
+  <data name="Format_ShortDay" xml:space="preserve">
+    <value>{0:dd/MM}</value>
+  </data>
+  <data name="Format_Time" xml:space="preserve">
+    <value>{0:HH:mm}</value>
+  </data>
+  <data name="Home_Comment_Confirm" xml:space="preserve">
+    <value>Cocher</value>
+  </data>
+  <data name="Home_Comment_Tip" xml:space="preserve">
+    <value>Clic droit : cocher avec un commentaire</value>
+  </data>
+  <data name="Home_Comment_Title" xml:space="preserve">
+    <value>Ajouter un commentaire</value>
+  </data>
+  <data name="Home_Hint_Format" xml:space="preserve">
+    <value>Un clic = une croix pour {0}</value>
+  </data>
+  <data name="Home_NoCategory" xml:space="preserve">
+    <value>Toutes les catégories sont masquées. Va dans Foyer pour en afficher.</value>
+  </data>
+  <data name="Home_Player_Tip" xml:space="preserve">
+    <value>Cliquer pour cocher à la place de ce profil</value>
+  </data>
+  <data name="Home_Points_Unit" xml:space="preserve">
+    <value>pts</value>
+  </data>
+  <data name="Home_Standing_Lead_One" xml:space="preserve">
+    <value>{0} mène de {1} point</value>
+  </data>
+  <data name="Home_Standing_Lead_Other" xml:space="preserve">
+    <value>{0} mène de {1} points</value>
+  </data>
+  <data name="Home_Standing_Start" xml:space="preserve">
+    <value>La semaine commence !</value>
+  </data>
+  <data name="Home_Standing_Tie" xml:space="preserve">
+    <value>Égalité parfaite !</value>
+  </data>
+  <data name="Home_Theme_Tip" xml:space="preserve">
+    <value>Thème clair ou sombre</value>
+  </data>
+  <data name="Home_Title" xml:space="preserve">
+    <value>Cette semaine</value>
+  </data>
+  <data name="Home_Toast_Format" xml:space="preserve">
+    <value>+{0} pour {1}</value>
+  </data>
+  <data name="Home_Today_Format" xml:space="preserve">
+    <value>+{0} aujourd'hui</value>
+  </data>
+  <data name="Home_Undo" xml:space="preserve">
+    <value>Annuler</value>
+  </data>
+  <data name="Home_WeekEnds" xml:space="preserve">
+    <value>La semaine se termine dimanche soir</value>
+  </data>
+  <data name="Home_You" xml:space="preserve">
+    <value>C'EST TOI</value>
+  </data>
+  <data name="Household_Animations" xml:space="preserve">
+    <value>Animations</value>
+  </data>
+  <data name="Household_Categories_Hint" xml:space="preserve">
+    <value>Masquer ne supprime rien : l'historique est conservé.</value>
+  </data>
+  <data name="Household_Categories_Title" xml:space="preserve">
+    <value>Catégories et tâches</value>
+  </data>
+  <data name="Household_Error_Name" xml:space="preserve">
+    <value>Le prénom doit faire entre 1 et 30 caractères.</value>
+  </data>
+  <data name="Household_Language" xml:space="preserve">
+    <value>Langue</value>
+  </data>
+  <data name="Household_Me" xml:space="preserve">
+    <value>C'est moi</value>
+  </data>
+  <data name="Household_Me_Tip" xml:space="preserve">
+    <value>Le profil qui coche sur cet appareil</value>
+  </data>
+  <data name="Household_NewChore_Add" xml:space="preserve">
+    <value>Ajouter</value>
+  </data>
+  <data name="Household_NewChore_Placeholder" xml:space="preserve">
+    <value>Nouvelle tâche</value>
+  </data>
+  <data name="Household_Points_Less_Tip" xml:space="preserve">
+    <value>Un point de moins</value>
+  </data>
+  <data name="Household_Points_More_Tip" xml:space="preserve">
+    <value>Un point de plus</value>
+  </data>
+  <data name="Household_Profiles_Title" xml:space="preserve">
+    <value>Profils</value>
+  </data>
+  <data name="Household_Settings_Title" xml:space="preserve">
+    <value>Réglages</value>
+  </data>
+  <data name="Household_Sounds" xml:space="preserve">
+    <value>Sons</value>
+  </data>
+  <data name="Household_Theme" xml:space="preserve">
+    <value>Thème sombre</value>
+  </data>
+  <data name="Household_Title" xml:space="preserve">
+    <value>Foyer</value>
+  </data>
+  <data name="Household_Visible_Tip" xml:space="preserve">
+    <value>Afficher ou masquer</value>
+  </data>
+  <data name="Nav_Home" xml:space="preserve">
+    <value>Accueil</value>
+  </data>
+  <data name="Nav_Household" xml:space="preserve">
+    <value>Foyer</value>
+  </data>
+  <data name="Nav_Ranking" xml:space="preserve">
+    <value>Classement</value>
+  </data>
+  <data name="Nav_Week" xml:space="preserve">
+    <value>Semaine</value>
+  </data>
+  <data name="Ranking_Categories_Empty" xml:space="preserve">
+    <value>Aucune croix sur cette période.</value>
+  </data>
+  <data name="Ranking_Categories_Title" xml:space="preserve">
+    <value>Qui fait quoi</value>
+  </data>
+  <data name="Ranking_Cumulative_Title" xml:space="preserve">
+    <value>Cumul des points</value>
+  </data>
+  <data name="Ranking_LastWeek_None" xml:space="preserve">
+    <value>Pas encore de semaine terminée</value>
+  </data>
+  <data name="Ranking_LastWeek_Tie" xml:space="preserve">
+    <value>Égalité la semaine dernière</value>
+  </data>
+  <data name="Ranking_LastWeek_Winner_Format" xml:space="preserve">
+    <value>{0} a gagné la semaine dernière</value>
+  </data>
+  <data name="Ranking_Period_Quarter" xml:space="preserve">
+    <value>3 mois</value>
+  </data>
+  <data name="Ranking_Period_Weeks" xml:space="preserve">
+    <value>5 semaines</value>
+  </data>
+  <data name="Ranking_Period_Year" xml:space="preserve">
+    <value>1 an</value>
+  </data>
+  <data name="Ranking_Score_Format" xml:space="preserve">
+    <value>{0} {1}</value>
+  </data>
+  <data name="Ranking_Streak_Format" xml:space="preserve">
+    <value>{0} semaines gagnées d'affilée</value>
+  </data>
+  <data name="Ranking_Title" xml:space="preserve">
+    <value>Classement</value>
+  </data>
+  <data name="Ranking_Totals_Title" xml:space="preserve">
+    <value>Depuis le début</value>
+  </data>
+  <data name="Ranking_Weekly_Title" xml:space="preserve">
+    <value>Points par semaine</value>
+  </data>
+  <data name="Startup_Failed_Format" xml:space="preserve">
+    <value>Panda n'a pas pu démarrer : {0}</value>
+  </data>
+  <data name="Startup_MissingFiles" xml:space="preserve">
+    <value>Des fichiers de Panda sont manquants. Réinstalle l'application.</value>
+  </data>
+  <data name="Week_Empty_Current" xml:space="preserve">
+    <value>Rien de coché cette semaine. À vos plumeaux !</value>
+  </data>
+  <data name="Week_Empty_Past" xml:space="preserve">
+    <value>Rien n'a été coché cette semaine-là.</value>
+  </data>
+  <data name="Week_Filter_All" xml:space="preserve">
+    <value>Tous</value>
+  </data>
+  <data name="Week_FormerMember" xml:space="preserve">
+    <value>Ancien profil</value>
+  </data>
+  <data name="Week_Next_Tip" xml:space="preserve">
+    <value>Semaine suivante</value>
+  </data>
+  <data name="Week_Previous_Tip" xml:space="preserve">
+    <value>Semaine précédente</value>
+  </data>
+  <data name="Week_Range" xml:space="preserve">
+    <value>du lundi {0:d MMMM} au dimanche {1:d MMMM}</value>
+  </data>
+  <data name="Week_Range_SameMonth" xml:space="preserve">
+    <value>du lundi {0:%d} au dimanche {1:d MMMM}</value>
+  </data>
+  <data name="Week_Remove_Tip" xml:space="preserve">
+    <value>Supprimer cette croix</value>
+  </data>
+  <data name="Week_Title_Current" xml:space="preserve">
+    <value>Cette semaine</value>
+  </data>
+  <data name="Week_Title_Past" xml:space="preserve">
+    <value>Une semaine passée</value>
+  </data>
+  <data name="Week_Title_Previous" xml:space="preserve">
+    <value>La semaine dernière</value>
+  </data>
+  <data name="Week_Today" xml:space="preserve">
+    <value>Revenir à cette semaine</value>
+  </data>
+  <data name="Welcome_Categories_Hint" xml:space="preserve">
+    <value>Tu pourras changer d'avis dans Foyer.</value>
+  </data>
+  <data name="Welcome_Categories_Title" xml:space="preserve">
+    <value>Qu'est-ce qui vous concerne ?</value>
+  </data>
+  <data name="Welcome_Error_SameName" xml:space="preserve">
+    <value>Choisis deux prénoms différents.</value>
+  </data>
+  <data name="Welcome_First_Label" xml:space="preserve">
+    <value>Ton prénom</value>
+  </data>
+  <data name="Welcome_Second_Label" xml:space="preserve">
+    <value>Le prénom de ton ou ta partenaire</value>
+  </data>
+  <data name="Welcome_Start" xml:space="preserve">
+    <value>C'est parti !</value>
+  </data>
+  <data name="Welcome_Subtitle" xml:space="preserve">
+    <value>Le ménage à deux, en points et dans la bonne humeur.</value>
+  </data>
+  <data name="Welcome_Title" xml:space="preserve">
+    <value>Bienvenue dans Panda</value>
+  </data>
+</root>

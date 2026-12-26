@@ -1,0 +1,214 @@
+<UserControl x:Class="Panda.Views.HouseholdView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="clr-namespace:Panda.Controls"
+             xmlns:views="clr-namespace:Panda.Views"
+             xmlns:text="clr-namespace:Panda.Core.Localization;assembly=Panda.Core"
+             x:Name="Root">
+    <UserControl.Resources>
+        <Style x:Key="SettingLabel" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="15" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+        </Style>
+        <Style x:Key="CategoryRow" TargetType="Button">
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Back" CornerRadius="14" Background="Transparent" Padding="8,7">
+                            <ContentPresenter />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Back" Property="Background" Value="{DynamicResource ChipBrush}" />
+                            </Trigger>
+                            <DataTrigger Binding="{Binding IsSelected}" Value="True">
+                                <Setter TargetName="Back" Property="Background" Value="{DynamicResource ChipHoverBrush}" />
+                            </DataTrigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </UserControl.Resources>
+
+    <Grid Margin="30,22,30,24">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="48" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <TextBlock Text="{x:Static text:Strings.Household_Title}" Style="{StaticResource ScreenTitle}" />
+
+        <Grid Grid.Row="1" Margin="0,16,0,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="430" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <ScrollViewer VerticalScrollBarVisibility="Auto" Focusable="False" Margin="-10,-6,0,-10" Padding="10,6,10,10">
+                <StackPanel>
+                    <ContentControl Style="{StaticResource Card}" Margin="0,0,0,20">
+                        <StackPanel>
+                            <TextBlock Text="{x:Static text:Strings.Household_Profiles_Title}" Style="{StaticResource SectionTitle}" Margin="0,0,0,8" />
+                            <ItemsControl ItemsSource="{Binding Members}" Focusable="False">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <views:ProfileEditor Margin="4,14,0,4" ShowActivation="True"
+                                                             IsAnimated="{Binding IsAnimated, ElementName=Root}" />
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                            <TextBlock Text="{Binding MemberError}" Foreground="{StaticResource DangerBrush}" FontSize="13" Margin="0,10,0,0" TextWrapping="Wrap"
+                                       Visibility="{Binding MemberError, Converter={StaticResource Visible}}" />
+                        </StackPanel>
+                    </ContentControl>
+
+                    <ContentControl Style="{StaticResource Card}">
+                        <StackPanel>
+                            <TextBlock Text="{x:Static text:Strings.Household_Settings_Title}" Style="{StaticResource SectionTitle}" Margin="0,0,0,8" />
+                            <DockPanel Margin="0,10,0,0">
+                                <ListBox DockPanel.Dock="Right" Style="{StaticResource ChipList}" ItemsSource="{Binding Preferences.Languages}"
+                                         SelectedItem="{Binding Preferences.Language}" DisplayMemberPath="Name" />
+                                <TextBlock Text="{x:Static text:Strings.Household_Language}" Style="{StaticResource SettingLabel}" />
+                            </DockPanel>
+                            <DockPanel Margin="0,18,0,0">
+                                <ToggleButton DockPanel.Dock="Right" Style="{StaticResource Switch}" IsChecked="{Binding Preferences.IsDarkTheme}" AutomationProperties.Name="{x:Static text:Strings.Household_Theme}" />
+                                <TextBlock Text="{x:Static text:Strings.Household_Theme}" Style="{StaticResource SettingLabel}" />
+                            </DockPanel>
+                            <DockPanel Margin="0,18,0,0">
+                                <ToggleButton DockPanel.Dock="Right" Style="{StaticResource Switch}" IsChecked="{Binding Preferences.Sounds}" AutomationProperties.Name="{x:Static text:Strings.Household_Sounds}" />
+                                <TextBlock Text="{x:Static text:Strings.Household_Sounds}" Style="{StaticResource SettingLabel}" />
+                            </DockPanel>
+                            <DockPanel Margin="0,18,0,4">
+                                <ToggleButton DockPanel.Dock="Right" Style="{StaticResource Switch}" IsChecked="{Binding Preferences.Animations}" AutomationProperties.Name="{x:Static text:Strings.Household_Animations}" />
+                                <TextBlock Text="{x:Static text:Strings.Household_Animations}" Style="{StaticResource SettingLabel}" />
+                            </DockPanel>
+                        </StackPanel>
+                    </ContentControl>
+
+                    <TextBlock x:Name="Version" Style="{StaticResource Muted}" FontSize="12" HorizontalAlignment="Center" Margin="0,16,0,0" />
+                </StackPanel>
+            </ScrollViewer>
+
+            <ContentControl Grid.Column="1" Style="{StaticResource Card}" Margin="10,0,0,0" Padding="22,20,12,14">
+                <DockPanel>
+                    <StackPanel DockPanel.Dock="Top" Margin="0,0,0,14">
+                        <TextBlock Text="{x:Static text:Strings.Household_Categories_Title}" Style="{StaticResource SectionTitle}" />
+                        <TextBlock Text="{x:Static text:Strings.Household_Categories_Hint}" Style="{StaticResource Muted}" Margin="0,4,0,0" />
+                    </StackPanel>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="270" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+
+                        <ScrollViewer VerticalScrollBarVisibility="Auto" Focusable="False" Margin="-8,0,0,0">
+                            <ItemsControl ItemsSource="{Binding Categories}" Focusable="False" Margin="0,0,8,0">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Button Style="{StaticResource CategoryRow}" Margin="0,0,0,2" AutomationProperties.Name="{Binding Name}"
+                                                Command="{Binding DataContext.SelectCategoryCommand, ElementName=Root}" CommandParameter="{Binding}">
+                                            <DockPanel>
+                                                <Border x:Name="Icon" Style="{StaticResource Pastille}" DockPanel.Dock="Left">
+                                                    <Border.Background>
+                                                        <MultiBinding Converter="{StaticResource Gradient}">
+                                                            <Binding Path="Color" />
+                                                            <Binding Path="ColorLight" />
+                                                        </MultiBinding>
+                                                    </Border.Background>
+                                                    <controls:Glyph Kind="{Binding Icon}" Stroke="White" Width="20" Height="20" />
+                                                </Border>
+                                                <controls:CommandToggle DockPanel.Dock="Right" Style="{StaticResource Switch}" ToolTip="{x:Static text:Strings.Household_Visible_Tip}"
+                                                              IsChecked="{Binding IsVisible, Mode=OneWay}" AutomationProperties.Name="{Binding Name}" Command="{Binding ToggleVisibleCommand}" />
+                                                <StackPanel x:Name="Texts" VerticalAlignment="Center" Margin="12,0,8,0">
+                                                    <TextBlock Text="{Binding Name}" FontSize="14.5" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
+                                                    <TextBlock Text="{Binding CountText}" Style="{StaticResource Muted}" FontSize="12" />
+                                                </StackPanel>
+                                            </DockPanel>
+                                        </Button>
+                                        <DataTemplate.Triggers>
+                                            <DataTrigger Binding="{Binding IsVisible}" Value="False">
+                                                <Setter TargetName="Icon" Property="Opacity" Value="0.4" />
+                                                <Setter TargetName="Texts" Property="Opacity" Value="0.5" />
+                                            </DataTrigger>
+                                        </DataTemplate.Triggers>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </ScrollViewer>
+
+                        <DockPanel Grid.Column="1" Margin="14,0,0,0">
+                            <DockPanel DockPanel.Dock="Bottom" Margin="0,12,10,0">
+                                <Button DockPanel.Dock="Right" Style="{StaticResource PrimaryButton}" Content="{x:Static text:Strings.Household_NewChore_Add}"
+                                        Command="{Binding AddChoreCommand}" FontSize="14" Padding="20,9" Margin="12,0,0,0" VerticalAlignment="Center" />
+                                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Margin="12,0,0,0" VerticalAlignment="Center">
+                                    <Button Style="{StaticResource IconButton}" Command="{Binding DecreaseNewPointsCommand}" ToolTip="{x:Static text:Strings.Household_Points_Less_Tip}" AutomationProperties.Name="{x:Static text:Strings.Household_Points_Less_Tip}">
+                                        <controls:Glyph Kind="minus" Width="14" Height="14" Thickness="2.4"
+                                                        Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                                    </Button>
+                                    <TextBlock Text="{Binding NewChorePoints}" FontSize="15" FontWeight="Bold" Width="30" TextAlignment="Center" VerticalAlignment="Center" />
+                                    <Button Style="{StaticResource IconButton}" Command="{Binding IncreaseNewPointsCommand}" ToolTip="{x:Static text:Strings.Household_Points_More_Tip}" AutomationProperties.Name="{x:Static text:Strings.Household_Points_More_Tip}">
+                                        <controls:Glyph Kind="plus" Width="14" Height="14" Thickness="2.4"
+                                                        Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                                    </Button>
+                                </StackPanel>
+                                <Grid>
+                                    <TextBox x:Name="NewChore" Style="{StaticResource Field}" Text="{Binding NewChoreName, UpdateSourceTrigger=PropertyChanged}"
+                                             MaxLength="{Binding MaxChoreNameLength}" AutomationProperties.Name="{x:Static text:Strings.Household_NewChore_Placeholder}" KeyDown="OnNewChoreKeyDown" />
+                                    <TextBlock Text="{x:Static text:Strings.Household_NewChore_Placeholder}" Style="{StaticResource Muted}" FontSize="15"
+                                               IsHitTestVisible="False" VerticalAlignment="Center" Margin="16,0,0,0"
+                                               Visibility="{Binding NewChoreName, Converter={StaticResource Visible}, ConverterParameter=invert}" />
+                                </Grid>
+                            </DockPanel>
+
+                            <ScrollViewer VerticalScrollBarVisibility="Auto" Focusable="False">
+                                <ItemsControl ItemsSource="{Binding SelectedCategory.Chores}" Focusable="False" Margin="0,0,10,0">
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate>
+                                            <Border CornerRadius="14" Background="{DynamicResource ChipBrush}" Padding="16,7,12,7" Margin="0,0,0,8">
+                                                <DockPanel>
+                                                    <controls:CommandToggle DockPanel.Dock="Right" Style="{StaticResource Switch}" Margin="16,0,0,0"
+                                                                  ToolTip="{x:Static text:Strings.Household_Visible_Tip}"
+                                                                  IsChecked="{Binding IsVisible, Mode=OneWay}" AutomationProperties.Name="{Binding Name}" Command="{Binding ToggleVisibleCommand}" />
+                                                    <StackPanel x:Name="Points" DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                                                        <Button Style="{StaticResource IconButton}" Command="{Binding DecreaseCommand}" ToolTip="{x:Static text:Strings.Household_Points_Less_Tip}" AutomationProperties.Name="{x:Static text:Strings.Household_Points_Less_Tip}">
+                                                            <controls:Glyph Kind="minus" Width="14" Height="14" Thickness="2.4"
+                                                                            Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                                                        </Button>
+                                                        <Border CornerRadius="10" MinWidth="42" Padding="8,5" Margin="8,0">
+                                                            <Border.Background>
+                                                                <MultiBinding Converter="{StaticResource Gradient}">
+                                                                    <Binding Path="Color" />
+                                                                    <Binding Path="ColorLight" />
+                                                                </MultiBinding>
+                                                            </Border.Background>
+                                                            <TextBlock Text="{Binding Points, StringFormat=+{0}}" Foreground="White" FontWeight="Bold" FontSize="14" HorizontalAlignment="Center" />
+                                                        </Border>
+                                                        <Button Style="{StaticResource IconButton}" Command="{Binding IncreaseCommand}" ToolTip="{x:Static text:Strings.Household_Points_More_Tip}" AutomationProperties.Name="{x:Static text:Strings.Household_Points_More_Tip}">
+                                                            <controls:Glyph Kind="plus" Width="14" Height="14" Thickness="2.4"
+                                                                            Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                                                        </Button>
+                                                    </StackPanel>
+                                                    <TextBlock x:Name="Name" Text="{Binding Name}" FontSize="15" FontWeight="SemiBold" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+                                                </DockPanel>
+                                            </Border>
+                                            <DataTemplate.Triggers>
+                                                <DataTrigger Binding="{Binding IsVisible}" Value="False">
+                                                    <Setter TargetName="Name" Property="Opacity" Value="0.45" />
+                                                    <Setter TargetName="Points" Property="Opacity" Value="0.45" />
+                                                </DataTrigger>
+                                            </DataTemplate.Triggers>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </ScrollViewer>
+                        </DockPanel>
+                    </Grid>
+                </DockPanel>
+            </ContentControl>
+        </Grid>
+    </Grid>
+</UserControl>

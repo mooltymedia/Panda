@@ -1,0 +1,24 @@
+namespace Panda.Core.Configuration;
+
+public sealed class PandaSettings
+{
+    public const string SectionName = "Panda";
+
+    public string Language { get; set; } = string.Empty;
+
+    public string DataDirectory { get; set; } = string.Empty;
+
+    public string Theme { get; set; } = AppThemes.Light;
+
+    public bool Sounds { get; set; } = true;
+
+    public bool Animations { get; set; } = true;
+
+    public string ActiveMemberId { get; set; } = string.Empty;
+
+    public string CelebratedWeek { get; set; } = string.Empty;
+
+    public bool Demo { get; set; }
+
+    public string CaptureDirectory { get; set; } = string.Empty;
+}

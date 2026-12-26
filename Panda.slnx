@@ -8,6 +8,7 @@
     <File Path="README.md" />
   </Folder>
   <Folder Name="/Sources/">
+    <Project Path="Sources/Panda/Panda.csproj" />
     <Project Path="Sources/Panda.Core/Panda.Core.csproj" />
   </Folder>
   <Folder Name="/Tests/">

@@ -1,0 +1,17 @@
+{
+  "profiles": {
+    "Panda": {
+      "commandName": "Project",
+      "environmentVariables": {
+        "Panda__DataDirectory": "..\\..\\..\\..\\..\\..\\..\\Données"
+      }
+    },
+    "Panda (démo)": {
+      "commandName": "Project",
+      "commandLineArgs": "--Panda:Demo=true",
+      "environmentVariables": {
+        "Panda__DataDirectory": "..\\..\\..\\..\\..\\..\\..\\Données\\Démo"
+      }
+    }
+  }
+}
