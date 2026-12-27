@@ -36,6 +36,6 @@ It is only used to read the invitation QR code, when you ask for it. You can als
 
 ## Questions?
 
-Write to: ADDRESS TO BE ADDED
+Write to: mooltymedia@gmail.com
 
 If this page changes, the date at the top changes too.

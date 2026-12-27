@@ -36,6 +36,6 @@ Il sert seulement à lire le QR code d'invitation, quand tu le demandes. Tu peux
 
 ## Une question ?
 
-Écris à : ADRESSE À COMPLÉTER
+Écris à : mooltymedia@gmail.com
 
 Si cette page change, la date en haut change aussi.
