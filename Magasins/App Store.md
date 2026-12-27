@@ -19,5 +19,5 @@ Le script vérifie que les fichiers vont ensemble, puis les envoie au dépôt en
 ## À chaque envoi
 
 1. Lancer la tâche "Panda TestFlight" sur la branche `main`. Son numéro devient le numéro de build.
-2. Attendre le mail d'Apple. Au premier envoi, répondre à la question sur le chiffrement : Panda n'utilise que le chiffrement fourni par iOS, donc aucun des algorithmes proposés dans la liste, et aucun document n'est demandé.
+2. Attendre le mail d'Apple. La question sur le chiffrement n'est plus posée : la réponse est dans `Info.plist` (`ITSAppUsesNonExemptEncryption` à `false`), car Panda n'utilise que le chiffrement fourni par iOS. À revoir si l'application embarque un jour son propre chiffrement.
 3. Ajouter la version à un groupe de test interne, puis l'installer avec l'application TestFlight de l'iPhone.
