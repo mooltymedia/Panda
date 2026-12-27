@@ -33,6 +33,7 @@
     <MauiIcon Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'android'" Include="Resources\AppIcon\appicon.svg" ForegroundFile="Resources\AppIcon\appiconfg.svg" ForegroundScale="1" Color="#63CE8B" />
     <MauiIcon Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) != 'android'" Include="Resources\AppIcon\appicon.svg" ForegroundFile="Resources\AppIcon\Full\appiconfg.svg" ForegroundScale="1" Color="#63CE8B" />
     <MauiImage Include="Resources\Images\mooltymedia.svg" BaseSize="320,72" />
+    <MauiImage Include="Resources\Images\pandalogo.svg" BaseSize="120,120" />
     <MauiSplashScreen Include="Resources\Splash\splash.svg" Color="#63CE8B" BaseSize="160,160" />
   </ItemGroup>
 

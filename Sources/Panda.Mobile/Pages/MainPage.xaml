@@ -116,7 +116,7 @@
 
         <c:Sheet IsOpen="{Binding IsAboutVisible}" CloseCommand="{Binding ClosePanelCommand}">
             <VerticalStackLayout Spacing="10">
-                <c:PandaAvatar WidthRequest="120" HeightRequest="120" HorizontalOptions="Center" />
+                <Image Source="pandalogo.png" WidthRequest="104" HeightRequest="104" Aspect="AspectFit" HorizontalOptions="Center" Margin="0,8,0,0" SemanticProperties.Description="Panda" />
                 <Label Text="{Binding About.Name}" FontSize="26" FontAttributes="Bold" HorizontalTextAlignment="Center" />
                 <HorizontalStackLayout Spacing="5" HorizontalOptions="Center">
                     <Label Text="{x:Static text:Strings.About_Version}" Style="{StaticResource MutedText}" />
