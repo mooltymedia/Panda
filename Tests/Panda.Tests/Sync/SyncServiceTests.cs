@@ -220,6 +220,105 @@ public sealed class SyncServiceTests
     }
 
     [Fact]
+    public async Task Repair_RebuildsTheHouseholdWhenTheServerLostEverything()
+    {
+        await using var server = await LocalServer.StartAsync();
+        using var lea = await SyncedDevice.CreateAsync(server.CreateClient());
+        using var tom = await SyncedDevice.CreateAsync(server.CreateClient());
+        var cancellationToken = TestContext.Current.CancellationToken;
+        var first = await lea.Household.Members.AddAsync("Léa", MemberColors.Bamboo, cancellationToken);
+        var second = await lea.Household.Members.AddAsync("Tom", MemberColors.Mandarin, cancellationToken);
+        var chore = await FirstChoreAsync(lea);
+        await LinkAsync(lea, tom);
+        await lea.Household.TickOnAsync(first, chore, TestHousehold.Monday);
+        await lea.SyncAsync();
+        await tom.SyncAsync();
+        Assert.False(await lea.Service.RepairAsync(cancellationToken));
+        Assert.False(await tom.Service.RepairAsync(cancellationToken));
+
+        await tom.Household.TickOnAsync(second, chore, TestHousehold.Monday.AddDays(1));
+        await tom.Service.PushAsync(cancellationToken);
+        await server.LoseDataAsync();
+        await lea.Household.TickOnAsync(first, chore, TestHousehold.Monday.AddDays(2));
+
+        var failure = await Assert.ThrowsAsync<SyncServerException>(() => lea.Service.PullAsync(0, cancellationToken));
+        Assert.Equal(SyncFailure.Refused, failure.Failure);
+
+        Assert.True(await lea.Service.RepairAsync(cancellationToken));
+        await lea.SyncAsync();
+        Assert.True(await tom.Service.RepairAsync(cancellationToken));
+        await tom.SyncAsync();
+        await lea.SyncAsync();
+
+        Assert.Equal(3, await lea.LiveTicksAsync());
+        Assert.Equal(3, await tom.LiveTicksAsync());
+        Assert.Equal(["Léa", "Tom"], await tom.NamesAsync());
+        Assert.False(await lea.Service.RepairAsync(cancellationToken));
+        Assert.False(await tom.Service.RepairAsync(cancellationToken));
+        Assert.Equal(0, await lea.Store.CountPendingAsync(cancellationToken));
+    }
+
+    [Fact]
+    public async Task Repair_NoticesAnOldBackupEvenWhenTheNumbersMatchAgain()
+    {
+        await using var server = await LocalServer.StartAsync();
+        using var lea = await SyncedDevice.CreateAsync(server.CreateClient());
+        using var tom = await SyncedDevice.CreateAsync(server.CreateClient());
+        var cancellationToken = TestContext.Current.CancellationToken;
+        var first = await lea.Household.Members.AddAsync("Léa", MemberColors.Bamboo, cancellationToken);
+        var second = await lea.Household.Members.AddAsync("Tom", MemberColors.Mandarin, cancellationToken);
+        var chore = await FirstChoreAsync(lea);
+        await LinkAsync(lea, tom);
+        await lea.SyncAsync();
+        await tom.SyncAsync();
+        var backup = await server.SaveDataAsync();
+
+        await tom.Household.TickOnAsync(second, chore, TestHousehold.Monday);
+        await tom.SyncAsync();
+        await server.RestoreDataAsync(backup);
+        await lea.Household.TickOnAsync(first, chore, TestHousehold.Monday.AddDays(1));
+        await lea.SyncAsync();
+        await tom.Service.PullAsync(0, cancellationToken);
+        Assert.Equal(1, await tom.LiveTicksAsync());
+
+        Assert.True(await tom.Service.RepairAsync(cancellationToken));
+        await tom.SyncAsync();
+        await lea.SyncAsync();
+
+        Assert.Equal(2, await tom.LiveTicksAsync());
+        Assert.Equal(2, await lea.LiveTicksAsync());
+    }
+
+    [Fact]
+    public async Task Run_RebuildsALostHouseholdInTheBackground()
+    {
+        await using var server = await LocalServer.StartAsync();
+        using var lea = await SyncedDevice.CreateAsync(server.CreateClient());
+        using var tom = await SyncedDevice.CreateAsync(server.CreateClient());
+        var cancellationToken = TestContext.Current.CancellationToken;
+        var first = await lea.Household.Members.AddAsync("Léa", MemberColors.Bamboo, cancellationToken);
+        var chore = await FirstChoreAsync(lea);
+        await LinkAsync(lea, tom);
+        await lea.Household.TickOnAsync(first, chore, TestHousehold.Monday);
+        await lea.SyncAsync();
+        await server.LoseDataAsync();
+        using var stop = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
+        var loops = Task.WhenAll(lea.Service.RunAsync(stop.Token), tom.Service.RunAsync(stop.Token));
+
+        for (var attempt = 0; attempt < 200 && await tom.LiveTicksAsync() == 0; attempt++)
+        {
+            lea.Household.Clock.Advance(TimeSpan.FromSeconds(1));
+            tom.Household.Clock.Advance(TimeSpan.FromSeconds(1));
+            await Task.Delay(50, cancellationToken);
+        }
+
+        Assert.Equal(1, await tom.LiveTicksAsync());
+
+        await stop.CancelAsync();
+        await loops.WaitAsync(TimeSpan.FromSeconds(15), cancellationToken);
+    }
+
+    [Fact]
     public async Task Join_WithAWrongCode_ChangesNothing()
     {
         await using var server = await LocalServer.StartAsync();

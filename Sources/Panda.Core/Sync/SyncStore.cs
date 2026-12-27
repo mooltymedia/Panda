@@ -6,7 +6,7 @@ using Panda.Core.Data;
 
 namespace Panda.Core.Sync;
 
-public sealed record SyncState(string? HouseholdId, byte[]? HouseholdKey, string DeviceId, long Cursor, DateTimeOffset? LastSyncedAt)
+public sealed record SyncState(string? HouseholdId, byte[]? HouseholdKey, string DeviceId, long Cursor, DateTimeOffset? LastSyncedAt, byte[]? CursorProof = null)
 {
     public bool IsLinked => HouseholdId is not null && HouseholdKey is not null;
 }
@@ -16,6 +16,15 @@ public sealed record OutboxBatch(long LastSeq, IReadOnlyList<SyncRecord> Records
 public sealed class SyncStore(ISqliteConnectionFactory connectionFactory, TimeProvider timeProvider)
 {
     private const int ConstraintError = 19;
+
+    private const string EnqueueEverythingSql =
+        """
+        DELETE FROM sync_outbox;
+        INSERT INTO sync_outbox (entity, row_id) SELECT 'category', id FROM categories ORDER BY position, id;
+        INSERT INTO sync_outbox (entity, row_id) SELECT 'chore', id FROM chores ORDER BY category_id, position, id;
+        INSERT INTO sync_outbox (entity, row_id) SELECT 'member', id FROM members ORDER BY position, id;
+        INSERT INTO sync_outbox (entity, row_id) SELECT 'tick', id FROM ticks ORDER BY done_at, id;
+        """;
 
     private static readonly string[] EntityOrder = [SyncRecord.Category, SyncRecord.Chore, SyncRecord.Member, SyncRecord.Tick];
 
@@ -74,10 +83,10 @@ public sealed class SyncStore(ISqliteConnectionFactory connectionFactory, TimePr
         await using var connection = await connectionFactory.OpenConnectionAsync(cancellationToken);
 
         var row = await connection.QuerySingleAsync<StateRow>(new CommandDefinition(
-            "SELECT household_id, household_key, device_id, cursor, last_synced_at FROM sync_state WHERE id = 1;",
+            "SELECT household_id, household_key, device_id, cursor, last_synced_at, cursor_proof FROM sync_state WHERE id = 1;",
             cancellationToken: cancellationToken));
 
-        return new SyncState(row.HouseholdId, row.HouseholdKey, row.DeviceId, row.Cursor, row.LastSyncedAt);
+        return new SyncState(row.HouseholdId, row.HouseholdKey, row.DeviceId, row.Cursor, row.LastSyncedAt, row.CursorProof);
     }
 
     public async Task<bool> HasMembersAsync(CancellationToken cancellationToken = default)
@@ -105,22 +114,51 @@ public sealed class SyncStore(ISqliteConnectionFactory connectionFactory, TimePr
         await using var transaction = await connection.BeginTransactionAsync(cancellationToken);
 
         await connection.ExecuteAsync(new CommandDefinition(
-            """
+            $"""
             UPDATE sync_state
-            SET household_id = @HouseholdId, household_key = @HouseholdKey, cursor = 0, is_tracking = 1, last_synced_at = NULL
+            SET household_id = @HouseholdId, household_key = @HouseholdKey, cursor = 0, cursor_proof = NULL, is_tracking = 1, last_synced_at = NULL
             WHERE id = 1;
 
-            DELETE FROM sync_outbox;
-            INSERT INTO sync_outbox (entity, row_id) SELECT 'category', id FROM categories ORDER BY position, id;
-            INSERT INTO sync_outbox (entity, row_id) SELECT 'chore', id FROM chores ORDER BY category_id, position, id;
-            INSERT INTO sync_outbox (entity, row_id) SELECT 'member', id FROM members ORDER BY position, id;
-            INSERT INTO sync_outbox (entity, row_id) SELECT 'tick', id FROM ticks ORDER BY done_at, id;
+            {EnqueueEverythingSql}
             """,
             new { HouseholdId = householdId, HouseholdKey = householdKey },
             transaction,
             cancellationToken: cancellationToken));
 
         await transaction.CommitAsync(cancellationToken);
+    }
+
+    public async Task<bool> RestartSharingAsync(string householdId, CancellationToken cancellationToken = default)
+    {
+        ArgumentException.ThrowIfNullOrEmpty(householdId);
+
+        await using var connection = await connectionFactory.OpenConnectionAsync(cancellationToken);
+        await using var transaction = await connection.BeginTransactionAsync(cancellationToken);
+
+        var isCurrent = await connection.ExecuteAsync(new CommandDefinition(
+            "UPDATE sync_state SET cursor = 0, cursor_proof = NULL WHERE id = 1 AND household_id = @HouseholdId;",
+            new { HouseholdId = householdId },
+            transaction,
+            cancellationToken: cancellationToken)) > 0;
+
+        if (!isCurrent)
+        {
+            return false;
+        }
+
+        await connection.ExecuteAsync(new CommandDefinition(EnqueueEverythingSql, transaction: transaction, cancellationToken: cancellationToken));
+        await transaction.CommitAsync(cancellationToken);
+        return true;
+    }
+
+    public async Task SaveCursorProofAsync(string householdId, long cursor, byte[] proof, CancellationToken cancellationToken = default)
+    {
+        await using var connection = await connectionFactory.OpenConnectionAsync(cancellationToken);
+
+        await connection.ExecuteAsync(new CommandDefinition(
+            "UPDATE sync_state SET cursor_proof = @Proof WHERE id = 1 AND household_id = @HouseholdId AND cursor = @Cursor;",
+            new { HouseholdId = householdId, Cursor = cursor, Proof = proof },
+            cancellationToken: cancellationToken));
     }
 
     public async Task<int> ReplaceWithHouseholdAsync(
@@ -154,7 +192,7 @@ public sealed class SyncStore(ISqliteConnectionFactory connectionFactory, TimePr
         await connection.ExecuteAsync(new CommandDefinition(
             """
             UPDATE sync_state
-            SET household_id = @HouseholdId, household_key = @HouseholdKey, cursor = @Cursor, is_tracking = 1, last_synced_at = @Now
+            SET household_id = @HouseholdId, household_key = @HouseholdKey, cursor = @Cursor, cursor_proof = NULL, is_tracking = 1, last_synced_at = @Now
             WHERE id = 1;
             """,
             new { HouseholdId = householdId, HouseholdKey = householdKey, Cursor = cursor, Now = timeProvider.GetUtcNow() },
@@ -172,7 +210,7 @@ public sealed class SyncStore(ISqliteConnectionFactory connectionFactory, TimePr
         await connection.ExecuteAsync(new CommandDefinition(
             """
             UPDATE sync_state
-            SET household_id = NULL, household_key = NULL, cursor = 0, is_tracking = 0, last_synced_at = NULL
+            SET household_id = NULL, household_key = NULL, cursor = 0, cursor_proof = NULL, is_tracking = 0, last_synced_at = NULL
             WHERE id = 1;
 
             DELETE FROM sync_outbox;
@@ -243,7 +281,14 @@ public sealed class SyncStore(ISqliteConnectionFactory connectionFactory, TimePr
         var applied = await ApplyRecordsAsync(connection, transaction, records, cancellationToken);
 
         await connection.ExecuteAsync(new CommandDefinition(
-            "UPDATE sync_state SET is_tracking = 1, cursor = MAX(cursor, @Cursor), last_synced_at = @Now WHERE id = 1;",
+            """
+            UPDATE sync_state
+            SET is_tracking = 1,
+                cursor_proof = CASE WHEN @Cursor > cursor THEN NULL ELSE cursor_proof END,
+                cursor = MAX(cursor, @Cursor),
+                last_synced_at = @Now
+            WHERE id = 1;
+            """,
             new { Cursor = cursor, Now = timeProvider.GetUtcNow() },
             transaction,
             cancellationToken: cancellationToken));
@@ -363,6 +408,8 @@ public sealed class SyncStore(ISqliteConnectionFactory connectionFactory, TimePr
         public long Cursor { get; set; }
 
         public DateTimeOffset? LastSyncedAt { get; set; }
+
+        public byte[]? CursorProof { get; set; }
     }
 
     private sealed class OutboxRow

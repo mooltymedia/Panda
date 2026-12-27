@@ -228,7 +228,7 @@ public sealed class PandaServerTests
 
         var refused = await Assert.ThrowsAsync<SyncServerException>(
             () => client.CreateInviteAsync(household.Id, household.Token, expired, [1, 2, 3], cancellationToken));
-        Assert.Equal(SyncFailure.Unexpected, refused.Failure);
+        Assert.Equal(SyncFailure.Conflict, refused.Failure);
         Assert.Null(await client.JoinInviteAsync(expired, [1, 2, 3], cancellationToken));
     }
 

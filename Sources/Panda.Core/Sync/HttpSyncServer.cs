@@ -131,6 +131,7 @@ public sealed class HttpSyncServer(HttpClient client) : ISyncServer
         {
             HttpStatusCode.Unauthorized or HttpStatusCode.Forbidden => SyncFailure.Refused,
             HttpStatusCode.NotFound or HttpStatusCode.Gone => SyncFailure.NotFound,
+            HttpStatusCode.Conflict => SyncFailure.Conflict,
             HttpStatusCode.TooManyRequests or HttpStatusCode.ServiceUnavailable => SyncFailure.Busy,
             HttpStatusCode.BadGateway or HttpStatusCode.GatewayTimeout => SyncFailure.Offline,
             _ => SyncFailure.Unexpected,

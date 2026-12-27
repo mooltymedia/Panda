@@ -1,3 +1,4 @@
+using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
 using Microsoft.Data.Sqlite;
@@ -336,7 +337,54 @@ public sealed class SyncService : IDisposable
             RemoteChangesApplied?.Invoke(this, EventArgs.Empty);
         }
 
+        if (_state is { Cursor: > 0, CursorProof: null } current && current.HouseholdId == state.HouseholdId)
+        {
+            await SaveProofAsync(current, await ReadProofAsync(server, current, cancellationToken), cancellationToken);
+        }
+
         return applied;
+    }
+
+    public async Task<bool> RepairAsync(CancellationToken cancellationToken = default)
+    {
+        var server = _server;
+        var state = _state;
+        if (server is null || !state.IsLinked)
+        {
+            return false;
+        }
+
+        var isMissing = false;
+        try
+        {
+            var proof = await ReadProofAsync(server, state, cancellationToken);
+            if (state.Cursor == 0)
+            {
+                return false;
+            }
+
+            if (proof is not null && (state.CursorProof is null || proof.AsSpan().SequenceEqual(state.CursorProof)))
+            {
+                await SaveProofAsync(state, state.CursorProof is null ? proof : null, cancellationToken);
+                return false;
+            }
+        }
+        catch (SyncServerException exception) when (exception.Failure == SyncFailure.Refused)
+        {
+            isMissing = true;
+        }
+
+        if (!await RestartSharingAsync(state.HouseholdId!, cancellationToken))
+        {
+            return false;
+        }
+
+        if (isMissing)
+        {
+            await RecreateHouseholdAsync(server, state, cancellationToken);
+        }
+
+        return true;
     }
 
     public async Task RunAsync(CancellationToken cancellationToken)
@@ -352,6 +400,25 @@ public sealed class SyncService : IDisposable
     }
 
     public void Dispose() => _pushGate.Dispose();
+
+    private static async Task<byte[]?> ReadProofAsync(ISyncServer server, SyncState state, CancellationToken cancellationToken)
+    {
+        var page = await server.PullAsync(
+            state.HouseholdId!, Token(state), SyncCrypto.NewId(), Math.Max(0, state.Cursor - 1), 0, cancellationToken);
+        return page.Payloads.Count == 0 ? null : SHA256.HashData(page.Payloads[0]);
+    }
+
+    private static async Task RecreateHouseholdAsync(ISyncServer server, SyncState state, CancellationToken cancellationToken)
+    {
+        try
+        {
+            await server.CreateHouseholdAsync(state.HouseholdId!, SyncCrypto.AccessHash(Token(state)), cancellationToken);
+        }
+        catch (SyncServerException exception) when (exception.Failure == SyncFailure.Conflict)
+        {
+            return;
+        }
+    }
 
     private static string Token(SyncState state) => SyncCrypto.AccessToken(state.HouseholdKey);
 
@@ -393,6 +460,33 @@ public sealed class SyncService : IDisposable
         return records;
     }
 
+    private async Task SaveProofAsync(SyncState state, byte[]? proof, CancellationToken cancellationToken)
+    {
+        if (proof is null)
+        {
+            return;
+        }
+
+        await _store.SaveCursorProofAsync(state.HouseholdId!, state.Cursor, proof, cancellationToken);
+        await ReloadAsync(cancellationToken);
+    }
+
+    private async Task<bool> RestartSharingAsync(string householdId, CancellationToken cancellationToken)
+    {
+        await _pushGate.WaitAsync(cancellationToken);
+        try
+        {
+            Interlocked.Increment(ref _generation);
+            var isRestarted = await _store.RestartSharingAsync(householdId, cancellationToken);
+            await ReloadAsync(cancellationToken);
+            return isRestarted;
+        }
+        finally
+        {
+            _pushGate.Release();
+        }
+    }
+
     private async Task RunPushesAsync(CancellationToken cancellationToken)
     {
         while (!cancellationToken.IsCancellationRequested)
@@ -416,21 +510,31 @@ public sealed class SyncService : IDisposable
 
     private async Task RunPullsAsync(CancellationToken cancellationToken)
     {
+        var needsCheck = true;
+
         while (!cancellationToken.IsCancellationRequested)
         {
             if (_server is null || !IsLinked)
             {
+                needsCheck = true;
                 await Task.Delay(IdleInterval, _timeProvider, cancellationToken);
                 continue;
             }
 
             try
             {
+                if (needsCheck)
+                {
+                    await RepairAsync(cancellationToken);
+                    needsCheck = false;
+                }
+
                 await PullAsync(LongPollSeconds, cancellationToken);
                 SetOffline(false);
             }
             catch (SyncServerException)
             {
+                needsCheck = true;
                 SetOffline(true);
                 await Task.Delay(RetryInterval, _timeProvider, cancellationToken);
             }

@@ -5,6 +5,7 @@ public enum SyncFailure
     Offline,
     Refused,
     NotFound,
+    Conflict,
     Busy,
     Unexpected,
 }

@@ -54,6 +54,33 @@ internal sealed class LocalServer : IAsyncDisposable
         }
     }
 
+    public async Task LoseDataAsync()
+    {
+        await StopAsync();
+        SqliteConnection.ClearAllPools();
+        Directory.Delete(_directory, recursive: true);
+        await RestartAsync();
+    }
+
+    public async Task<byte[]> SaveDataAsync()
+    {
+        await StopAsync();
+        SqliteConnection.ClearAllPools();
+        var data = await File.ReadAllBytesAsync(Path.Combine(_directory, ServerStore.DatabaseFileName), TestContext.Current.CancellationToken);
+        await RestartAsync();
+        return data;
+    }
+
+    public async Task RestoreDataAsync(byte[] data)
+    {
+        await StopAsync();
+        SqliteConnection.ClearAllPools();
+        Directory.Delete(_directory, recursive: true);
+        Directory.CreateDirectory(_directory);
+        await File.WriteAllBytesAsync(Path.Combine(_directory, ServerStore.DatabaseFileName), data, TestContext.Current.CancellationToken);
+        await RestartAsync();
+    }
+
     public HttpClient CreateHttpClient()
     {
         var client = new HttpClient { BaseAddress = HttpSyncServer.ParseAddress(Address), Timeout = TimeSpan.FromSeconds(60) };
