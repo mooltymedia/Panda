@@ -10,7 +10,7 @@
 
 Tu as fait la vaisselle, passé l'aspirateur ou sorti les poubelles ? Coche, gagne des points,<br>et chaque semaine a son gagnant.
 
-**[Site](https://panda.mooltymedia.com/)** · [Confidentialité](https://panda.mooltymedia.com/confidentialite) · [Développer Panda](Documentation/D%C3%A9veloppement.md)
+**[Télécharger](https://github.com/mooltymedia/Panda/releases/latest)** · **[Site](https://panda.mooltymedia.com/)** · [Confidentialité](https://panda.mooltymedia.com/confidentialite) · [Développer Panda](Documentation/D%C3%A9veloppement.md)
 
 <br>
 
@@ -54,7 +54,7 @@ Invite ton ou ta partenaire avec un QR code ou un code de 8 caractères. Vos cro
 
 ## Sur téléphone aussi
 
-Le même foyer, dans ta poche. Ici sur Android ; la version iPhone arrive aussi.
+Le même foyer, dans ta poche. Les versions Android et iPhone arrivent bientôt.
 
 <div align="center">
 <img src="Magasins/Images/android-fr-1-home.png" width="195" alt="L'accueil sur Android">
@@ -63,9 +63,22 @@ Le même foyer, dans ta poche. Ici sur Android ; la version iPhone arrive aussi.
 <img src="Magasins/Images/android-fr-4-ranking.png" width="195" alt="Le classement sur Android">
 </div>
 
-## Bientôt disponible
+## Commencer
 
-Panda ne se télécharge pas encore. La version Windows arrive en premier (Windows 10 ou 11, en 64 bits), puis les versions pour téléphone.
+1. Télécharge la [dernière version](https://github.com/mooltymedia/Panda/releases/latest) : c'est gratuit.
+2. Donne un nom à vos deux pandas, et coche ta première tâche !
+
+Il faut Windows 10 ou 11, en 64 bits. Trois fichiers au choix :
+
+| Fichier | Pour qui |
+|---|---|
+| `Panda-X.Y.Z-setup.exe` | La plupart des gens : installation, raccourci et désinstallation, rien d'autre à prévoir. |
+| `Panda-X.Y.Z-portable.zip` | Sans installation : décompresse le zip (clic droit, "Extraire tout...") dans un dossier à toi, puis lance `Panda.exe`. |
+| `Panda-X.Y.Z-portable-no-dotnet.zip` | La même version, plus légère, si tu as déjà le [.NET 11 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/11.0). |
+
+Ces fichiers ne sont pas signés : au lancement du setup ou de Panda, Windows peut afficher "Windows a protégé votre ordinateur". Clique sur "Informations complémentaires", puis sur "Exécuter quand même".
+
+Panda te prévient quand une nouvelle version sort. Les versions Android et iPhone arrivent bientôt.
 
 ## En savoir plus
 

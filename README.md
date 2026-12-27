@@ -10,7 +10,7 @@
 
 Done the dishes, vacuumed or taken out the trash? Tick it off, earn points,<br>and every week has its winner.
 
-**[Website](https://panda.mooltymedia.com/en/)** · [Privacy](https://panda.mooltymedia.com/en/privacy) · [Developing Panda (in French)](Documentation/D%C3%A9veloppement.md)
+**[Download](https://github.com/mooltymedia/Panda/releases/latest)** · **[Website](https://panda.mooltymedia.com/en/)** · [Privacy](https://panda.mooltymedia.com/en/privacy) · [Developing Panda (in French)](Documentation/D%C3%A9veloppement.md)
 
 <br>
 
@@ -54,7 +54,7 @@ Invite your partner with a QR code or an 8-character code. Your ticks show up on
 
 ## On your phone too
 
-The same household, in your pocket. Here on Android; the iPhone version is on its way as well.
+The same household, in your pocket. The Android and iPhone versions are coming soon.
 
 <div align="center">
 <img src="Magasins/Images/android-en-1-home.png" width="195" alt="Home on Android">
@@ -63,9 +63,22 @@ The same household, in your pocket. Here on Android; the iPhone version is on it
 <img src="Magasins/Images/android-en-4-ranking.png" width="195" alt="The ranking on Android">
 </div>
 
-## Coming soon
+## Get started
 
-Panda can't be downloaded yet. The Windows version comes first (Windows 10 or 11, 64-bit), then the phone versions.
+1. Download the [latest version](https://github.com/mooltymedia/Panda/releases/latest): it's free.
+2. Give your two pandas a name, and tick off your first chore!
+
+You need Windows 10 or 11, 64-bit. Choose from three files:
+
+| File | Who it's for |
+|---|---|
+| `Panda-X.Y.Z-setup.exe` | Most people: installs Panda with a shortcut and an uninstaller, nothing else needed. |
+| `Panda-X.Y.Z-portable.zip` | No installation: unzip it (right-click, "Extract All...") into a folder of your own, then run `Panda.exe`. |
+| `Panda-X.Y.Z-portable-no-dotnet.zip` | The same version, lighter, if you already have the [.NET 11 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/11.0). |
+
+These files are not signed: when you run the setup or Panda, Windows may say "Windows protected your PC". Click "More info", then "Run anyway".
+
+Panda tells you when a new version is out. The Android and iPhone versions are coming soon.
 
 ## Learn more
 
