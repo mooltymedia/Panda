@@ -11,8 +11,7 @@ Tout ce qu'il faut pour les fiches de l'App Store, de Google Play et du Microsof
 
 ## Ce qui manque avant la première sortie
 
-- L'adresse définitive du serveur, inscrite dans chaque application : une fois publiée, elle ne peut plus changer sans une mise à jour chez tout le monde.
-- Les pages `https://panda.mooltymedia.com/confidentialite` et `https://panda.mooltymedia.com/en/privacy` : elles sont prêtes dans le dépôt du site, à mettre en ligne. L'À propos y mène déjà. Tout changement de texte se fait ici et sur le site.
+- Le paragraphe sur les mises à jour Windows, à ajouter aux pages `https://panda.mooltymedia.com/confidentialite` et `https://panda.mooltymedia.com/en/privacy`. Tout changement de texte se fait ici et sur le site.
 - Les captures d'iPhone.
 - Une relecture des textes espagnols, portugais, allemands et italiens de l'application.
 

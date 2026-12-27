@@ -90,6 +90,8 @@
             </controls:Glyph>
         </Button>
 
+        <views:UpdateBanner x:Name="UpdateBanner" Grid.Column="1" HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="20,0,20,22" />
+
         <views:CelebrationView Grid.ColumnSpan="2" DataContext="{Binding Home}"
                                IsAnimated="{Binding DataContext.Preferences.Animations, ElementName=Shell}"
                                Visibility="{Binding IsCelebrationVisible, Converter={StaticResource Visible}}" />

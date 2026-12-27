@@ -1,6 +1,6 @@
 # Confidentialité de Panda
 
-Dernière mise à jour : 27 décembre 2026
+Dernière mise à jour : 28 décembre 2026
 
 **Panda n'a ni compte, ni publicité, ni suivi.** Tes données restent sur ton appareil, sauf si tu choisis de partager ton foyer avec un autre appareil. Dans ce cas, elles sont chiffrées avant de partir et MooltyMedia, qui édite Panda, ne peut pas les lire.
 
@@ -9,7 +9,11 @@ Dernière mise à jour : 27 décembre 2026
 Les prénoms et les couleurs des deux profils, les tâches, les croix, les points et tes réglages.
 
 - **Sauvegarde du téléphone** : si la sauvegarde Google ou iCloud de ton téléphone est activée, elle peut contenir les données de Panda, dans ton propre compte. MooltyMedia n'y a pas accès.
-- **Windows** : les données sont dans le dossier de Panda. L'écran "À propos" indique où.
+- **Windows** : les données sont dans le dossier de Panda, ou dans celui de ton compte Windows si tu as utilisé l'installateur. L'écran "À propos" indique où.
+
+## Mises à jour sur Windows
+
+Hors Microsoft Store, Panda demande à GitHub, à chaque démarrage, s'il existe une version plus récente, et la télécharge seulement si tu le demandes. GitHub voit alors ton adresse IP et la version de Panda, mais rien de ton foyer ([confidentialité de GitHub](https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement)). "Chercher les mises à jour", dans les Réglages, coupe cette demande. La version du Microsoft Store est mise à jour par le Store.
 
 ## Si tu partages ton foyer
 
@@ -32,7 +36,7 @@ Il sert seulement à lire le QR code d'invitation, quand tu le demandes. Tu peux
 
 - **Sur le serveur** : écran Foyer, "Quitter le partage", puis "Quitter et effacer du serveur". L'effacement est immédiat et arrête le partage sur tous les appareils. Il reste seulement l'identifiant tiré au hasard, sans aucune donnée, pour que ce foyer ne soit pas recréé. Une copie de secours du serveur peut garder les données chiffrées un peu plus longtemps.
 - **Attention** : "Quitter" seul ou la désinstallation n'effacent pas la copie chiffrée du serveur. Efface-la avant de désinstaller.
-- **Sur l'appareil** : désinstaller Panda efface ses données du téléphone ou de la version du Microsoft Store. Les sauvegardes Google ou iCloud s'effacent dans les réglages du téléphone.
+- **Sur l'appareil** : désinstaller Panda efface ses données du téléphone ou de la version du Microsoft Store. Avec l'installateur Windows, elles restent dans `AppData\Local\MooltyMedia\Panda` ; avec la version portable, dans son dossier : supprime ce dossier pour tout effacer. Les sauvegardes Google ou iCloud s'effacent dans les réglages du téléphone.
 
 ## Une question ?
 

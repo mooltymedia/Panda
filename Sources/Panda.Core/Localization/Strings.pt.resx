@@ -342,11 +342,50 @@
   <data name="Sharing_Title" xml:space="preserve">
     <value>Lar compartilhado</value>
   </data>
+  <data name="Settings_Updates" xml:space="preserve">
+    <value>Procurar atualizações</value>
+  </data>
   <data name="Startup_Failed_Format" xml:space="preserve">
     <value>O Panda não conseguiu iniciar: {0}</value>
   </data>
   <data name="Startup_MissingFiles" xml:space="preserve">
     <value>Alguns arquivos do Panda estão faltando. Reinstale o aplicativo.</value>
+  </data>
+  <data name="Update_Available" xml:space="preserve">
+    <value>O Panda {0} está disponível</value>
+  </data>
+  <data name="Update_Corrupted" xml:space="preserve">
+    <value>o arquivo baixado está incompleto ou foi alterado</value>
+  </data>
+  <data name="Update_Downloading" xml:space="preserve">
+    <value>Baixando o Panda {0}: {1}%</value>
+  </data>
+  <data name="Update_Failed" xml:space="preserve">
+    <value>Não foi possível atualizar: {0}</value>
+  </data>
+  <data name="Update_Install" xml:space="preserve">
+    <value>Atualizar</value>
+  </data>
+  <data name="Update_InstallFailed" xml:space="preserve">
+    <value>Não foi possível instalar a atualização: {0}</value>
+  </data>
+  <data name="Update_Later" xml:space="preserve">
+    <value>Mais tarde</value>
+  </data>
+  <data name="Update_News" xml:space="preserve">
+    <value>Novidades</value>
+  </data>
+  <data name="Update_Ready" xml:space="preserve">
+    <value>O Panda {0} está pronto</value>
+  </data>
+  <data name="Update_Restart" xml:space="preserve">
+    <value>Reiniciar</value>
+  </data>
+  <data name="Update_Retry" xml:space="preserve">
+    <value>Tentar de novo</value>
+  </data>
+  <data name="Update_StillRunning" xml:space="preserve">
+    <value>a versão anterior do Panda ainda está aberta</value>
   </data>
   <data name="Week_Empty_Current" xml:space="preserve">
     <value>Nada marcado esta semana. Mãos à obra!</value>

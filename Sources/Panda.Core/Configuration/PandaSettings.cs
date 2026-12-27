@@ -14,6 +14,8 @@ public sealed class PandaSettings
 
     public bool Animations { get; set; } = true;
 
+    public bool CheckForUpdates { get; set; } = true;
+
     public string ActiveMemberId { get; set; } = string.Empty;
 
     public string CelebratedWeek { get; set; } = string.Empty;

@@ -1,4 +1,5 @@
 using System.Reflection;
+using Panda.Services;
 
 namespace Panda;
 
@@ -16,6 +17,8 @@ public static class AppInfo
     public static string Version { get; } = ReadVersion();
 
     public static string Title { get; } = $"{Name} {Version}";
+
+    public static bool HasOwnUpdates { get; } = StorePackage.DataDirectory is null;
 
     public static string SyncServer { get; } =
         typeof(AppInfo).Assembly.GetCustomAttributes<AssemblyMetadataAttribute>()

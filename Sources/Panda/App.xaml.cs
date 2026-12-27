@@ -1,4 +1,5 @@
 using System.ComponentModel;
+using System.Diagnostics;
 using System.Globalization;
 using System.IO;
 using System.Net.Http;
@@ -20,6 +21,7 @@ using Panda.Core.Sounds;
 using Panda.Core.Stats;
 using Panda.Core.Sync;
 using Panda.Core.Ticks;
+using Panda.Core.Updates;
 using Panda.Core.ViewModels;
 using Panda.Services;
 
@@ -30,10 +32,15 @@ public partial class App : Application
     private static readonly Uri LightPalette = new("/Themes/Light.xaml", UriKind.Relative);
     private static readonly Uri DarkPalette = new("/Themes/Dark.xaml", UriKind.Relative);
 
+    private static readonly TimeSpan StopTimeout = TimeSpan.FromSeconds(5);
+
+    private static readonly Mutex RunningMutex = new(false, "MooltyMedia.Panda");
+
     private IHost? _host;
     private PandaPaths? _paths;
     private ResourceDictionary? _palette;
     private MainViewModel? _main;
+    private UpdateViewModel? _update;
     private MainWindow? _window;
     private bool _isCapturing;
 
@@ -44,10 +51,17 @@ public partial class App : Application
         ArgumentNullException.ThrowIfNull(e);
 
         base.OnStartup(e);
+        GC.KeepAlive(RunningMutex);
         DispatcherUnhandledException += OnUnhandledException;
 
         try
         {
+            if (UpdateCommand.Parse(e.Args) is { } updateCommand)
+            {
+                await InstallUpdateAsync(updateCommand);
+                return;
+            }
+
             await StartAsync(e.Args);
         }
         catch (Exception exception)
@@ -57,12 +71,15 @@ public partial class App : Application
         }
     }
 
-    protected override async void OnExit(ExitEventArgs e)
+    protected override void OnExit(ExitEventArgs e)
     {
         if (_host is not null)
         {
-            await _host.StopAsync();
+            var restarter = _host.Services.GetRequiredService<AppRestarter>();
+            _host.StopAsync(StopTimeout).GetAwaiter().GetResult();
             _host.Dispose();
+            RunningMutex.Dispose();
+            restarter.StartNextIfRequested();
         }
 
         base.OnExit(e);
@@ -70,6 +87,23 @@ public partial class App : Application
 
     private static bool IsMissingFile(Exception exception) =>
         exception is FileNotFoundException or DirectoryNotFoundException or TypeLoadException or DllNotFoundException;
+
+    private async Task InstallUpdateAsync(UpdateCommand command)
+    {
+        TextFormat.Use(AppLanguages.Resolve(null, hasExistingData: false, CultureInfo.CurrentUICulture));
+
+        try
+        {
+            await command.InstallAsync(AppContext.BaseDirectory);
+        }
+        catch (Exception exception)
+        {
+            MessageBox.Show(TextFormat.Fill(Strings.Update_InstallFailed, exception.Message), AppInfo.Name, MessageBoxButton.OK, MessageBoxImage.Warning);
+        }
+
+        Process.Start(new ProcessStartInfo(command.ExecutablePath, command.Arguments))?.Dispose();
+        Shutdown();
+    }
 
     private async Task StartAsync(string[] arguments)
     {
@@ -89,6 +123,23 @@ public partial class App : Application
         var hasExistingData = File.Exists(paths.DatabasePath);
         paths.EnsureDirectoriesExist();
         _paths = paths;
+
+        var dataSettingsPath = Path.Combine(paths.DataDirectory, PandaSettingsFile.FileName);
+        if (!string.Equals(Path.GetFullPath(settingsPath), dataSettingsPath, StringComparison.OrdinalIgnoreCase))
+        {
+            if (!File.Exists(dataSettingsPath))
+            {
+                PandaSettingsFile.SaveUserSettings(dataSettingsPath, settings);
+            }
+
+            builder.Configuration
+                .AddJsonFile(dataSettingsPath, optional: true, reloadOnChange: false)
+                .AddEnvironmentVariables()
+                .AddCommandLine(arguments);
+            settings = builder.Configuration.GetSection(PandaSettings.SectionName).Get<PandaSettings>() ?? settings;
+            settingsPath = dataSettingsPath;
+        }
+
         _isCapturing = !string.IsNullOrWhiteSpace(settings.CaptureDirectory);
 
         var language = AppLanguages.Resolve(settings.Language, hasExistingData, CultureInfo.CurrentUICulture);
@@ -131,6 +182,8 @@ public partial class App : Application
         await _main.InitializeAsync();
         _main.Preferences.PropertyChanged += OnPreferencesChanged;
 
+        _update = services.GetRequiredService<UpdateViewModel>();
+
         ApplyTheme(_main.Preferences.IsDarkTheme);
         var window = ShowWindow();
 
@@ -138,13 +191,17 @@ public partial class App : Application
         {
             await ScreenCapture.RunAsync(window, _main, settings.CaptureDirectory);
             Shutdown();
+            return;
         }
-        else if (sync.IsAvailable)
+
+        if (sync.IsAvailable)
         {
             sync.StatusChanged += OnSyncStatusChanged;
             sync.RemoteChangesApplied += OnRemoteChangesApplied;
             services.GetRequiredService<SyncRunner>().Start();
         }
+
+        await _update.CheckAsync(services.GetRequiredService<IHostApplicationLifetime>().ApplicationStopping);
     }
 
     private static void ConfigureServices(IServiceCollection services, PandaSettings settings, PandaPaths paths, IPandaSettingsStore store)
@@ -193,14 +250,26 @@ public partial class App : Application
             AppInfo.Copyright,
             $"{RuntimeInformation.FrameworkDescription} · {RuntimeInformation.OSDescription}"));
         services.AddSingleton<IShellLauncher, ShellLauncher>();
+        services.AddSingleton<IUpdateClient>(_ => new UpdateClient(CreateUpdateHttpClient()));
+        services.AddSingleton<IAppUpdater, AppUpdater>();
+        services.AddSingleton<AppRestarter>();
+        services.AddSingleton<IAppRestarter>(provider => provider.GetRequiredService<AppRestarter>());
+        services.AddSingleton<UpdateViewModel>();
         services.AddSingleton<AboutViewModel>();
         services.AddSingleton<MainViewModel>();
+    }
+
+    private static HttpClient CreateUpdateHttpClient()
+    {
+        var client = new HttpClient { Timeout = TimeSpan.FromMinutes(1) };
+        client.DefaultRequestHeaders.UserAgent.ParseAdd($"{AppInfo.Name}/{AppInfo.Version}");
+        return client;
     }
 
     private MainWindow ShowWindow()
     {
         var previous = _window;
-        var window = new MainWindow(_main!);
+        var window = new MainWindow(_main!, _update!);
         if (previous is not null)
         {
             window.WindowStartupLocation = WindowStartupLocation.Manual;

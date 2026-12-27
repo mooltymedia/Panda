@@ -1,6 +1,6 @@
 # Panda privacy policy
 
-Last updated: December 27, 2026
+Last updated: December 28, 2026
 
 **Panda has no account, no ads and no tracking.** Your data stays on your device unless you choose to share your household with another device. In that case it is encrypted before it leaves, and MooltyMedia, the publisher of Panda, cannot read it.
 
@@ -9,7 +9,11 @@ Last updated: December 27, 2026
 The names and colors of the two profiles, the chores, the ticks, the points and your settings.
 
 - **Phone backup**: if Google or iCloud backup is turned on, it may include Panda's data, in your own account. MooltyMedia has no access to it.
-- **Windows**: the data is in Panda's folder. The "About" screen shows where.
+- **Windows**: the data is in Panda's folder, or in your Windows account's folder if you used the installer. The "About" screen shows where.
+
+## Updates on Windows
+
+Outside the Microsoft Store, Panda asks GitHub at each start whether a newer version exists, and only downloads it when you ask. GitHub then sees your IP address and the version of Panda, but nothing about your household ([GitHub's privacy statement](https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement)). "Check for updates", in the Settings, turns this off. The Microsoft Store version is updated by the Store.
 
 ## If you share your household
 
@@ -32,7 +36,7 @@ It is only used to read the invitation QR code, when you ask for it. You can als
 
 - **On the server**: Household screen, "Stop sharing", then "Stop and erase from the server". Data is erased immediately and sharing stops on every device. Only the random identifier remains, without any data, so that this household is not created again. A server backup may keep the encrypted data a little longer.
 - **Please note**: "Stop" alone, or uninstalling, does not erase the encrypted copy on the server. Erase it before uninstalling.
-- **On the device**: uninstalling Panda erases its data from the phone or from the Microsoft Store version. Google and iCloud backups are deleted in the phone's settings.
+- **On the device**: uninstalling Panda erases its data from the phone or from the Microsoft Store version. With the Windows installer, it stays in `AppData\Local\MooltyMedia\Panda`; with the portable version, in its folder: delete that folder to erase everything. Google and iCloud backups are deleted in the phone's settings.
 
 ## Questions?
 

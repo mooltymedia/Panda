@@ -13,13 +13,14 @@ public partial class MainWindow : Window
 {
     private readonly MainViewModel _viewModel;
 
-    public MainWindow(MainViewModel viewModel)
+    public MainWindow(MainViewModel viewModel, UpdateViewModel update)
     {
         ArgumentNullException.ThrowIfNull(viewModel);
 
         InitializeComponent();
         _viewModel = viewModel;
         DataContext = viewModel;
+        UpdateBanner.DataContext = update;
         viewModel.PropertyChanged += OnViewModelChanged;
         Closed += (_, _) => viewModel.PropertyChanged -= OnViewModelChanged;
     }

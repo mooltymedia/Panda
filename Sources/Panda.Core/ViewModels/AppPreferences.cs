@@ -19,6 +19,7 @@ public partial class AppPreferences : ObservableObject
         IsDarkTheme = AppThemes.IsDark(store.Settings.Theme);
         Sounds = store.Settings.Sounds;
         Animations = store.Settings.Animations;
+        CheckForUpdates = store.Settings.CheckForUpdates;
         _isReady = true;
     }
 
@@ -35,6 +36,9 @@ public partial class AppPreferences : ObservableObject
 
     [ObservableProperty]
     public partial bool Animations { get; set; }
+
+    [ObservableProperty]
+    public partial bool CheckForUpdates { get; set; }
 
     partial void OnLanguageChanged(AppLanguage value)
     {
@@ -63,6 +67,12 @@ public partial class AppPreferences : ObservableObject
     partial void OnAnimationsChanged(bool value)
     {
         _store.Settings.Animations = value;
+        Save();
+    }
+
+    partial void OnCheckForUpdatesChanged(bool value)
+    {
+        _store.Settings.CheckForUpdates = value;
         Save();
     }
 

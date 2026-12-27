@@ -55,6 +55,7 @@ public sealed class PandaSettingsTests
             Theme = AppThemes.Dark,
             Sounds = false,
             Animations = false,
+            CheckForUpdates = false,
             ActiveMemberId = "abc",
             CelebratedWeek = "2026-12-21",
         };
@@ -66,6 +67,7 @@ public sealed class PandaSettingsTests
         Assert.Equal(AppThemes.Dark, loaded.Theme);
         Assert.False(loaded.Sounds);
         Assert.False(loaded.Animations);
+        Assert.False(loaded.CheckForUpdates);
         Assert.Equal("abc", loaded.ActiveMemberId);
         Assert.Equal("2026-12-21", loaded.CelebratedWeek);
     }
@@ -91,6 +93,7 @@ public sealed class PandaSettingsTests
         Assert.Equal(AppThemes.Light, loaded.Theme);
         Assert.True(loaded.Sounds);
         Assert.True(loaded.Animations);
+        Assert.True(loaded.CheckForUpdates);
     }
 
     [Fact]
