@@ -61,10 +61,7 @@ jobs:
           sleep 25
           xcrun simctl io "$DEVICE" screenshot "$RESULTS/0-welcome.png"
           xcrun simctl spawn "$DEVICE" launchctl list | grep "$APP_ID"
-          xcrun simctl uninstall "$DEVICE" "$APP_ID"
-          xcrun simctl install "$DEVICE" "$app"
-          SIMCTL_CHILD_Panda__Demo=true xcrun simctl launch "$DEVICE" "$APP_ID"
-          sleep 20
+          echo "APP=$app" >> "$GITHUB_ENV"
 
       - name: Install Maestro
         run: |
@@ -74,8 +71,38 @@ jobs:
           echo "JAVA_HOME=$JAVA_HOME_21_arm64" >> "$GITHUB_ENV"
           echo "$RUNNER_TEMP/maestro/bin" >> "$GITHUB_PATH"
 
+      - name: Take the store screenshots
+        run: |
+          xcrun simctl ui "$DEVICE" appearance light
+          xcrun simctl status_bar "$DEVICE" override --time 9:41 --dataNetwork wifi --wifiMode active --wifiBars 3 --cellularMode active --cellularBars 4 --batteryState charged --batteryLevel 100
+
+          capture() {
+            local code=$1 locale=$2
+            shift 2
+            xcrun simctl uninstall "$DEVICE" "$APP_ID"
+            xcrun simctl install "$DEVICE" "$APP"
+            SIMCTL_CHILD_Panda__Demo=true xcrun simctl launch "$DEVICE" "$APP_ID" -AppleLanguages "(${locale/_/-})" -AppleLocale "$locale"
+            sleep 20
+            maestro --device "$DEVICE" test --test-output-dir "$RESULTS/store-$code" --debug-output "$RESULTS/store-$code" -e CODE="$code" "$@" Tests/Mobile/ios-store.yaml
+          }
+
+          capture fr fr_FR -e BRAVO="Bravo !" -e KITCHEN="Cuisine" -e RANKING="Classement" -e HOUSEHOLD="Foyer" -e INVITATION="J'ai un code d'invitation"
+          capture en en_US -e BRAVO="Well done!" -e KITCHEN="Kitchen" -e RANKING="Ranking" -e HOUSEHOLD="Household" -e INVITATION="I have an invitation code"
+
+      - name: Gather the store screenshots
+        run: |
+          mkdir -p "$RESULTS/store"
+          find . -name 'iphone-*.png' -not -path './Magasins/*' -not -path './results/store/*' -exec cp {} "$RESULTS/store" \;
+          sips -g pixelWidth -g pixelHeight "$RESULTS"/store/*.png
+          test "$(find "$RESULTS/store" -name '*.png' | wc -l)" -eq 10
+
       - name: Walk through the screens
-        run: maestro --device "$DEVICE" test --test-output-dir "$RESULTS/maestro" --debug-output "$RESULTS/maestro" Tests/Mobile/ios.yaml
+        run: |
+          xcrun simctl uninstall "$DEVICE" "$APP_ID"
+          xcrun simctl install "$DEVICE" "$APP"
+          SIMCTL_CHILD_Panda__Demo=true xcrun simctl launch "$DEVICE" "$APP_ID"
+          sleep 20
+          maestro --device "$DEVICE" test --test-output-dir "$RESULTS/maestro" --debug-output "$RESULTS/maestro" Tests/Mobile/ios.yaml
 
       - name: Collect logs
         if: always()

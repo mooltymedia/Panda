@@ -67,7 +67,7 @@ public static class MauiProgram
         services.AddSingleton(settings);
         services.AddSingleton(paths);
         services.AddSingleton<IPandaSettingsStore>(store);
-        services.AddSingleton(TimeProvider.System);
+        services.AddSingleton<TimeProvider>(settings.Demo ? new DemoClock(TimeProvider.System) : TimeProvider.System);
         services.AddSingleton(ChoreCatalog.Embedded);
         services.AddSingleton<ISqliteConnectionFactory>(new SqliteConnectionFactory(paths.DatabasePath));
         services.AddSingleton<IDatabaseMigrator>(provider => new DatabaseMigrator(
