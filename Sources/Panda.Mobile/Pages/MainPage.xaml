@@ -123,7 +123,12 @@
                     <Label Text="{Binding About.Version}" Style="{StaticResource MutedText}" />
                 </HorizontalStackLayout>
                 <Label Text="{x:Static text:Strings.About_Description}" FontSize="14" HorizontalTextAlignment="Center" Margin="0,6" />
-                <Label Text="{x:Static text:Strings.About_Brand}" Style="{StaticResource MutedText}" HorizontalTextAlignment="Center" />
+                <Border StrokeThickness="0" StrokeShape="RoundRectangle 18" BackgroundColor="#171A22" Padding="18,16" Margin="0,2,0,6">
+                    <VerticalStackLayout Spacing="10">
+                        <Image Source="mooltymedia.png" HeightRequest="36" WidthRequest="160" Aspect="AspectFit" HorizontalOptions="Start" SemanticProperties.Description="MooltyMedia" />
+                        <Label Text="{x:Static text:Strings.About_Brand}" TextColor="#B9C0CF" FontSize="13" />
+                    </VerticalStackLayout>
+                </Border>
                 <Label Text="{x:Static text:Strings.About_Credits}" Style="{StaticResource MutedText}" HorizontalTextAlignment="Center" />
                 <Label Text="{x:Static text:Strings.About_Artwork}" Style="{StaticResource MutedText}" HorizontalTextAlignment="Center" />
                 <Label Text="{Binding About.Copyright}" Style="{StaticResource MutedText}" HorizontalTextAlignment="Center" Margin="0,6,0,0" />
