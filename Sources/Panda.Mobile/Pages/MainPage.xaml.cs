@@ -66,11 +66,15 @@ public partial class MainPage : ContentPage
         {
             _main.ClosePanelCommand.Execute(null);
         }
-        else if (_main.Screen != AppScreen.Home && !_main.IsWelcomeVisible)
+        else if (_main.IsWelcomeVisible)
+        {
+            return base.OnBackButtonPressed();
+        }
+        else if (_main.Screen != AppScreen.Home)
         {
             Navigate(AppScreen.Home);
         }
-        else
+        else if (!HomeScreen.ShowCategories())
         {
             return base.OnBackButtonPressed();
         }
@@ -181,7 +185,17 @@ public partial class MainPage : ContentPage
         }
     }
 
-    private void OnHomeTabTapped(object? sender, TappedEventArgs e) => Navigate(AppScreen.Home);
+    private void OnHomeTabTapped(object? sender, TappedEventArgs e)
+    {
+        if (_main.Screen == AppScreen.Home)
+        {
+            HomeScreen.ShowCategories();
+        }
+        else
+        {
+            Navigate(AppScreen.Home);
+        }
+    }
 
     private void OnWeekTabTapped(object? sender, TappedEventArgs e) => Navigate(AppScreen.Week);
 

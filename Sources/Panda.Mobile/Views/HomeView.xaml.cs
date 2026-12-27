@@ -1,3 +1,4 @@
+using System.ComponentModel;
 using Panda.Core.Localization;
 using Panda.Core.ViewModels;
 using Panda.Mobile.Controls;
@@ -9,24 +10,45 @@ public partial class HomeView : ContentView
 {
     private const int LeadLeaves = 34;
     private const int BaseLeaves = 7;
+    private const int TileColumns = 2;
+    private const double SmallestTile = 104;
+    private const double TallestTile = 156;
+    private const double TilesBottomMargin = 12;
+    private const double SlideDistance = 36;
 
     private HomeViewModel? _viewModel;
     private Point? _origin;
+    private double _tileHeight = 132;
+    private bool _isShowingChores;
 
     public HomeView()
     {
         InitializeComponent();
+        Scroll.SizeChanged += OnLayoutChanged;
+        Summary.SizeChanged += OnLayoutChanged;
     }
 
     public event EventHandler<ChoreViewModel>? CommentRequested;
 
     public bool IsCommenting { get; set; }
 
+    public bool ShowCategories()
+    {
+        if (!_isShowingChores)
+        {
+            return false;
+        }
+
+        _ = SwitchAsync(false);
+        return true;
+    }
+
     public void Detach()
     {
         if (_viewModel is not null)
         {
             _viewModel.Ticked -= OnTicked;
+            _viewModel.PropertyChanged -= OnViewModelChanged;
             _viewModel = null;
         }
     }
@@ -40,6 +62,7 @@ public partial class HomeView : ContentView
         if (_viewModel is not null)
         {
             _viewModel.Ticked += OnTicked;
+            _viewModel.PropertyChanged += OnViewModelChanged;
         }
     }
 
@@ -61,17 +84,102 @@ public partial class HomeView : ContentView
         return new Point(x, y);
     }
 
+    private void OnViewModelChanged(object? sender, PropertyChangedEventArgs e)
+    {
+        if (e.PropertyName == nameof(HomeViewModel.SelectedCategory) && _viewModel?.SelectedCategory is null)
+        {
+            ShowCategories();
+        }
+    }
+
+    private void OnLayoutChanged(object? sender, EventArgs e) => FitTiles();
+
+    private void OnTileAdded(object? sender, ElementEventArgs e)
+    {
+        if (e.Element is View tile)
+        {
+            tile.HeightRequest = _tileHeight;
+        }
+
+        Dispatcher.Dispatch(FitTiles);
+    }
+
+    private void FitTiles()
+    {
+        var count = CategoryGrid.Children.Count;
+        if (_isShowingChores || count == 0 || Scroll.Height <= 0)
+        {
+            return;
+        }
+
+        var rows = (count + TileColumns - 1) / TileColumns;
+        var available = Scroll.Height - CategoryGrid.Y - TilesBottomMargin;
+        var height = Math.Clamp(Math.Floor(available / rows), SmallestTile, TallestTile);
+        if (Math.Abs(height - _tileHeight) < 1)
+        {
+            return;
+        }
+
+        _tileHeight = height;
+        foreach (var tile in CategoryGrid.Children.OfType<View>())
+        {
+            tile.HeightRequest = height;
+        }
+    }
+
+    private async Task SwitchAsync(bool showChores)
+    {
+        if (_isShowingChores == showChores)
+        {
+            return;
+        }
+
+        _isShowingChores = showChores;
+        VisualElement leaving = showChores ? CategoryGrid : ChoresPanel;
+        VisualElement entering = showChores ? ChoresPanel : CategoryGrid;
+
+        if (Motion.IsEnabled)
+        {
+            await leaving.FadeToAsync(0, 90, Easing.CubicIn);
+            entering.Opacity = 0;
+            entering.TranslationX = showChores ? SlideDistance : -SlideDistance;
+        }
+
+        CategoryGrid.IsVisible = !_isShowingChores;
+        ChoresPanel.IsVisible = _isShowingChores;
+        await Scroll.ScrollToAsync(0, 0, false);
+
+        if (Motion.IsEnabled)
+        {
+            await Task.WhenAll(
+                entering.FadeToAsync(1, 160, Easing.CubicOut),
+                entering.TranslateToAsync(0, 0, 180, Easing.CubicOut));
+        }
+
+        CategoryGrid.Opacity = 1;
+        ChoresPanel.Opacity = 1;
+        CategoryGrid.TranslationX = 0;
+        ChoresPanel.TranslationX = 0;
+        FitTiles();
+    }
+
     private void OnLeftTapped(object? sender, TappedEventArgs e) => _viewModel?.SelectPlayerCommand.Execute(_viewModel.Left);
 
     private void OnRightTapped(object? sender, TappedEventArgs e) => _viewModel?.SelectPlayerCommand.Execute(_viewModel.Right);
 
-    private void OnCategoryTapped(object? sender, TappedEventArgs e)
+    private async void OnCategoryTapped(object? sender, TappedEventArgs e)
     {
-        if (sender is BindableObject { BindingContext: CategoryTileViewModel category })
+        if (_viewModel is null || sender is not View { BindingContext: CategoryTileViewModel category } tile)
         {
-            _viewModel?.SelectCategoryCommand.Execute(category);
+            return;
         }
+
+        _viewModel.SelectCategoryCommand.Execute(category);
+        await Motion.PopAsync(tile);
+        await SwitchAsync(true);
     }
+
+    private void OnBackTapped(object? sender, TappedEventArgs e) => ShowCategories();
 
     private async void OnChoreTapped(object? sender, TappedEventArgs e)
     {

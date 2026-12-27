@@ -4,6 +4,7 @@ public enum BubbleKind
 {
     Tile,
     Hero,
+    Banner,
 }
 
 public sealed class BubbleLayer : GraphicsView, IDrawable
@@ -50,6 +51,10 @@ public sealed class BubbleLayer : GraphicsView, IDrawable
         {
             FillCircle(canvas, width * 0.14f, height * 1.3f, height);
             FillCircle(canvas, width * 0.88f, height * -0.25f, height * 0.9f);
+        }
+        else if (Kind == BubbleKind.Banner)
+        {
+            FillCircle(canvas, width - (height * 0.35f), height * 0.05f, height * 0.95f);
         }
         else
         {

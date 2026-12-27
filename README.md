@@ -69,7 +69,7 @@ La publication ne remplace que ces deux fichiers : `config.json`, la base, les s
 
 ## La version mobile
 
-`Sources/Panda.Mobile` reprend les quatre écrans dans une seule page, avec une barre d'onglets en bas. Un appui sur une tâche = une croix, un appui long = une croix avec un commentaire. Les Réglages et l'À propos s'ouvrent par le bouton en haut à droite ; le bouton Retour du téléphone referme le panneau ouvert, puis revient à l'Accueil.
+`Sources/Panda.Mobile` reprend les quatre écrans dans une seule page, avec une barre d'onglets en bas. L'Accueil a deux niveaux : les catégories, puis les tâches de la catégorie choisie. Un appui sur une tâche = une croix, un appui long = une croix avec un commentaire. Les Réglages et l'À propos s'ouvrent par le bouton en haut à droite ; le bouton Retour du téléphone referme le panneau ouvert, puis revient à l'Accueil.
 
 | Cible | Usage |
 |---|---|

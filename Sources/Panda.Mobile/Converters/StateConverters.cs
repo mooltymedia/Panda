@@ -25,6 +25,7 @@ public sealed class ExistsConverter : IValueConverter
 public sealed class DimConverter : IValueConverter
 {
     public const string Hide = "hide";
+    public const string HideWhenOn = "hide-on";
 
     private const double Dimmed = 0.35;
 
@@ -34,6 +35,11 @@ public sealed class DimConverter : IValueConverter
         if (Equals(parameter, Hide))
         {
             return isOn ? 1.0 : 0.0;
+        }
+
+        if (Equals(parameter, HideWhenOn))
+        {
+            return isOn ? 0.0 : 1.0;
         }
 
         return Equals(parameter, ExistsConverter.Invert) ? (isOn ? Dimmed : 1.0) : (isOn ? 1.0 : Dimmed);
