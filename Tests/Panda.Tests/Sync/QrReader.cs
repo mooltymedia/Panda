@@ -10,6 +10,8 @@ internal static class QrReader
     private const int Scale = 6;
     private const int QuietZone = 4;
 
+    private static readonly Dictionary<DecodeHintType, object> Hints = new() { [DecodeHintType.PURE_BARCODE] = true };
+
     public static string? Read(QrMatrix matrix)
     {
         var side = (matrix.Size + (2 * QuietZone)) * Scale;
@@ -28,6 +30,6 @@ internal static class QrReader
         }
 
         var source = new RGBLuminanceSource(pixels, side, side, RGBLuminanceSource.BitmapFormat.Gray8);
-        return new QRCodeReader().decode(new BinaryBitmap(new HybridBinarizer(source)))?.Text;
+        return new QRCodeReader().decode(new BinaryBitmap(new HybridBinarizer(source)), Hints)?.Text;
     }
 }
