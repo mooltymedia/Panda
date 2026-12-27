@@ -1,171 +1,74 @@
+<div align="center">
+
+**English** · [Français](README.fr.md)
+
+<img src="Magasins/Images/windows-icon.png" width="96" alt="Panda logo">
+
 # Panda
 
-Le ménage à deux, en points et dans la bonne humeur : chacun coche les tâches qu'il a faites, elles rapportent des points, et la semaine désigne son gagnant.
+### Housework for two, with points.
 
-L'application est en cours de construction. Le dépôt contient le socle, l'application Windows, l'application mobile (Android pour l'instant) et le petit serveur qui permet de partager un foyer entre plusieurs appareils. Sans serveur, l'application fonctionne sur un seul appareil avec deux profils.
+Done the dishes, vacuumed or taken out the trash? Tick it off, earn points,<br>and every week has its winner.
 
-## Les écrans
+**[Website](https://panda.mooltymedia.com/en/)** · [Privacy](https://panda.mooltymedia.com/en/privacy) · [Developing Panda (in French)](Documentation/D%C3%A9veloppement.md)
 
-| Écran | Ce qu'on y fait |
-|---|---|
-| Accueil | Le duel de la semaine, les catégories et les tâches : un clic sur une tâche = une croix. Sur un appareil commun, un clic sur un panda change de personne ; quand le foyer est partagé, chacun est à gauche sur son appareil et ne coche que pour lui |
-| Semaine | Les croix jour par jour, filtrées par profil, avec la possibilité d'en supprimer une |
-| Classement | Les points par semaine, le cumul et qui fait quoi par catégorie |
-| Foyer | Les profils, le partage du foyer avec un autre appareil, et les catégories et tâches à masquer, noter ou ajouter |
+<br>
 
-Deux petits boutons en bas à gauche ouvrent les Réglages (langue, thème clair ou sombre, sons, animations) et l'À propos (aussi avec F1). Échap les referme.
+<picture>
+<source media="(prefers-color-scheme: dark)" srcset="Documentation/Images/en-home-dark.png">
+<img src="Documentation/Images/en-home-light.png" width="860" alt="This week's duel between Léa and Tom, with the chore categories">
+</picture>
 
-L'application existe en français, anglais, espagnol, portugais, allemand et italien. Au premier lancement, elle prend la langue de Windows si elle fait partie de la liste, l'anglais sinon.
+</div>
 
-## Organisation
+## Why you'll like it
 
-| Dossier | Contenu |
-|---|---|
-| `Sources/Panda.Core` | Catalogue des tâches et textes dans les six langues, base SQLite, profils, tâches, croix, semaines, statistiques et modèles de vue des écrans |
-| `Sources/Panda.Core/Sync` | Le partage du foyer : chiffrement, code d'invitation, file des changements à envoyer, échanges avec le serveur |
-| `Sources/Panda` | L'application Windows (WPF) : fenêtre, écrans, thèmes clair et sombre, mascotte, animations, sons |
-| `Sources/Panda.Mobile` | L'application mobile (.NET MAUI) : les mêmes écrans et les mêmes modèles de vue, mis en page pour un téléphone |
-| `Sources/Panda.Server` | Le serveur du foyer partagé (ASP.NET Core, base SQLite) |
-| `Tests/Panda.Tests` | Tests de la logique, des modèles de vue, du serveur et de la synchronisation entre deux appareils |
+- 🐼 **Ready right away**: 65 chores sorted into categories. Nothing to set up, no account.
+- ✅ **One click, it's done**: pick a category, click the chore. Made a mistake? Undo it.
+- 👑 **Every week has its winner**: on Monday, a crowned panda announces who won, and everything starts again from zero.
+- 🎨 **Make it yours**: change the points, hide what doesn't concern you, add your own chores and choose your panda's color.
+- 🌍 **In six languages**: English, French, Spanish, Portuguese, German and Italian.
+- 🔒 **Your data stays yours**: no ads, no tracking, and it works offline.
 
-## Compiler, tester, lancer
+## Your weeks at a glance
 
-Il faut le SDK .NET 11 et, pour le projet mobile, les outils MAUI (`dotnet workload restore` à la racine du dépôt). Sans eux, compiler les projets un par un (`dotnet build Sources/Panda`).
+Points per week, running total, who does what by category: all you need to even things out with a smile.
 
-```
-dotnet build Panda.slnx
-dotnet run --project Tests/Panda.Tests
-dotnet run --project Sources/Panda
-```
+<div align="center">
+<picture>
+<source media="(prefers-color-scheme: dark)" srcset="Documentation/Images/en-ranking-dark.png">
+<img src="Documentation/Images/en-ranking-light.png" width="720" alt="The ranking, with points per week and who does what">
+</picture>
+</div>
 
-Les réglages sont dans `config.json`, à côté de l'exécutable. Les données (base `panda.db`, dossiers `Sauvegardes` et `Journaux`) se rangent aussi à côté de l'exécutable, sauf si un autre dossier est demandé. Lancée avec `dotnet run` ou depuis Visual Studio, l'application les range dans un dossier `Données` placé deux niveaux au-dessus du dépôt (profils de `Sources/Panda/Properties/launchSettings.json`).
+## Two devices, one household
 
-| Option de lancement | Effet |
-|---|---|
-| `--Panda:DataDirectory=<dossier>` | Range les données dans ce dossier |
-| `--Panda:Demo=true` | Remplit un foyer vide avec deux profils de démonstration et quelques semaines de croix |
-| `--Panda:Language=en` | Lance l'application dans cette langue : `fr`, `en`, `es`, `pt`, `de` ou `it` |
-| `--Panda:Animations=false` | Coupe les animations |
-| `--Panda:SyncServer=<adresse>` | Adresse du serveur du foyer partagé (voir plus bas) |
-| `--Panda:CaptureDirectory=<dossier>` | Enregistre une capture de chaque écran, en clair et en sombre, puis quitte |
+Invite your partner with a QR code or an 8-character code. Your ticks show up on both sides, and Panda keeps working without a connection. Sharing is end-to-end encrypted: the server can't read your names or your chores, and you can erase everything on it from the app. Sharing a single device? That works too.
 
-## Publier
+<div align="center">
+<picture>
+<source media="(prefers-color-scheme: dark)" srcset="Documentation/Images/en-invitation-dark.png">
+<img src="Documentation/Images/en-invitation-light.png" width="720" alt="The invitation, with its QR code and 8-character code">
+</picture>
+</div>
 
-Le profil `Sources/Panda/Properties/PublishProfiles/Portable.pubxml` publie `Panda.exe` et `e_sqlite3.dll` (le moteur SQLite) dans `Sources\Panda\bin\publish`, pour Windows x64. Il faut .NET 11 sur le PC. Pour publier ailleurs, créer à la racine du dépôt un fichier `Local.props`, ignoré par git :
+## On your phone too
 
-```xml
-<Project>
-  <PropertyGroup>
-    <PandaPublishDir>D:\Applications\Panda\</PandaPublishDir>
-  </PropertyGroup>
-</Project>
-```
+The same household, in your pocket. Here on Android; the iPhone version is on its way as well.
 
-```
-dotnet publish Sources/Panda -p:PublishProfile=Portable
-```
+<div align="center">
+<img src="Magasins/Images/android-en-1-home.png" width="195" alt="Home on Android">
+<img src="Magasins/Images/android-en-2-chores.png" width="195" alt="Chores in a category on Android">
+<img src="Magasins/Images/android-en-3-bravo.png" width="195" alt="A chore ticked on Android">
+<img src="Magasins/Images/android-en-4-ranking.png" width="195" alt="The ranking on Android">
+</div>
 
-La publication ne remplace que ces deux fichiers : `config.json`, la base, les sauvegardes et les journaux, rangés à côté de l'exécutable, sont conservés.
+## Coming soon
 
-Le profil `Complete.pubxml` publie une version qui contient .NET ; il sert au paquet du Microsoft Store. Les fiches, les images et les scripts des magasins sont dans [Magasins](Magasins/README.md).
+Panda can't be downloaded yet. The Windows version comes first (Windows 10 or 11, 64-bit), then the phone versions.
 
-## La version mobile
+## Learn more
 
-`Sources/Panda.Mobile` reprend les quatre écrans dans une seule page, avec une barre d'onglets en bas. L'Accueil a deux niveaux : les catégories, puis les tâches de la catégorie choisie. Un appui sur une tâche = une croix. Les Réglages et l'À propos s'ouvrent par le bouton en haut à droite ; le bouton Retour du téléphone referme le panneau ouvert, puis revient à l'Accueil.
-
-| Cible | Usage |
-|---|---|
-| `net11.0-android` | L'application Android (Android 8 au minimum) |
-| `net11.0-windows10.0.19041.0` | La même application dans une fenêtre de la taille d'un téléphone, pour l'essayer sur le PC sans émulateur |
-| `net11.0-ios` | L'application iPhone ; elle ne se compile que sur un Mac, où elle remplace les deux autres cibles |
-
-```
-dotnet build Sources/Panda.Mobile -f net11.0-android
-dotnet build Sources/Panda.Mobile -f net11.0-windows10.0.19041.0
-```
-
-Le premier produit `com.mooltymedia.panda-Signed.apk` dans `Sources/Panda.Mobile/bin/Debug/net11.0-android`, à installer avec `adb install -r` ; ajouter `-p:EmbedAssembliesIntoApk=true` pour un fichier qui se suffit à lui-même.
-
-Un téléphone n'a pas de `config.json` à modifier : l'adresse du serveur du foyer partagé est donnée à la compilation, dans `Local.props` (ignoré par git). Sans elle, l'application mobile ne montre rien du partage.
-
-```xml
-<Project>
-  <PropertyGroup>
-    <PandaSyncServer>https://panda.example.org</PandaSyncServer>
-  </PropertyGroup>
-</Project>
-```
-
-Sur Android, les données (base, réglages) sont rangées dans le dossier privé de l'application et suivent la sauvegarde automatique du compte du téléphone. La version d'essai Windows les range dans un dossier `data` à côté de l'exécutable et accepte trois variables d'environnement : `Panda__DataDirectory`, `Panda__Demo=true` et `Panda__SyncServer`.
-
-La tâche GitHub `.github/workflows/mobile-ios.yml`, lancée à la main, compile la version iPhone sur un Mac et parcourt les écrans dans un iPhone simulé (`Tests/Mobile/ios.yaml`). La tâche `mobile-testflight.yml` la signe et l'envoie à TestFlight ([étapes](Magasins/App%20Store.md)).
-
-## Le foyer partagé
-
-Deux appareils peuvent partager le même foyer : les profils, les tâches et les croix se retrouvent des deux côtés en quelques secondes. Chaque appareil garde sa base complète et continue de fonctionner sans connexion ; les changements partent au retour du réseau.
-
-Tant qu'aucun serveur n'est réglé, l'application ne montre rien du partage. L'adresse donnée à la compilation dans `Local.props` (`PandaSyncServer`) vaut aussi pour l'application Windows. Pour en choisir une autre, indiquer l'adresse du serveur dans `config.json` (ou avec `--Panda:SyncServer=`). L'adresse doit être en `https`, sauf pour un serveur local (`http://localhost:...`).
-
-```json
-{
-  "Panda": {
-    "SyncServer": "https://panda.example.org"
-  }
-}
-```
-
-Pour lier deux appareils :
-
-1. Sur le premier, écran Foyer, "Inviter mon ou ma partenaire" : un QR code et un code de 8 caractères s'affichent, valables 15 minutes.
-2. Sur le second, "J'ai un code d'invitation" (écran de bienvenue ou écran Foyer), scanner le QR code (sur téléphone) ou saisir le code, puis choisir son profil.
-
-Le QR code contient seulement le code d'invitation (`PANDA:XXXX-XXXX`). Sur Android, il est lu par le lecteur de codes des services Google Play : l'application ne demande pas l'accès à l'appareil photo. Sans ces services, il reste la saisie du code. Sur iPhone, Panda le lit lui-même et demande l'accès à l'appareil photo au premier scan.
-
-Les deux appareils doivent être ouverts en même temps pendant cette étape. Si le second appareil avait déjà des données, elles sont remplacées par celles du foyer rejoint, après une sauvegarde dans `Sauvegardes`.
-
-Pour arrêter, écran Foyer, "Quitter le partage" : l'appareil garde ses données. "Quitter et effacer du serveur" supprime aussi la copie chiffrée ; les autres appareils quittent alors le partage tout seuls et gardent leurs données.
-
-### Ce que voit le serveur
-
-Les données sont chiffrées sur l'appareil (AES-GCM) avec une clé que seuls les appareils du foyer possèdent ; le serveur ne range que des paquets chiffrés, un identifiant de foyer et l'empreinte d'un jeton d'accès. La clé passe d'un appareil à l'autre par un échange de clés protégé par le code d'invitation. Quand deux appareils modifient la même chose, la modification la plus récente l'emporte.
-
-### Lancer le serveur
-
-```
-dotnet run --project Sources/Panda.Server -- --urls http://localhost:5080
-```
-
-| Réglage (`appsettings.json`, variable d'environnement ou ligne de commande) | Effet |
-|---|---|
-| `Panda:DataDirectory` | Dossier de la base `panda-server.db` (`data` par défaut) |
-| `Panda:TrustProxy` | `true` derrière un proxy inverse, pour lire l'adresse du client dans `X-Forwarded-For`. Si la connexion vient de Cloudflare, l'adresse est lue dans `CF-Connecting-IP` |
-| `Panda:InviteMinutes` | Durée de validité d'un code d'invitation (15 par défaut) |
-
-Le serveur limite le nombre de requêtes par adresse, en particulier les essais de codes d'invitation. Les adresses IPv6 d'une même connexion (/64) comptent pour une seule. Les plages de Cloudflare sont dans `ClientAddress.cs`, à comparer de temps en temps à la [liste officielle](https://www.cloudflare.com/ips/).
-
-### L'installer sur un NAS ou un serveur
-
-Avec Docker, pas d'image à construire : l'image officielle `mcr.microsoft.com/dotnet/aspnet:11.0` (x64 et ARM 64 bits) fait tourner le serveur publié, posé à côté de `Sources/Panda.Server/docker-compose.yml`.
-
-```
-dotnet publish Sources/Panda.Server -c Release -o <dossier>/app
-```
-
-Le dossier à déposer contient `docker-compose.yml`, `app` (le serveur publié) et `data` (vide au départ, il recevra la base). Lancer ensuite `docker compose up -d` dans ce dossier, ou créer un projet à partir de ce dossier dans l'outil de conteneurs du NAS.
-
-Le serveur n'écoute que sur `127.0.0.1:5080` de la machine : il faut un proxy inverse en HTTPS devant lui (celui du NAS, nginx, Caddy...) qui transmet vers `http://localhost:5080` et laisse les requêtes ouvertes au moins 60 secondes. Pour mettre à jour : publier de nouveau, remplacer le contenu de `app`, redémarrer le conteneur. La base est dans `data` : c'est le seul dossier à sauvegarder.
-
-## Ajouter une langue
-
-Une langue, c'est un fichier `Strings.<code>.resx` dans `Sources/Panda.Core/Localization`, les noms du catalogue dans `Sources/Panda.Core/Catalog/catalog.json` et une ligne dans `AppLanguages`. Les tests vérifient que chaque texte et chaque nom existe dans toutes les langues.
-
-## Vocabulaire du code
-
-| Dans l'appli | Dans le code |
-|---|---|
-| Foyer | `Household` |
-| Profil | `Member` |
-| Catégorie | `Category` |
-| Tâche | `Chore` |
-| Croix | `Tick` |
-| Semaine (du lundi au dimanche) | `Week` |
+- [Website](https://panda.mooltymedia.com/en/): try a week with Panda in your browser
+- [Privacy](https://panda.mooltymedia.com/en/privacy): what Panda keeps, and what the server can see
+- [Developing Panda (in French)](Documentation/D%C3%A9veloppement.md): structure, build, publishing, sharing and server
