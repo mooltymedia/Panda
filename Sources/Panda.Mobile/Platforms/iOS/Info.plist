@@ -13,6 +13,8 @@
 		<string>de</string>
 		<string>it</string>
 	</array>
+	<key>NSCameraUsageDescription</key>
+	<string>Panda utilise l'appareil photo pour scanner le QR code d'invitation de ton ou ta partenaire.</string>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
 	<key>UIDeviceFamily</key>

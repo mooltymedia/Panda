@@ -1,0 +1,108 @@
+name: Panda iPhone
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mobile-ios
+  cancel-in-progress: true
+
+jobs:
+  iphone:
+    runs-on: xcode-27
+    timeout-minutes: 45
+    env:
+      APP_ID: com.mooltymedia.panda
+      OUTPUT: Sources/Panda.Mobile/bin/Release/net11.0-ios
+      DOTNET_CLI_TELEMETRY_OPTOUT: 1
+      DOTNET_NOLOGO: 1
+      MAESTRO_CLI_NO_ANALYTICS: 1
+      MAESTRO_VERSION: 2.14.0
+      MAESTRO_SHA256: 8ec4d45b57d8fe1cabac5063fba93fe8badd1b0768a01918be2c192b28b96500
+      RESULTS: ${{ github.workspace }}/results
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Install the MAUI workload
+        run: |
+          mkdir -p "$RESULTS"
+          dotnet --version
+          dotnet workload install maui-ios
+
+      - name: Select Xcode
+        run: |
+          version=$(find "$(dirname "$(readlink -f "$(command -v dotnet)")")/sdk-manifests" -path '*microsoft.net.sdk.ios/*' -name WorkloadDependencies.json -print0 | xargs -0 jq -r '.["microsoft.net.sdk.ios"].xcode.recommendedVersion' | sort -V | tail -1)
+          sudo xcode-select -s "/Applications/Xcode_$version.app"
+          xcodebuild -version
+
+      - name: Build for a real iPhone
+        env:
+          PandaSyncServer: ${{ secrets.PANDA_SYNC_SERVER }}
+        run: |
+          dotnet build Sources/Panda.Mobile -f net11.0-ios -c Release -p:RuntimeIdentifier=ios-arm64 -p:EnableCodeSigning=false
+          mkdir -p "$RUNNER_TEMP/ipa/Payload"
+          cp -R "$OUTPUT/ios-arm64/Panda.Mobile.app" "$RUNNER_TEMP/ipa/Payload/"
+          (cd "$RUNNER_TEMP/ipa" && zip -qry "$RUNNER_TEMP/Panda.ipa" Payload)
+          ls -lh "$RUNNER_TEMP/Panda.ipa"
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: panda-ipa
+          path: ${{ runner.temp }}/Panda.ipa
+          retention-days: 14
+
+      - name: Build for the simulator
+        env:
+          PandaSyncServer: https://panda.example.org
+        run: dotnet build Sources/Panda.Mobile -f net11.0-ios -c Release -p:RuntimeIdentifier=iossimulator-arm64 -p:MtouchLink=SdkOnly
+
+      - name: Start the simulator
+        run: |
+          device=$(xcrun simctl list devices available --json | jq -r '[.devices | to_entries | sort_by(.key | [scan("[0-9]+") | tonumber]) | .[].value[] | select(.name == "iPhone 17")] | last | .udid')
+          echo "DEVICE=$device" >> "$GITHUB_ENV"
+          xcrun simctl boot "$device"
+          xcrun simctl bootstatus "$device" -b
+          xcrun simctl spawn "$device" defaults write -g AppleLanguages -array fr-FR
+          xcrun simctl spawn "$device" defaults write -g AppleLocale fr_FR
+          xcrun simctl spawn "$device" launchctl setenv DOTNET_InterpMode 1
+
+      - name: Open Panda for the first time
+        run: |
+          app="$OUTPUT/iossimulator-arm64/Panda.Mobile.app"
+          xcrun simctl install "$DEVICE" "$app"
+          xcrun simctl launch --stdout="$RESULTS/stdout.txt" --stderr="$RESULTS/stderr.txt" "$DEVICE" "$APP_ID"
+          sleep 25
+          xcrun simctl io "$DEVICE" screenshot "$RESULTS/0-welcome.png"
+          xcrun simctl spawn "$DEVICE" launchctl list | grep "$APP_ID"
+          xcrun simctl uninstall "$DEVICE" "$APP_ID"
+          xcrun simctl install "$DEVICE" "$app"
+          SIMCTL_CHILD_Panda__Demo=true xcrun simctl launch "$DEVICE" "$APP_ID"
+          sleep 20
+
+      - name: Install Maestro
+        run: |
+          curl -fsSL -o "$RUNNER_TEMP/maestro.zip" "https://github.com/mobile-dev-inc/maestro/releases/download/cli-$MAESTRO_VERSION/maestro.zip"
+          echo "$MAESTRO_SHA256  $RUNNER_TEMP/maestro.zip" | shasum -a 256 -c
+          unzip -q "$RUNNER_TEMP/maestro.zip" -d "$RUNNER_TEMP"
+          echo "JAVA_HOME=$JAVA_HOME_21_arm64" >> "$GITHUB_ENV"
+          echo "$RUNNER_TEMP/maestro/bin" >> "$GITHUB_PATH"
+
+      - name: Walk through the screens
+        run: maestro --device "$DEVICE" test --test-output-dir "$RESULTS/maestro" --debug-output "$RESULTS/maestro" Tests/Mobile/ios.yaml
+
+      - name: Collect logs
+        if: always()
+        run: |
+          [ -n "$DEVICE" ] && xcrun simctl io "$DEVICE" screenshot "$RESULTS/9-end.png" || true
+          cp ~/Library/Logs/DiagnosticReports/Panda* "$RESULTS" 2>/dev/null || true
+
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: iphone
+          path: results
+          retention-days: 14
+          include-hidden-files: true

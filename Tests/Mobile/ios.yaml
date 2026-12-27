@@ -1,0 +1,44 @@
+appId: com.mooltymedia.panda
+---
+- runFlow:
+    when:
+      visible: "Bravo !"
+    commands:
+      - takeScreenshot: 1-celebration
+      - tapOn: "Bravo !"
+- extendedWaitUntil:
+    visible: "Cuisine"
+    timeout: 60000
+- takeScreenshot: 2-home
+- tapOn: "Cuisine"
+- waitForAnimationToEnd:
+    timeout: 3000
+- takeScreenshot: 3-chores
+- tapOn:
+    text: "Vaisselle.*|Vider.*|Repas.*|Débarrasser.*"
+    index: 0
+- takeScreenshot: 4-tick
+- tapOn: "Semaine"
+- waitForAnimationToEnd:
+    timeout: 3000
+- takeScreenshot: 5-week
+- tapOn:
+    text: "Classement"
+    index: 0
+- waitForAnimationToEnd:
+    timeout: 3000
+- takeScreenshot: 6-ranking
+- tapOn: "Foyer"
+- extendedWaitUntil:
+    visible: "J'ai un code d'invitation"
+    timeout: 15000
+- takeScreenshot: 7-household
+- tapOn: "J'ai un code d'invitation"
+- extendedWaitUntil:
+    visible: "Scanner le QR code"
+    timeout: 15000
+- tapOn: "Scanner le QR code"
+- extendedWaitUntil:
+    visible: "Le scan n'est pas disponible.*"
+    timeout: 15000
+- takeScreenshot: 8-join

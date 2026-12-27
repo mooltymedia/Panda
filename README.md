@@ -96,6 +96,8 @@ Un téléphone n'a pas de `config.json` à modifier : l'adresse du serveur du fo
 
 Sur Android, les données (base, réglages) sont rangées dans le dossier privé de l'application et suivent la sauvegarde automatique du compte du téléphone. La version d'essai Windows les range dans un dossier `data` à côté de l'exécutable et accepte trois variables d'environnement : `Panda__DataDirectory`, `Panda__Demo=true` et `Panda__SyncServer`.
 
+La tâche GitHub `.github/workflows/mobile-ios.yml`, lancée à la main, compile la version iPhone sur un Mac, parcourt les écrans dans un iPhone simulé (`Tests/Mobile/ios.yaml`) et fabrique `Panda.ipa`, non signé : il faut le signer avec un compte Apple avant de l'installer. L'adresse du serveur de partage vient du secret `PANDA_SYNC_SERVER` du dépôt ; sans lui, le partage est masqué.
+
 ## Le foyer partagé
 
 Deux appareils peuvent partager le même foyer : les profils, les tâches et les croix se retrouvent des deux côtés en quelques secondes. Chaque appareil garde sa base complète et continue de fonctionner sans connexion ; les changements partent au retour du réseau.
@@ -113,9 +115,9 @@ Tant qu'aucun serveur n'est réglé, l'application ne montre rien du partage. Po
 Pour lier deux appareils :
 
 1. Sur le premier, écran Foyer, "Inviter mon ou ma partenaire" : un QR code et un code de 8 caractères s'affichent, valables 15 minutes.
-2. Sur le second, "J'ai un code d'invitation" (écran de bienvenue ou écran Foyer), scanner le QR code (sur Android) ou saisir le code, puis choisir son profil.
+2. Sur le second, "J'ai un code d'invitation" (écran de bienvenue ou écran Foyer), scanner le QR code (sur téléphone) ou saisir le code, puis choisir son profil.
 
-Le QR code contient seulement le code d'invitation (`PANDA:XXXX-XXXX`). Sur Android, il est lu par le lecteur de codes des services Google Play : l'application ne demande pas l'accès à l'appareil photo. Sans ces services, il reste la saisie du code.
+Le QR code contient seulement le code d'invitation (`PANDA:XXXX-XXXX`). Sur Android, il est lu par le lecteur de codes des services Google Play : l'application ne demande pas l'accès à l'appareil photo. Sans ces services, il reste la saisie du code. Sur iPhone, Panda le lit lui-même et demande l'accès à l'appareil photo au premier scan.
 
 Les deux appareils doivent être ouverts en même temps pendant cette étape. Si le second appareil avait déjà des données, elles sont remplacées par celles du foyer rejoint, après une sauvegarde dans `Sauvegardes`.
 
