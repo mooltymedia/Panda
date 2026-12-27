@@ -8,115 +8,149 @@
              x:DataType="vm:HomeViewModel">
     <Grid>
         <ScrollView VerticalScrollBarVisibility="Never">
-            <VerticalStackLayout Padding="18,14,18,96" Spacing="16">
+            <VerticalStackLayout Padding="18,14,18,88" Spacing="12">
                 <VerticalStackLayout Margin="0,0,52,0">
                     <Label Text="{x:Static text:Strings.Home_Title}" Style="{StaticResource ScreenTitle}" />
                     <Label Text="{Binding Dates}" Style="{StaticResource MutedText}" />
                 </VerticalStackLayout>
 
-                <Border Background="{DynamicResource Hero}" StrokeThickness="0" StrokeShape="RoundRectangle 28" Padding="12,14,12,16">
-                    <VerticalStackLayout Spacing="12">
-                        <Grid ColumnDefinitions="*,*" ColumnSpacing="8">
-                            <VerticalStackLayout x:Name="LeftSide" Spacing="4">
-                                <VerticalStackLayout.GestureRecognizers>
+                <Border Background="{DynamicResource Hero}" StrokeThickness="0" StrokeShape="RoundRectangle 24" Padding="0" Shadow="{DynamicResource SoftShadow}">
+                    <Grid>
+                        <c:BubbleLayer Kind="Hero" Fill="{DynamicResource HeroBubble}" />
+                        <Grid Padding="12,10,12,12" RowDefinitions="Auto,Auto,Auto" ColumnDefinitions="*,*" RowSpacing="6" ColumnSpacing="8">
+                            <Grid x:Name="LeftSide" ColumnDefinitions="Auto,*" ColumnSpacing="8">
+                                <Grid.GestureRecognizers>
                                     <TapGestureRecognizer Tapped="OnLeftTapped" />
-                                </VerticalStackLayout.GestureRecognizers>
-                                <c:PandaAvatar x:Name="LeftAvatar" WidthRequest="124" HeightRequest="124" HorizontalOptions="Center"
-                                               Main="{Binding Left.Main}" Light="{Binding Left.Light}" Dark="{Binding Left.Dark}"
-                                               Mood="{Binding Left.Mood}" IsActive="{Binding Left.IsActive}" ShowCrown="{Binding Left.IsLeader}" />
-                                <Border HorizontalOptions="Center" StrokeThickness="0" StrokeShape="RoundRectangle 12" Padding="12,4"
-                                        BackgroundColor="{Binding Left.Main, Converter={StaticResource Hex}}">
-                                    <Label Text="{Binding Left.Name}" TextColor="White" FontSize="15" FontAttributes="Bold" LineBreakMode="TailTruncation" />
-                                </Border>
-                                <Label x:Name="LeftPoints" Text="{Binding Left.Points}" TextColor="{DynamicResource HeroText}" FontSize="38" FontAttributes="Bold" HorizontalOptions="Center" />
-                                <Label Text="{Binding Left.TodayText}" TextColor="{DynamicResource HeroText}" Opacity="0.7" FontSize="12" HorizontalOptions="Center" />
-                                <Border HorizontalOptions="Center" StrokeThickness="0" StrokeShape="RoundRectangle 9" Padding="9,3" Background="{DynamicResource HeroBubble}"
-                                        Opacity="{Binding Left.IsActive, Converter={StaticResource Dim}, ConverterParameter=hide}">
-                                    <Label Text="{x:Static text:Strings.Home_You}" TextColor="{DynamicResource HeroText}" FontSize="10" FontAttributes="Bold" />
-                                </Border>
-                            </VerticalStackLayout>
+                                </Grid.GestureRecognizers>
+                                <VerticalStackLayout Spacing="2">
+                                    <c:PandaAvatar x:Name="LeftAvatar" WidthRequest="62" HeightRequest="62" HorizontalOptions="Center"
+                                                   Main="{Binding Left.Main}" Light="{Binding Left.Light}" Dark="{Binding Left.Dark}"
+                                                   Mood="{Binding Left.Mood}" IsActive="{Binding Left.IsActive}" ShowCrown="{Binding Left.IsLeader}" />
+                                    <Border HorizontalOptions="Center" StrokeThickness="0" StrokeShape="RoundRectangle 8" Padding="7,2"
+                                            BackgroundColor="{Binding Left.Main, Converter={StaticResource Hex}}"
+                                            Opacity="{Binding Left.IsActive, Converter={StaticResource Dim}, ConverterParameter=hide}">
+                                        <Label Text="{x:Static text:Strings.Home_You}" TextColor="White" FontSize="9" FontAttributes="Bold" />
+                                    </Border>
+                                </VerticalStackLayout>
+                                <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="-2">
+                                    <Label Text="{Binding Left.Name}" TextColor="{DynamicResource HeroText}" FontSize="15" FontAttributes="Bold" LineBreakMode="TailTruncation" />
+                                    <Label x:Name="LeftPoints" Text="{Binding Left.Points}" TextColor="{DynamicResource HeroText}" FontSize="32" FontAttributes="Bold" HorizontalOptions="Start" />
+                                    <Label Text="{Binding Left.TodayText}" TextColor="{DynamicResource HeroText}" Opacity="0.75" FontSize="11" LineBreakMode="TailTruncation" />
+                                </VerticalStackLayout>
+                            </Grid>
 
-                            <VerticalStackLayout x:Name="RightSide" Grid.Column="1" Spacing="4">
-                                <VerticalStackLayout.GestureRecognizers>
+                            <Grid x:Name="RightSide" Grid.Column="1" ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                                <Grid.GestureRecognizers>
                                     <TapGestureRecognizer Tapped="OnRightTapped" />
-                                </VerticalStackLayout.GestureRecognizers>
-                                <c:PandaAvatar x:Name="RightAvatar" WidthRequest="124" HeightRequest="124" HorizontalOptions="Center"
-                                               Main="{Binding Right.Main}" Light="{Binding Right.Light}" Dark="{Binding Right.Dark}"
-                                               Mood="{Binding Right.Mood}" IsActive="{Binding Right.IsActive}" ShowCrown="{Binding Right.IsLeader}" />
-                                <Border HorizontalOptions="Center" StrokeThickness="0" StrokeShape="RoundRectangle 12" Padding="12,4"
-                                        BackgroundColor="{Binding Right.Main, Converter={StaticResource Hex}}">
-                                    <Label Text="{Binding Right.Name}" TextColor="White" FontSize="15" FontAttributes="Bold" LineBreakMode="TailTruncation" />
+                                </Grid.GestureRecognizers>
+                                <VerticalStackLayout VerticalOptions="Center" Spacing="-2">
+                                    <Label Text="{Binding Right.Name}" TextColor="{DynamicResource HeroText}" FontSize="15" FontAttributes="Bold" LineBreakMode="TailTruncation" HorizontalTextAlignment="End" />
+                                    <Label x:Name="RightPoints" Text="{Binding Right.Points}" TextColor="{DynamicResource HeroText}" FontSize="32" FontAttributes="Bold" HorizontalOptions="End" />
+                                    <Label Text="{Binding Right.TodayText}" TextColor="{DynamicResource HeroText}" Opacity="0.75" FontSize="11" LineBreakMode="TailTruncation" HorizontalTextAlignment="End" />
+                                </VerticalStackLayout>
+                                <VerticalStackLayout Grid.Column="1" Spacing="2">
+                                    <c:PandaAvatar x:Name="RightAvatar" WidthRequest="62" HeightRequest="62" HorizontalOptions="Center"
+                                                   Main="{Binding Right.Main}" Light="{Binding Right.Light}" Dark="{Binding Right.Dark}"
+                                                   Mood="{Binding Right.Mood}" IsActive="{Binding Right.IsActive}" ShowCrown="{Binding Right.IsLeader}" />
+                                    <Border HorizontalOptions="Center" StrokeThickness="0" StrokeShape="RoundRectangle 8" Padding="7,2"
+                                            BackgroundColor="{Binding Right.Main, Converter={StaticResource Hex}}"
+                                            Opacity="{Binding Right.IsActive, Converter={StaticResource Dim}, ConverterParameter=hide}">
+                                        <Label Text="{x:Static text:Strings.Home_You}" TextColor="White" FontSize="9" FontAttributes="Bold" />
+                                    </Border>
+                                </VerticalStackLayout>
+                            </Grid>
+
+                            <Label Grid.Row="1" Grid.ColumnSpan="2" Text="{Binding Standing}" TextColor="{DynamicResource HeroText}" FontSize="14" FontAttributes="Bold"
+                                   HorizontalTextAlignment="Center" LineBreakMode="TailTruncation" />
+                            <c:DuelGauge Grid.Row="2" Grid.ColumnSpan="2" HeightRequest="10" Margin="4,0" Share="{Binding LeftShare}"
+                                         LeftMain="{Binding Left.Main}" LeftLight="{Binding Left.Light}"
+                                         RightMain="{Binding Right.Main}" RightLight="{Binding Right.Light}" />
+                        </Grid>
+                    </Grid>
+                </Border>
+
+                <FlexLayout BindableLayout.ItemsSource="{Binding Categories}" Direction="Row" Wrap="Wrap" AlignItems="Start" Margin="-6,0">
+                    <BindableLayout.ItemTemplate>
+                        <DataTemplate x:DataType="vm:CategoryTileViewModel">
+                            <Grid FlexLayout.Basis="33.33%" HeightRequest="118">
+                                <Grid.GestureRecognizers>
+                                    <TapGestureRecognizer Tapped="OnCategoryTapped" />
+                                </Grid.GestureRecognizers>
+                                <Border InputTransparent="True" BackgroundColor="Transparent" StrokeThickness="2.5" StrokeShape="RoundRectangle 24" Margin="1"
+                                        Stroke="{Binding Color, Converter={StaticResource HexBrush}}" IsVisible="{Binding IsSelected}" />
+                                <Border Margin="6" Padding="0" StrokeThickness="0" StrokeShape="RoundRectangle 19" Shadow="{DynamicResource SoftShadow}">
+                                    <Border.Background>
+                                        <MultiBinding Converter="{StaticResource Gradient}">
+                                            <Binding Path="Color" />
+                                            <Binding Path="ColorLight" />
+                                        </MultiBinding>
+                                    </Border.Background>
+                                    <Grid>
+                                        <c:BubbleLayer Fill="#33FFFFFF" />
+                                        <Grid Padding="12,12,8,10" RowDefinitions="Auto,*">
+                                            <c:Glyph Kind="{Binding Icon}" Stroke="White" WidthRequest="28" HeightRequest="28" HorizontalOptions="Start" />
+                                            <VerticalStackLayout Grid.Row="1" VerticalOptions="End" Spacing="0">
+                                                <Label Text="{Binding Name}" TextColor="White" FontSize="14" FontAttributes="Bold" MaxLines="2" LineBreakMode="TailTruncation" />
+                                                <Label Text="{Binding CountText}" TextColor="White" Opacity="0.85" FontSize="11" />
+                                            </VerticalStackLayout>
+                                        </Grid>
+                                    </Grid>
                                 </Border>
-                                <Label x:Name="RightPoints" Text="{Binding Right.Points}" TextColor="{DynamicResource HeroText}" FontSize="38" FontAttributes="Bold" HorizontalOptions="Center" />
-                                <Label Text="{Binding Right.TodayText}" TextColor="{DynamicResource HeroText}" Opacity="0.7" FontSize="12" HorizontalOptions="Center" />
-                                <Border HorizontalOptions="Center" StrokeThickness="0" StrokeShape="RoundRectangle 9" Padding="9,3" Background="{DynamicResource HeroBubble}"
-                                        Opacity="{Binding Right.IsActive, Converter={StaticResource Dim}, ConverterParameter=hide}">
-                                    <Label Text="{x:Static text:Strings.Home_You}" TextColor="{DynamicResource HeroText}" FontSize="10" FontAttributes="Bold" />
-                                </Border>
+                            </Grid>
+                        </DataTemplate>
+                    </BindableLayout.ItemTemplate>
+                </FlexLayout>
+
+                <Border Style="{StaticResource CardBox}" Padding="14,14,10,10" Shadow="{DynamicResource SoftShadow}">
+                    <VerticalStackLayout Spacing="10">
+                        <Label Text="{x:Static text:Strings.Home_NoCategory}" Style="{StaticResource MutedText}" FontSize="15" HorizontalTextAlignment="Center" Margin="12,24"
+                               IsVisible="{Binding SelectedCategory, Converter={StaticResource Exists}, ConverterParameter=invert}" />
+
+                        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12" Margin="0,0,4,0" IsVisible="{Binding SelectedCategory, Converter={StaticResource Exists}}">
+                            <Border WidthRequest="44" HeightRequest="44" Padding="10" StrokeThickness="0" StrokeShape="RoundRectangle 14" VerticalOptions="Center">
+                                <Border.Background>
+                                    <MultiBinding Converter="{StaticResource Gradient}">
+                                        <Binding Path="SelectedCategory.Color" />
+                                        <Binding Path="SelectedCategory.ColorLight" />
+                                    </MultiBinding>
+                                </Border.Background>
+                                <c:Glyph Kind="{Binding SelectedCategory.Icon}" Stroke="White" />
+                            </Border>
+                            <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="1">
+                                <Label Text="{Binding SelectedCategory.Name}" Style="{StaticResource SectionTitle}" LineBreakMode="TailTruncation" />
+                                <Label Text="{Binding TouchHint}" Style="{StaticResource MutedText}" FontSize="11.5" />
                             </VerticalStackLayout>
                         </Grid>
 
-                        <Label Text="{Binding Standing}" TextColor="{DynamicResource HeroText}" FontSize="16" FontAttributes="Bold" HorizontalTextAlignment="Center" />
-                        <c:DuelGauge HeightRequest="14" Margin="6,0" Share="{Binding LeftShare}"
-                                     LeftMain="{Binding Left.Main}" LeftLight="{Binding Left.Light}"
-                                     RightMain="{Binding Right.Main}" RightLight="{Binding Right.Light}" />
-                        <Label Text="{Binding TouchHint}" TextColor="{DynamicResource HeroText}" Opacity="0.75" FontSize="12" HorizontalTextAlignment="Center" />
+                        <FlexLayout BindableLayout.ItemsSource="{Binding SelectedCategory.Chores}" Direction="Row" Wrap="Wrap" AlignItems="Start" Margin="-4,0,0,0">
+                            <BindableLayout.ItemTemplate>
+                                <DataTemplate x:DataType="vm:ChoreViewModel">
+                                    <Grid FlexLayout.Basis="50%" Padding="4">
+                                        <Border BackgroundColor="{DynamicResource Chip}" StrokeThickness="0" StrokeShape="RoundRectangle 14" Padding="12,6,6,6" HeightRequest="52">
+                                            <Border.GestureRecognizers>
+                                                <TapGestureRecognizer Tapped="OnChoreTapped" />
+                                                <TapGestureRecognizer Buttons="Secondary" Tapped="OnChoreSecondaryTapped" />
+                                                <LongPressGestureRecognizer LongPressed="OnChoreLongPressed" />
+                                            </Border.GestureRecognizers>
+                                            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                                                <Label Text="{Binding Name}" FontSize="14" MaxLines="2" LineBreakMode="TailTruncation" VerticalOptions="Center" />
+                                                <Border Grid.Column="1" StrokeThickness="0" StrokeShape="RoundRectangle 10" Padding="8,5" MinimumWidthRequest="40" VerticalOptions="Center">
+                                                    <Border.Background>
+                                                        <MultiBinding Converter="{StaticResource Gradient}">
+                                                            <Binding Path="Color" />
+                                                            <Binding Path="ColorLight" />
+                                                        </MultiBinding>
+                                                    </Border.Background>
+                                                    <Label Text="{Binding PointsText}" TextColor="White" FontSize="13" FontAttributes="Bold" HorizontalTextAlignment="Center" />
+                                                </Border>
+                                            </Grid>
+                                        </Border>
+                                    </Grid>
+                                </DataTemplate>
+                            </BindableLayout.ItemTemplate>
+                        </FlexLayout>
                     </VerticalStackLayout>
                 </Border>
-
-                <ScrollView Orientation="Horizontal" HorizontalScrollBarVisibility="Never" Margin="-18,0">
-                    <HorizontalStackLayout BindableLayout.ItemsSource="{Binding Categories}" Spacing="10" Padding="18,0">
-                        <BindableLayout.ItemTemplate>
-                            <DataTemplate x:DataType="vm:CategoryTileViewModel">
-                                <Grid WidthRequest="102">
-                                    <Grid.GestureRecognizers>
-                                        <TapGestureRecognizer Tapped="OnCategoryTapped" />
-                                    </Grid.GestureRecognizers>
-                                    <Border Style="{StaticResource CardBox}" StrokeShape="RoundRectangle 22" Padding="8,12">
-                                        <VerticalStackLayout Spacing="6">
-                                            <Border WidthRequest="46" HeightRequest="46" Padding="11" StrokeThickness="0" StrokeShape="RoundRectangle 15" HorizontalOptions="Center"
-                                                    BackgroundColor="{Binding ColorLight, Converter={StaticResource Hex}}">
-                                                <c:Glyph Kind="{Binding Icon}" Stroke="{Binding Color, Converter={StaticResource Hex}}" />
-                                            </Border>
-                                            <Label Text="{Binding Name}" FontSize="13" FontAttributes="Bold" HorizontalTextAlignment="Center" LineBreakMode="TailTruncation" />
-                                            <Label Text="{Binding CountText}" Style="{StaticResource MutedText}" FontSize="11" HorizontalTextAlignment="Center" />
-                                        </VerticalStackLayout>
-                                    </Border>
-                                    <Border InputTransparent="True" BackgroundColor="Transparent" StrokeThickness="2.5" StrokeShape="RoundRectangle 22"
-                                            Stroke="{Binding Color, Converter={StaticResource HexBrush}}" IsVisible="{Binding IsSelected}" />
-                                </Grid>
-                            </DataTemplate>
-                        </BindableLayout.ItemTemplate>
-                    </HorizontalStackLayout>
-                </ScrollView>
-
-                <Label Text="{x:Static text:Strings.Home_NoCategory}" Style="{StaticResource MutedText}" FontSize="15" HorizontalTextAlignment="Center" Margin="12,24"
-                       IsVisible="{Binding SelectedCategory, Converter={StaticResource Exists}, ConverterParameter=invert}" />
-
-                <VerticalStackLayout BindableLayout.ItemsSource="{Binding SelectedCategory.Chores}" Spacing="10">
-                    <BindableLayout.ItemTemplate>
-                        <DataTemplate x:DataType="vm:ChoreViewModel">
-                            <Border Style="{StaticResource CardBox}" StrokeShape="RoundRectangle 20" Padding="12,11">
-                                <Border.GestureRecognizers>
-                                    <TapGestureRecognizer Tapped="OnChoreTapped" />
-                                    <TapGestureRecognizer Buttons="Secondary" Tapped="OnChoreSecondaryTapped" />
-                                    <LongPressGestureRecognizer LongPressed="OnChoreLongPressed" />
-                                </Border.GestureRecognizers>
-                                <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12">
-                                    <Border WidthRequest="36" HeightRequest="36" Padding="8" StrokeThickness="0" StrokeShape="RoundRectangle 12"
-                                            BackgroundColor="{Binding ColorLight, Converter={StaticResource Hex}}">
-                                        <c:Glyph Kind="check" Thickness="2.6" Stroke="{Binding Color, Converter={StaticResource Hex}}" />
-                                    </Border>
-                                    <Label Grid.Column="1" Text="{Binding Name}" FontSize="16" VerticalOptions="Center" />
-                                    <Border Grid.Column="2" StrokeThickness="0" StrokeShape="RoundRectangle 13" Padding="12,6" VerticalOptions="Center"
-                                            BackgroundColor="{Binding ColorLight, Converter={StaticResource Hex}}">
-                                        <Label Text="{Binding PointsText}" FontSize="14" FontAttributes="Bold" TextColor="#1E2430" />
-                                    </Border>
-                                </Grid>
-                            </Border>
-                        </DataTemplate>
-                    </BindableLayout.ItemTemplate>
-                </VerticalStackLayout>
             </VerticalStackLayout>
         </ScrollView>
 

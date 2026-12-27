@@ -62,24 +62,31 @@
             </VerticalStackLayout>
 
             <ScrollView Orientation="Horizontal" HorizontalScrollBarVisibility="Never" Margin="-18,0">
-                <HorizontalStackLayout BindableLayout.ItemsSource="{Binding Categories}" Spacing="10" Padding="18,0">
+                <HorizontalStackLayout BindableLayout.ItemsSource="{Binding Categories}" Spacing="0" Padding="12,0">
                     <BindableLayout.ItemTemplate>
                         <DataTemplate x:DataType="vm:CategoryEditViewModel">
-                            <Grid WidthRequest="96">
+                            <Grid WidthRequest="116" HeightRequest="88">
                                 <Grid.GestureRecognizers>
                                     <TapGestureRecognizer Tapped="OnCategoryTapped" />
                                 </Grid.GestureRecognizers>
-                                <Border Style="{StaticResource CardBox}" StrokeShape="RoundRectangle 22" Padding="8,12">
-                                    <VerticalStackLayout Spacing="6" Opacity="{Binding IsVisible, Converter={StaticResource Dim}}">
-                                        <Border WidthRequest="44" HeightRequest="44" Padding="10" StrokeThickness="0" StrokeShape="RoundRectangle 15" HorizontalOptions="Center"
-                                                BackgroundColor="{Binding ColorLight, Converter={StaticResource Hex}}">
-                                            <c:Glyph Kind="{Binding Icon}" Stroke="{Binding Color, Converter={StaticResource Hex}}" />
-                                        </Border>
-                                        <Label Text="{Binding Name}" FontSize="13" FontAttributes="Bold" HorizontalTextAlignment="Center" LineBreakMode="TailTruncation" />
-                                    </VerticalStackLayout>
-                                </Border>
-                                <Border InputTransparent="True" BackgroundColor="Transparent" StrokeThickness="2.5" StrokeShape="RoundRectangle 22"
+                                <Border InputTransparent="True" BackgroundColor="Transparent" StrokeThickness="2.5" StrokeShape="RoundRectangle 22" Margin="1"
                                         Stroke="{Binding Color, Converter={StaticResource HexBrush}}" IsVisible="{Binding IsSelected}" />
+                                <Border Margin="6" Padding="0" StrokeThickness="0" StrokeShape="RoundRectangle 17"
+                                        Opacity="{Binding IsVisible, Converter={StaticResource Dim}}">
+                                    <Border.Background>
+                                        <MultiBinding Converter="{StaticResource Gradient}">
+                                            <Binding Path="Color" />
+                                            <Binding Path="ColorLight" />
+                                        </MultiBinding>
+                                    </Border.Background>
+                                    <Grid>
+                                        <c:BubbleLayer Fill="#33FFFFFF" />
+                                        <Grid Padding="10,9,8,8" RowDefinitions="Auto,*">
+                                            <c:Glyph Kind="{Binding Icon}" Stroke="White" WidthRequest="22" HeightRequest="22" HorizontalOptions="Start" />
+                                            <Label Grid.Row="1" Text="{Binding Name}" TextColor="White" FontSize="13" FontAttributes="Bold" MaxLines="2" LineBreakMode="TailTruncation" VerticalOptions="End" />
+                                        </Grid>
+                                    </Grid>
+                                </Border>
                             </Grid>
                         </DataTemplate>
                     </BindableLayout.ItemTemplate>

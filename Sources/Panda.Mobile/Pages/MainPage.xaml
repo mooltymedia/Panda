@@ -23,7 +23,7 @@
                 <Border.GestureRecognizers>
                     <TapGestureRecognizer Command="{Binding OpenSettingsCommand}" />
                 </Border.GestureRecognizers>
-                <c:Glyph Kind="settings" Stroke="{DynamicResource Text}" />
+                <c:Glyph Kind="settings" Thickness="1.7" Stroke="{DynamicResource Text}" />
             </Border>
 
             <Grid Grid.Row="1" BackgroundColor="{DynamicResource Rail}" ColumnDefinitions="*,*,*,*" Padding="6,6,6,4">
@@ -31,29 +31,29 @@
                     <VerticalStackLayout.GestureRecognizers>
                         <TapGestureRecognizer Tapped="OnHomeTabTapped" />
                     </VerticalStackLayout.GestureRecognizers>
-                    <c:Glyph x:Name="HomeTabIcon" Kind="home" WidthRequest="26" HeightRequest="26" HorizontalOptions="Center" />
-                    <Label x:Name="HomeTabLabel" Text="{x:Static text:Strings.Nav_Home}" FontSize="11" FontAttributes="Bold" HorizontalTextAlignment="Center" />
+                    <c:Glyph x:Name="HomeTabIcon" Kind="home" WidthRequest="24" HeightRequest="24" Thickness="1.5" HorizontalOptions="Center" />
+                    <Label x:Name="HomeTabLabel" Text="{x:Static text:Strings.Nav_Home}" FontSize="11" HorizontalTextAlignment="Center" />
                 </VerticalStackLayout>
                 <VerticalStackLayout Grid.Column="1" Spacing="2" Padding="0,4">
                     <VerticalStackLayout.GestureRecognizers>
                         <TapGestureRecognizer Tapped="OnWeekTabTapped" />
                     </VerticalStackLayout.GestureRecognizers>
-                    <c:Glyph x:Name="WeekTabIcon" Kind="week" WidthRequest="26" HeightRequest="26" HorizontalOptions="Center" />
-                    <Label x:Name="WeekTabLabel" Text="{x:Static text:Strings.Nav_Week}" FontSize="11" FontAttributes="Bold" HorizontalTextAlignment="Center" />
+                    <c:Glyph x:Name="WeekTabIcon" Kind="week" WidthRequest="24" HeightRequest="24" Thickness="1.5" HorizontalOptions="Center" />
+                    <Label x:Name="WeekTabLabel" Text="{x:Static text:Strings.Nav_Week}" FontSize="11" HorizontalTextAlignment="Center" />
                 </VerticalStackLayout>
                 <VerticalStackLayout Grid.Column="2" Spacing="2" Padding="0,4">
                     <VerticalStackLayout.GestureRecognizers>
                         <TapGestureRecognizer Tapped="OnRankingTabTapped" />
                     </VerticalStackLayout.GestureRecognizers>
-                    <c:Glyph x:Name="RankingTabIcon" Kind="ranking" WidthRequest="26" HeightRequest="26" HorizontalOptions="Center" />
-                    <Label x:Name="RankingTabLabel" Text="{x:Static text:Strings.Nav_Ranking}" FontSize="11" FontAttributes="Bold" HorizontalTextAlignment="Center" />
+                    <c:Glyph x:Name="RankingTabIcon" Kind="ranking" WidthRequest="24" HeightRequest="24" Thickness="1.5" HorizontalOptions="Center" />
+                    <Label x:Name="RankingTabLabel" Text="{x:Static text:Strings.Nav_Ranking}" FontSize="11" HorizontalTextAlignment="Center" />
                 </VerticalStackLayout>
                 <VerticalStackLayout Grid.Column="3" Spacing="2" Padding="0,4">
                     <VerticalStackLayout.GestureRecognizers>
                         <TapGestureRecognizer Tapped="OnHouseholdTabTapped" />
                     </VerticalStackLayout.GestureRecognizers>
-                    <c:Glyph x:Name="HouseholdTabIcon" Kind="household" WidthRequest="26" HeightRequest="26" HorizontalOptions="Center" />
-                    <Label x:Name="HouseholdTabLabel" Text="{x:Static text:Strings.Nav_Household}" FontSize="11" FontAttributes="Bold" HorizontalTextAlignment="Center" />
+                    <c:Glyph x:Name="HouseholdTabIcon" Kind="household" WidthRequest="24" HeightRequest="24" Thickness="1.5" HorizontalOptions="Center" />
+                    <Label x:Name="HouseholdTabLabel" Text="{x:Static text:Strings.Nav_Household}" FontSize="11" HorizontalTextAlignment="Center" />
                 </VerticalStackLayout>
             </Grid>
 
