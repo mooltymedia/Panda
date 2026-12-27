@@ -112,8 +112,10 @@ Tant qu'aucun serveur n'est réglé, l'application ne montre rien du partage. Po
 
 Pour lier deux appareils :
 
-1. Sur le premier, écran Foyer, "Inviter mon ou ma partenaire" : un code de 8 caractères s'affiche, valable 15 minutes.
-2. Sur le second, "J'ai un code d'invitation" (écran de bienvenue ou écran Foyer), saisir le code, puis choisir son profil.
+1. Sur le premier, écran Foyer, "Inviter mon ou ma partenaire" : un QR code et un code de 8 caractères s'affichent, valables 15 minutes.
+2. Sur le second, "J'ai un code d'invitation" (écran de bienvenue ou écran Foyer), scanner le QR code (sur Android) ou saisir le code, puis choisir son profil.
+
+Le QR code contient seulement le code d'invitation (`PANDA:XXXX-XXXX`). Sur Android, il est lu par le lecteur de codes des services Google Play : l'application ne demande pas l'accès à l'appareil photo. Sans ces services, il reste la saisie du code.
 
 Les deux appareils doivent être ouverts en même temps pendant cette étape. Si le second appareil avait déjà des données, elles sont remplacées par celles du foyer rejoint, après une sauvegarde dans `Sauvegardes`.
 

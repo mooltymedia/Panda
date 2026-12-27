@@ -6,6 +6,7 @@ using Panda.Core.Sync;
 using Panda.Core.ViewModels;
 using Panda.Mobile.Controls;
 using Panda.Mobile.Pages;
+using Panda.Mobile.Services;
 using Panda.Mobile.Themes;
 
 namespace Panda.Mobile;
@@ -17,6 +18,7 @@ public partial class App : Application
 
     private readonly IServiceProvider _services;
     private readonly PandaPaths _paths;
+    private readonly IQrScanner? _scanner;
     private Task<MainViewModel>? _startup;
     private MainViewModel? _main;
     private Window? _window;
@@ -27,6 +29,7 @@ public partial class App : Application
 
         _services = services;
         _paths = services.GetRequiredService<PandaPaths>();
+        _scanner = services.GetService<IQrScanner>();
         InitializeComponent();
 
         var settings = services.GetRequiredService<PandaSettings>();
@@ -36,7 +39,7 @@ public partial class App : Application
 
     protected override Window CreateWindow(IActivationState? activationState)
     {
-        var window = new Window(_main is null ? new StartPage() : new MainPage(_main)) { Title = PandaApp.Name };
+        var window = new Window(_main is null ? new StartPage() : new MainPage(_main, _scanner)) { Title = PandaApp.Name };
         if (DeviceInfo.Platform == DevicePlatform.WinUI)
         {
             window.Width = PhoneWidth;
@@ -60,7 +63,7 @@ public partial class App : Application
         {
             _startup ??= StartAsync();
             var main = await _startup;
-            window.Page = new MainPage(main);
+            window.Page = new MainPage(main, _scanner);
         }
         catch (Exception exception)
         {
@@ -116,7 +119,7 @@ public partial class App : Application
             if (_window is { } window)
             {
                 (window.Page as MainPage)?.Detach();
-                window.Page = new MainPage(main);
+                window.Page = new MainPage(main, _scanner);
             }
         }
         catch (Exception exception)

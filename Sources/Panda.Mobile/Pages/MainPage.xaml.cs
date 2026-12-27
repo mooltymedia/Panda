@@ -3,6 +3,7 @@ using Panda.Core.Localization;
 using Panda.Core.Ticks;
 using Panda.Core.ViewModels;
 using Panda.Mobile.Controls;
+using Panda.Mobile.Services;
 using Panda.Mobile.Themes;
 
 namespace Panda.Mobile.Pages;
@@ -13,16 +14,23 @@ public partial class MainPage : ContentPage
     private const double SettingsFadeDistance = 28;
 
     private readonly MainViewModel _main;
+    private readonly IQrScanner? _scanner;
     private readonly Dictionary<AppScreen, ScrollView> _scrolls = [];
     private ChoreViewModel? _commentChore;
 
-    public MainPage(MainViewModel main)
+    public MainPage(MainViewModel main, IQrScanner? scanner)
     {
         ArgumentNullException.ThrowIfNull(main);
 
         _main = main;
+        _scanner = scanner;
         InitializeComponent();
         BindingContext = main;
+        ScanButton.IsVisible = scanner is not null;
+        if (scanner is not null)
+        {
+            JoinIntro.Text = Strings.Join_Intro_Scan;
+        }
 
         CommentBox.MaxLength = TickService.MaxCommentLength;
         JoinBox.Keyboard = Keyboard.Create(KeyboardFlags.CapitalizeCharacter);
@@ -210,6 +218,36 @@ public partial class MainPage : ContentPage
         if (sender is BindableObject { BindingContext: PlayerViewModel profile })
         {
             _main.Sharing.ChooseCommand.Execute(profile);
+        }
+    }
+
+    private async void OnScanClicked(object? sender, EventArgs e)
+    {
+        if (_scanner is null || _main.Sharing.IsJoining)
+        {
+            return;
+        }
+
+        JoinBox.Unfocus();
+        ScanButton.IsEnabled = false;
+        ScanButton.Text = Strings.Join_Scan_Preparing;
+
+        try
+        {
+            var scan = await _scanner.ScanAsync();
+            if (scan.Outcome == QrScanOutcome.Read)
+            {
+                await _main.Sharing.AcceptScanAsync(scan.Text);
+            }
+            else if (scan.Outcome == QrScanOutcome.Unavailable)
+            {
+                _main.Sharing.ReportScanUnavailable();
+            }
+        }
+        finally
+        {
+            ScanButton.Text = Strings.Join_Scan;
+            ScanButton.IsEnabled = true;
         }
     }
 

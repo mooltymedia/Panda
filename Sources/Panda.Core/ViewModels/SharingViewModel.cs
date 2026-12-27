@@ -49,6 +49,9 @@ public partial class SharingViewModel : ObservableObject, IDisposable
     public partial string InviteCode { get; set; } = string.Empty;
 
     [ObservableProperty]
+    public partial QrMatrix? InviteQr { get; set; }
+
+    [ObservableProperty]
     public partial string InviteHint { get; set; } = string.Empty;
 
     [ObservableProperty]
@@ -95,6 +98,31 @@ public partial class SharingViewModel : ObservableObject, IDisposable
     {
         CancelInvitation();
         GC.SuppressFinalize(this);
+    }
+
+    public async Task AcceptScanAsync(string? scanned)
+    {
+        if (!IsJoinVisible || IsJoining)
+        {
+            return;
+        }
+
+        if (Sync.InviteCode.FromQrText(scanned) is not { } code)
+        {
+            JoinError = Strings.Join_Error_Scan;
+            return;
+        }
+
+        JoinCode = Sync.InviteCode.Format(code);
+        await JoinCommand.ExecuteAsync(null);
+    }
+
+    public void ReportScanUnavailable()
+    {
+        if (IsJoinVisible && !IsJoining)
+        {
+            JoinError = Strings.Join_Error_NoScanner;
+        }
     }
 
     private static string Describe(SyncServerException exception) =>
@@ -260,6 +288,9 @@ public partial class SharingViewModel : ObservableObject, IDisposable
         IsJoinVisible = false;
         IsWhoVisible = false;
     }
+
+    partial void OnInviteCodeChanged(string value) =>
+        InviteQr = Sync.InviteCode.Normalize(value) is { } code ? QrMatrix.Create(Sync.InviteCode.ToQrText(code)) : null;
 
     private void CancelInvitation()
     {

@@ -10,6 +10,8 @@ public static class InviteCode
 
     public const string Alphabet = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
 
+    public const string QrPrefix = "PANDA:";
+
     private const int GroupSize = 4;
     private const int HashIterations = 200_000;
     private const int HashSize = 32;
@@ -50,6 +52,24 @@ public static class InviteCode
         }
 
         return builder.Length == Length ? builder.ToString() : null;
+    }
+
+    public static string ToQrText(string code)
+    {
+        var normalized = Normalize(code) ?? throw new ArgumentException("Invalid invite code.", nameof(code));
+
+        return QrPrefix + Format(normalized);
+    }
+
+    public static string? FromQrText(string? scanned)
+    {
+        var text = scanned?.Trim();
+        if (string.IsNullOrEmpty(text))
+        {
+            return null;
+        }
+
+        return Normalize(text.StartsWith(QrPrefix, StringComparison.OrdinalIgnoreCase) ? text[QrPrefix.Length..] : text);
     }
 
     public static string Hash(string code)

@@ -282,6 +282,34 @@ public sealed class SyncServiceTests
     }
 
     [Fact]
+    public async Task Join_AfterLeaving_BringsBackWhatThisDeviceHadShared()
+    {
+        await using var server = await LocalServer.StartAsync();
+        using var lea = await SyncedDevice.CreateAsync(server.CreateClient());
+        using var tom = await SyncedDevice.CreateAsync(server.CreateClient());
+        var cancellationToken = TestContext.Current.CancellationToken;
+        var first = await lea.Household.Members.AddAsync("Léa", MemberColors.Bamboo, cancellationToken);
+        await lea.Household.Members.AddAsync("Tom", MemberColors.Mandarin, cancellationToken);
+        await lea.Household.TickOnAsync(first, await FirstChoreAsync(lea), TestHousehold.Monday);
+        await LinkAsync(lea, tom);
+
+        await lea.Service.LeaveAsync(cancellationToken);
+        await LinkAsync(tom, lea);
+
+        Assert.True(lea.Service.IsLinked);
+        Assert.Equal(["Léa", "Tom"], await lea.NamesAsync());
+        Assert.Equal(1, await lea.LiveTicksAsync());
+        Assert.Equal(await tom.PointsAsync(), await lea.PointsAsync());
+
+        await lea.Household.TickOnAsync(first, await FirstChoreAsync(lea), TestHousehold.Monday.AddDays(1));
+        await lea.SyncAsync();
+        await tom.SyncAsync();
+
+        Assert.Equal(2, await lea.LiveTicksAsync());
+        Assert.Equal(2, await tom.LiveTicksAsync());
+    }
+
+    [Fact]
     public async Task WithoutAServer_NothingIsAvailable()
     {
         using var device = await SyncedDevice.CreateAsync(null);

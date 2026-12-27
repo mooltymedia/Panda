@@ -38,6 +38,12 @@
     <AssemblyMetadata Include="PandaSyncServer" Value="$(PandaSyncServer)" />
   </ItemGroup>
 
+  <ItemGroup Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'android'">
+    <PackageReference Include="Xamarin.GooglePlayServices.Code.Scanner" />
+    <PackageReference Include="Xamarin.AndroidX.Collection.Ktx" />
+    <PackageReference Include="Xamarin.AndroidX.Fragment.Ktx" />
+  </ItemGroup>
+
   <ItemGroup>
     <ProjectReference Include="..\Panda.Core\Panda.Core.csproj" />
     <PackageReference Include="Microsoft.Maui.Controls" VersionOverride="$(MauiVersion)" />

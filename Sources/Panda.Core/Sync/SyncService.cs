@@ -219,14 +219,14 @@ public sealed class SyncService : IDisposable
 
             var accessToken = SyncCrypto.AccessToken(householdKey);
             var dataKey = SyncCrypto.DataKey(householdKey);
-            var deviceId = _state.DeviceId;
+            var reader = SyncCrypto.NewId();
             var records = new List<SyncRecord>();
             long cursor = 0;
             SyncPage page;
 
             do
             {
-                page = await server.PullAsync(answer.HouseholdId, accessToken, deviceId, cursor, 0, cancellationToken);
+                page = await server.PullAsync(answer.HouseholdId, accessToken, reader, cursor, 0, cancellationToken);
                 records.AddRange(Decode(page, dataKey, answer.HouseholdId));
                 cursor = page.Cursor;
             }

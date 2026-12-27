@@ -184,7 +184,7 @@
     <value>Válido até {0}. Deixe este painel aberto enquanto isso.</value>
   </data>
   <data name="Invite_Intro" xml:space="preserve">
-    <value>No outro dispositivo, abra o Panda, escolha "Tenho um código de convite" e digite este código.</value>
+    <value>No outro dispositivo, abra o Panda e escolha "Tenho um código de convite". Depois, escaneie este código QR com um celular ou digite o código.</value>
   </data>
   <data name="Invite_Preparing" xml:space="preserve">
     <value>Preparando o convite…</value>
@@ -204,14 +204,29 @@
   <data name="Join_Error_NoAnswer" xml:space="preserve">
     <value>O outro dispositivo não responde. Verifique se o convite ainda está na tela e tente de novo.</value>
   </data>
+  <data name="Join_Error_NoScanner" xml:space="preserve">
+    <value>A leitura não está disponível neste dispositivo. Digite o código manualmente.</value>
+  </data>
+  <data name="Join_Error_Scan" xml:space="preserve">
+    <value>Este código QR não é um convite do Panda.</value>
+  </data>
   <data name="Join_Error_Unknown" xml:space="preserve">
     <value>Este código não foi reconhecido ou expirou.</value>
   </data>
   <data name="Join_Intro" xml:space="preserve">
     <value>Digite o código exibido no outro dispositivo.</value>
   </data>
+  <data name="Join_Intro_Scan" xml:space="preserve">
+    <value>Escaneie o código QR exibido no outro dispositivo ou digite o código.</value>
+  </data>
   <data name="Join_Replace" xml:space="preserve">
     <value>Os perfis e as tarefas marcadas deste dispositivo serão substituídos pelos do lar em que você entrar. Um backup é feito antes.</value>
+  </data>
+  <data name="Join_Scan" xml:space="preserve">
+    <value>Escanear o código QR</value>
+  </data>
+  <data name="Join_Scan_Preparing" xml:space="preserve">
+    <value>Preparando o leitor…</value>
   </data>
   <data name="Join_Title" xml:space="preserve">
     <value>Entrar em um lar</value>

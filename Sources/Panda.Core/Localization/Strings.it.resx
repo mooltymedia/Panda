@@ -184,7 +184,7 @@
     <value>Valido fino alle {0}. Tieni aperto questo pannello nel frattempo.</value>
   </data>
   <data name="Invite_Intro" xml:space="preserve">
-    <value>Sull'altro dispositivo apri Panda, scegli "Ho un codice d'invito" e inserisci questo codice.</value>
+    <value>Sull'altro dispositivo apri Panda e scegli "Ho un codice d'invito". Poi scansiona questo codice QR con un telefono oppure inserisci il codice.</value>
   </data>
   <data name="Invite_Preparing" xml:space="preserve">
     <value>Preparazione dell'invito…</value>
@@ -204,14 +204,29 @@
   <data name="Join_Error_NoAnswer" xml:space="preserve">
     <value>L'altro dispositivo non risponde. Controlla che l'invito sia ancora visibile e riprova.</value>
   </data>
+  <data name="Join_Error_NoScanner" xml:space="preserve">
+    <value>La scansione non è disponibile su questo dispositivo. Inserisci il codice a mano.</value>
+  </data>
+  <data name="Join_Error_Scan" xml:space="preserve">
+    <value>Questo codice QR non è un invito di Panda.</value>
+  </data>
   <data name="Join_Error_Unknown" xml:space="preserve">
     <value>Questo codice non è riconosciuto o è scaduto.</value>
   </data>
   <data name="Join_Intro" xml:space="preserve">
     <value>Inserisci il codice mostrato sull'altro dispositivo.</value>
   </data>
+  <data name="Join_Intro_Scan" xml:space="preserve">
+    <value>Scansiona il codice QR mostrato sull'altro dispositivo oppure inserisci il codice.</value>
+  </data>
   <data name="Join_Replace" xml:space="preserve">
     <value>I profili e le faccende spuntate di questo dispositivo saranno sostituiti da quelli della famiglia a cui ti unisci. Prima viene fatto un backup.</value>
+  </data>
+  <data name="Join_Scan" xml:space="preserve">
+    <value>Scansiona il codice QR</value>
+  </data>
+  <data name="Join_Scan_Preparing" xml:space="preserve">
+    <value>Preparazione del lettore…</value>
   </data>
   <data name="Join_Title" xml:space="preserve">
     <value>Unisciti a una famiglia</value>

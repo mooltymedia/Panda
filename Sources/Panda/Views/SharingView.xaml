@@ -12,7 +12,10 @@
                 <StackPanel Visibility="{Binding Sharing.InviteCode, Converter={StaticResource Visible}}">
                     <TextBlock Text="{x:Static text:Strings.Invite_Intro}" Style="{StaticResource Muted}" FontSize="14" TextWrapping="Wrap"
                                Visibility="{Binding Sharing.IsInviteDone, Converter={StaticResource Visible}, ConverterParameter=invert}" />
-                    <Border CornerRadius="18" Background="{DynamicResource ChipBrush}" Padding="20,16" Margin="0,18,0,0"
+                    <controls:QrCodeView Matrix="{Binding Sharing.InviteQr}" Width="184" Height="184" HorizontalAlignment="Center" Margin="0,18,0,0"
+                                         AutomationProperties.Name="{x:Static text:Strings.Join_Scan}"
+                                         Visibility="{Binding Sharing.IsInviteDone, Converter={StaticResource Visible}, ConverterParameter=invert}" />
+                    <Border CornerRadius="18" Background="{DynamicResource ChipBrush}" Padding="20,12" Margin="0,14,0,0"
                             Visibility="{Binding Sharing.IsInviteDone, Converter={StaticResource Visible}, ConverterParameter=invert}">
                         <TextBlock Text="{Binding Sharing.InviteCode}" FontFamily="Cascadia Mono, Consolas" FontSize="44" FontWeight="Bold"
                                    HorizontalAlignment="Center" />

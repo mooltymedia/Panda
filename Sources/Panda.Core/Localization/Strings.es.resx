@@ -184,7 +184,7 @@
     <value>Válido hasta las {0}. Deja este panel abierto mientras tanto.</value>
   </data>
   <data name="Invite_Intro" xml:space="preserve">
-    <value>En el otro dispositivo, abre Panda, elige "Tengo un código de invitación" e introduce este código.</value>
+    <value>En el otro dispositivo, abre Panda y elige "Tengo un código de invitación". Luego escanea este código QR con un teléfono o introduce el código.</value>
   </data>
   <data name="Invite_Preparing" xml:space="preserve">
     <value>Preparando la invitación…</value>
@@ -204,14 +204,29 @@
   <data name="Join_Error_NoAnswer" xml:space="preserve">
     <value>El otro dispositivo no responde. Comprueba que la invitación sigue en pantalla e inténtalo de nuevo.</value>
   </data>
+  <data name="Join_Error_NoScanner" xml:space="preserve">
+    <value>El escaneo no está disponible en este dispositivo. Introduce el código a mano.</value>
+  </data>
+  <data name="Join_Error_Scan" xml:space="preserve">
+    <value>Este código QR no es una invitación de Panda.</value>
+  </data>
   <data name="Join_Error_Unknown" xml:space="preserve">
     <value>Este código no se reconoce o ha caducado.</value>
   </data>
   <data name="Join_Intro" xml:space="preserve">
     <value>Introduce el código que aparece en el otro dispositivo.</value>
   </data>
+  <data name="Join_Intro_Scan" xml:space="preserve">
+    <value>Escanea el código QR que aparece en el otro dispositivo o introduce su código.</value>
+  </data>
   <data name="Join_Replace" xml:space="preserve">
     <value>Los perfiles y las tareas marcadas de este dispositivo se sustituirán por los del hogar al que te unes. Antes se hace una copia de seguridad.</value>
+  </data>
+  <data name="Join_Scan" xml:space="preserve">
+    <value>Escanear el código QR</value>
+  </data>
+  <data name="Join_Scan_Preparing" xml:space="preserve">
+    <value>Preparando el lector…</value>
   </data>
   <data name="Join_Title" xml:space="preserve">
     <value>Unirse a un hogar</value>

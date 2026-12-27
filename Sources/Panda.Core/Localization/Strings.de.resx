@@ -184,7 +184,7 @@
     <value>Gültig bis {0}. Lass dieses Fenster so lange geöffnet.</value>
   </data>
   <data name="Invite_Intro" xml:space="preserve">
-    <value>Öffne Panda auf dem anderen Gerät, wähle "Ich habe einen Einladungscode" und gib diesen Code ein.</value>
+    <value>Öffne Panda auf dem anderen Gerät und wähle "Ich habe einen Einladungscode". Scanne dann diesen QR-Code mit einem Handy oder gib den Code ein.</value>
   </data>
   <data name="Invite_Preparing" xml:space="preserve">
     <value>Einladung wird vorbereitet…</value>
@@ -204,14 +204,29 @@
   <data name="Join_Error_NoAnswer" xml:space="preserve">
     <value>Das andere Gerät antwortet nicht. Prüfe, ob die Einladung dort noch angezeigt wird, und versuche es erneut.</value>
   </data>
+  <data name="Join_Error_NoScanner" xml:space="preserve">
+    <value>Scannen ist auf diesem Gerät nicht verfügbar. Gib den Code von Hand ein.</value>
+  </data>
+  <data name="Join_Error_Scan" xml:space="preserve">
+    <value>Dieser QR-Code ist keine Panda-Einladung.</value>
+  </data>
   <data name="Join_Error_Unknown" xml:space="preserve">
     <value>Dieser Code ist unbekannt oder abgelaufen.</value>
   </data>
   <data name="Join_Intro" xml:space="preserve">
     <value>Gib den Code ein, der auf dem anderen Gerät angezeigt wird.</value>
   </data>
+  <data name="Join_Intro_Scan" xml:space="preserve">
+    <value>Scanne den QR-Code, der auf dem anderen Gerät angezeigt wird, oder gib den Code ein.</value>
+  </data>
   <data name="Join_Replace" xml:space="preserve">
     <value>Die Profile und abgehakten Aufgaben auf diesem Gerät werden durch die des Haushalts ersetzt, dem du beitrittst. Vorher wird eine Sicherung erstellt.</value>
+  </data>
+  <data name="Join_Scan" xml:space="preserve">
+    <value>QR-Code scannen</value>
+  </data>
+  <data name="Join_Scan_Preparing" xml:space="preserve">
+    <value>Scanner wird vorbereitet…</value>
   </data>
   <data name="Join_Title" xml:space="preserve">
     <value>Einem Haushalt beitreten</value>

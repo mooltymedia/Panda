@@ -110,6 +110,9 @@ public static class MauiProgram
             PandaApp.Copyright,
             $"{RuntimeInformation.FrameworkDescription} · {RuntimeInformation.OSDescription}"));
         services.AddSingleton<IShellLauncher, MobileShellLauncher>();
+#if ANDROID
+        services.AddSingleton<IQrScanner, QrScanner>();
+#endif
         services.AddSingleton<AboutViewModel>();
         services.AddSingleton<MainViewModel>();
         services.AddSingleton<AppStartup>();

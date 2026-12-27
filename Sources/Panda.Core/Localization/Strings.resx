@@ -184,7 +184,7 @@
     <value>Valable jusqu'à {0}. Garde ce panneau ouvert en attendant.</value>
   </data>
   <data name="Invite_Intro" xml:space="preserve">
-    <value>Sur l'autre appareil, ouvre Panda, choisis "J'ai un code d'invitation" et saisis ce code.</value>
+    <value>Sur l'autre appareil, ouvre Panda et choisis "J'ai un code d'invitation". Scanne ensuite ce QR code avec un téléphone, ou saisis le code.</value>
   </data>
   <data name="Invite_Preparing" xml:space="preserve">
     <value>Préparation de l'invitation…</value>
@@ -204,14 +204,29 @@
   <data name="Join_Error_NoAnswer" xml:space="preserve">
     <value>L'autre appareil ne répond pas. Vérifie que l'invitation y est encore affichée, puis réessaie.</value>
   </data>
+  <data name="Join_Error_NoScanner" xml:space="preserve">
+    <value>Le scan n'est pas disponible sur cet appareil. Saisis le code à la main.</value>
+  </data>
+  <data name="Join_Error_Scan" xml:space="preserve">
+    <value>Ce QR code n'est pas une invitation Panda.</value>
+  </data>
   <data name="Join_Error_Unknown" xml:space="preserve">
     <value>Ce code n'est pas reconnu ou a expiré.</value>
   </data>
   <data name="Join_Intro" xml:space="preserve">
     <value>Saisis le code affiché sur l'autre appareil.</value>
   </data>
+  <data name="Join_Intro_Scan" xml:space="preserve">
+    <value>Scanne le QR code affiché sur l'autre appareil, ou saisis son code.</value>
+  </data>
   <data name="Join_Replace" xml:space="preserve">
     <value>Les profils et les tâches cochées de cet appareil seront remplacés par ceux du foyer rejoint. Une sauvegarde est faite avant.</value>
+  </data>
+  <data name="Join_Scan" xml:space="preserve">
+    <value>Scanner le QR code</value>
+  </data>
+  <data name="Join_Scan_Preparing" xml:space="preserve">
+    <value>Préparation du lecteur…</value>
   </data>
   <data name="Join_Title" xml:space="preserve">
     <value>Rejoindre un foyer</value>

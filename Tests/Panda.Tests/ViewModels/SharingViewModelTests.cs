@@ -150,6 +150,67 @@ public sealed class SharingViewModelTests
     }
 
     [Fact]
+    public async Task Scan_OfTheInvitationQrCode_JoinsTheHousehold()
+    {
+        await using var server = await LocalServer.StartAsync();
+        using var host = await TestApp.CreateAsync(server: server.CreateClient());
+        using var guest = await TestApp.CreateAsync(withMembers: false, server: server.CreateClient());
+
+        var inviting = host.Sharing.InviteCommand.ExecuteAsync(null);
+        await TestApp.WaitForAsync(() => host.Sharing.InviteQr is not null);
+        var scanned = QrReader.Read(host.Sharing.InviteQr!);
+        Assert.Equal($"PANDA:{host.Sharing.InviteCode}", scanned);
+
+        await guest.Sharing.OpenJoinCommand.ExecuteAsync(null);
+        await guest.Sharing.AcceptScanAsync(scanned);
+        await inviting;
+
+        Assert.Equal(string.Empty, guest.Sharing.JoinError);
+        Assert.False(guest.Sharing.IsJoinVisible);
+        Assert.True(guest.Sharing.IsLinked);
+        Assert.Equal(["Léa", "Tom"], guest.Sharing.Profiles.Select(profile => profile.Name));
+        Assert.True(host.Sharing.IsInviteDone);
+    }
+
+    [Fact]
+    public async Task Scan_OfSomethingElse_ExplainsAndStaysOpen()
+    {
+        await using var server = await LocalServer.StartAsync();
+        using var app = await TestApp.CreateAsync(server: server.CreateClient());
+
+        await app.Sharing.AcceptScanAsync("PANDA:ABCD-EFGH");
+        Assert.Equal(string.Empty, app.Sharing.JoinCode);
+
+        await app.Sharing.OpenJoinCommand.ExecuteAsync(null);
+        await app.Sharing.AcceptScanAsync("https://example.com");
+
+        Assert.Equal(Strings.Join_Error_Scan, app.Sharing.JoinError);
+        Assert.Equal(string.Empty, app.Sharing.JoinCode);
+        Assert.True(app.Sharing.IsJoinVisible);
+        Assert.False(app.Sharing.IsLinked);
+
+        app.Sharing.ReportScanUnavailable();
+        Assert.Equal(Strings.Join_Error_NoScanner, app.Sharing.JoinError);
+    }
+
+    [Fact]
+    public async Task Invite_Expired_RemovesTheQrCode()
+    {
+        await using var server = await LocalServer.StartAsync();
+        using var app = await TestApp.CreateAsync(server: server.CreateClient());
+
+        var inviting = app.Sharing.InviteCommand.ExecuteAsync(null);
+        await TestApp.WaitForAsync(() => app.Sharing.InviteQr is not null);
+        Assert.Equal(21, app.Sharing.InviteQr!.Size);
+
+        app.Sharing.InviteCode = string.Empty;
+        Assert.Null(app.Sharing.InviteQr);
+
+        app.Sharing.CloseCommand.Execute(null);
+        await inviting.WaitAsync(TimeSpan.FromSeconds(10), TestContext.Current.CancellationToken);
+    }
+
+    [Fact]
     public async Task Leave_AsksFirst()
     {
         await using var server = await LocalServer.StartAsync();

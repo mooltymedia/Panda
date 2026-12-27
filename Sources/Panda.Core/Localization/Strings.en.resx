@@ -184,7 +184,7 @@
     <value>Valid until {0}. Keep this panel open in the meantime.</value>
   </data>
   <data name="Invite_Intro" xml:space="preserve">
-    <value>On the other device, open Panda, choose "I have an invitation code" and enter this code.</value>
+    <value>On the other device, open Panda and choose "I have an invitation code". Then scan this QR code with a phone, or enter the code.</value>
   </data>
   <data name="Invite_Preparing" xml:space="preserve">
     <value>Preparing the invitation…</value>
@@ -204,14 +204,29 @@
   <data name="Join_Error_NoAnswer" xml:space="preserve">
     <value>The other device isn't answering. Check that the invitation is still shown there, then try again.</value>
   </data>
+  <data name="Join_Error_NoScanner" xml:space="preserve">
+    <value>Scanning isn't available on this device. Enter the code by hand.</value>
+  </data>
+  <data name="Join_Error_Scan" xml:space="preserve">
+    <value>This QR code is not a Panda invitation.</value>
+  </data>
   <data name="Join_Error_Unknown" xml:space="preserve">
     <value>This code isn't recognised or has expired.</value>
   </data>
   <data name="Join_Intro" xml:space="preserve">
     <value>Enter the code shown on the other device.</value>
   </data>
+  <data name="Join_Intro_Scan" xml:space="preserve">
+    <value>Scan the QR code shown on the other device, or enter its code.</value>
+  </data>
   <data name="Join_Replace" xml:space="preserve">
     <value>The profiles and ticked chores on this device will be replaced by those of the household you join. A backup is made first.</value>
+  </data>
+  <data name="Join_Scan" xml:space="preserve">
+    <value>Scan the QR code</value>
+  </data>
+  <data name="Join_Scan_Preparing" xml:space="preserve">
+    <value>Getting the scanner ready…</value>
   </data>
   <data name="Join_Title" xml:space="preserve">
     <value>Join a household</value>
