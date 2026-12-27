@@ -96,6 +96,9 @@
   <data name="Home_Hint_Touch_Format" xml:space="preserve">
     <value>Um toque = uma marca para {0}. Toque longo = com um comentário.</value>
   </data>
+  <data name="Home_Me" xml:space="preserve">
+    <value>SOU EU</value>
+  </data>
   <data name="Home_NoCategory" xml:space="preserve">
     <value>Todas as categorias estão ocultas. Vá em Lar para mostrar alguma.</value>
   </data>
@@ -134,9 +137,6 @@
   </data>
   <data name="Home_WeekEnds" xml:space="preserve">
     <value>A semana termina no domingo à noite</value>
-  </data>
-  <data name="Home_You" xml:space="preserve">
-    <value>É VOCÊ</value>
   </data>
   <data name="Household_Categories_Hint" xml:space="preserve">
     <value>Ocultar não apaga nada: o histórico é mantido.</value>

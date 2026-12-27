@@ -96,6 +96,9 @@
   <data name="Home_Hint_Touch_Format" xml:space="preserve">
     <value>Ein Tipp = ein Häkchen für {0}. Lange drücken = mit Kommentar.</value>
   </data>
+  <data name="Home_Me" xml:space="preserve">
+    <value>DAS BIN ICH</value>
+  </data>
   <data name="Home_NoCategory" xml:space="preserve">
     <value>Alle Kategorien sind ausgeblendet. Unter Haushalt kannst du welche einblenden.</value>
   </data>
@@ -134,9 +137,6 @@
   </data>
   <data name="Home_WeekEnds" xml:space="preserve">
     <value>Die Woche endet am Sonntagabend</value>
-  </data>
-  <data name="Home_You" xml:space="preserve">
-    <value>DAS BIST DU</value>
   </data>
   <data name="Household_Categories_Hint" xml:space="preserve">
     <value>Ausblenden löscht nichts: Der Verlauf bleibt erhalten.</value>

@@ -96,6 +96,9 @@
   <data name="Home_Hint_Touch_Format" xml:space="preserve">
     <value>Un appui = une croix pour {0}. Appui long = avec un commentaire.</value>
   </data>
+  <data name="Home_Me" xml:space="preserve">
+    <value>C'EST MOI</value>
+  </data>
   <data name="Home_NoCategory" xml:space="preserve">
     <value>Toutes les catégories sont masquées. Va dans Foyer pour en afficher.</value>
   </data>
@@ -134,9 +137,6 @@
   </data>
   <data name="Home_WeekEnds" xml:space="preserve">
     <value>La semaine se termine dimanche soir</value>
-  </data>
-  <data name="Home_You" xml:space="preserve">
-    <value>C'EST TOI</value>
   </data>
   <data name="Household_Categories_Hint" xml:space="preserve">
     <value>Masquer ne supprime rien : l'historique est conservé.</value>

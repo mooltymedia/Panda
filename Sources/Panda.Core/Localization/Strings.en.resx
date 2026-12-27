@@ -96,6 +96,9 @@
   <data name="Home_Hint_Touch_Format" xml:space="preserve">
     <value>One tap = one tick for {0}. Long press = with a comment.</value>
   </data>
+  <data name="Home_Me" xml:space="preserve">
+    <value>THAT'S ME</value>
+  </data>
   <data name="Home_NoCategory" xml:space="preserve">
     <value>All categories are hidden. Open Household to show some.</value>
   </data>
@@ -134,9 +137,6 @@
   </data>
   <data name="Home_WeekEnds" xml:space="preserve">
     <value>The week ends on Sunday night</value>
-  </data>
-  <data name="Home_You" xml:space="preserve">
-    <value>THAT'S YOU</value>
   </data>
   <data name="Household_Categories_Hint" xml:space="preserve">
     <value>Hiding never deletes anything: history is kept.</value>

@@ -96,6 +96,9 @@
   <data name="Home_Hint_Touch_Format" xml:space="preserve">
     <value>Un tocco = una spunta per {0}. Tocco lungo = con un commento.</value>
   </data>
+  <data name="Home_Me" xml:space="preserve">
+    <value>SONO IO</value>
+  </data>
   <data name="Home_NoCategory" xml:space="preserve">
     <value>Tutte le categorie sono nascoste. Vai in Famiglia per mostrarne qualcuna.</value>
   </data>
@@ -134,9 +137,6 @@
   </data>
   <data name="Home_WeekEnds" xml:space="preserve">
     <value>La settimana finisce domenica sera</value>
-  </data>
-  <data name="Home_You" xml:space="preserve">
-    <value>SEI TU</value>
   </data>
   <data name="Household_Categories_Hint" xml:space="preserve">
     <value>Nascondere non elimina nulla: la cronologia viene conservata.</value>
