@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:Panda.Core.ViewModels;assembly=Panda.Core"
+             xmlns:text="clr-namespace:Panda.Core.Localization;assembly=Panda.Core"
+             xmlns:c="clr-namespace:Panda.Mobile.Controls"
+             x:Class="Panda.Mobile.Views.RankingView"
+             x:DataType="vm:RankingViewModel">
+    <ScrollView VerticalScrollBarVisibility="Never">
+        <VerticalStackLayout Padding="18,14,18,28" Spacing="16">
+            <Label Text="{x:Static text:Strings.Ranking_Title}" Style="{StaticResource ScreenTitle}" Margin="0,0,52,0" />
+
+            <Border Background="{DynamicResource Hero}" StrokeThickness="0" StrokeShape="RoundRectangle 28" Padding="14,16">
+                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="10">
+                    <c:PandaAvatar WidthRequest="104" HeightRequest="104" Mood="Delighted" ShowCrown="True"
+                                   Main="{Binding Champion.Main}" Light="{Binding Champion.Light}" Dark="{Binding Champion.Dark}"
+                                   IsVisible="{Binding Champion, Converter={StaticResource Exists}}" />
+                    <VerticalStackLayout Grid.Column="1" Spacing="3" VerticalOptions="Center">
+                        <Label Text="{Binding LastWeekTitle}" TextColor="{DynamicResource HeroText}" FontSize="17" FontAttributes="Bold" />
+                        <Label Text="{Binding LastWeekScore}" TextColor="{DynamicResource HeroText}" FontSize="15"
+                               IsVisible="{Binding LastWeekScore, Converter={StaticResource Exists}}" />
+                        <Label Text="{Binding StreakText}" TextColor="{DynamicResource HeroText}" Opacity="0.8" FontSize="13"
+                               IsVisible="{Binding StreakText, Converter={StaticResource Exists}}" />
+                    </VerticalStackLayout>
+                </Grid>
+            </Border>
+
+            <Label Text="{x:Static text:Strings.Ranking_Totals_Title}" Style="{StaticResource SectionTitle}" />
+            <FlexLayout BindableLayout.ItemsSource="{Binding Totals}" Direction="Row">
+                <BindableLayout.ItemTemplate>
+                    <DataTemplate x:DataType="vm:WeekTotalViewModel">
+                        <Border Style="{StaticResource CardBox}" Padding="14,12" Margin="4,0" FlexLayout.Grow="1" FlexLayout.Basis="0">
+                            <VerticalStackLayout Spacing="2">
+                                <HorizontalStackLayout Spacing="7">
+                                    <Ellipse WidthRequest="10" HeightRequest="10" VerticalOptions="Center" Fill="{Binding Color, Converter={StaticResource HexBrush}}" />
+                                    <Label Text="{Binding Name}" FontSize="14" FontAttributes="Bold" LineBreakMode="TailTruncation" />
+                                </HorizontalStackLayout>
+                                <Label Text="{Binding PointsText}" FontSize="20" FontAttributes="Bold" />
+                            </VerticalStackLayout>
+                        </Border>
+                    </DataTemplate>
+                </BindableLayout.ItemTemplate>
+            </FlexLayout>
+
+            <HorizontalStackLayout BindableLayout.ItemsSource="{Binding Periods}" Spacing="8">
+                <BindableLayout.ItemTemplate>
+                    <DataTemplate x:DataType="vm:RankingPeriodViewModel">
+                        <Grid>
+                            <Grid.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnPeriodTapped" />
+                            </Grid.GestureRecognizers>
+                            <Border Style="{StaticResource ChipBox}" BackgroundColor="{DynamicResource Card}" Padding="14,9">
+                                <Label Text="{Binding Label}" FontSize="14" FontAttributes="Bold" />
+                            </Border>
+                            <Border InputTransparent="True" BackgroundColor="Transparent" StrokeThickness="2" StrokeShape="RoundRectangle 18"
+                                    Stroke="{StaticResource Accent}" IsVisible="{Binding IsSelected}" />
+                        </Grid>
+                    </DataTemplate>
+                </BindableLayout.ItemTemplate>
+            </HorizontalStackLayout>
+
+            <Border Style="{StaticResource CardBox}" Padding="14,16">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="{x:Static text:Strings.Ranking_Weekly_Title}" FontSize="16" FontAttributes="Bold" Margin="4,0" />
+                    <HorizontalStackLayout BindableLayout.ItemsSource="{Binding WeeklySeries}" Spacing="16" Margin="4,0">
+                        <BindableLayout.ItemTemplate>
+                            <DataTemplate x:DataType="vm:ChartSeries">
+                                <HorizontalStackLayout Spacing="6">
+                                    <Ellipse WidthRequest="10" HeightRequest="10" VerticalOptions="Center" Fill="{Binding Color, Converter={StaticResource HexBrush}}" />
+                                    <Label Text="{Binding Name}" Style="{StaticResource MutedText}" />
+                                </HorizontalStackLayout>
+                            </DataTemplate>
+                        </BindableLayout.ItemTemplate>
+                    </HorizontalStackLayout>
+                    <c:LineChart HeightRequest="190" Series="{Binding WeeklySeries}" Labels="{Binding Labels}"
+                                 TextColor="{DynamicResource Muted}" GridColor="{DynamicResource Line}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Border Style="{StaticResource CardBox}" Padding="14,16">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="{x:Static text:Strings.Ranking_Cumulative_Title}" FontSize="16" FontAttributes="Bold" Margin="4,0" />
+                    <c:LineChart HeightRequest="190" Series="{Binding CumulativeSeries}" Labels="{Binding Labels}"
+                                 TextColor="{DynamicResource Muted}" GridColor="{DynamicResource Line}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Border Style="{StaticResource CardBox}">
+                <VerticalStackLayout Spacing="14">
+                    <Label Text="{x:Static text:Strings.Ranking_Categories_Title}" FontSize="16" FontAttributes="Bold" />
+                    <Label Text="{x:Static text:Strings.Ranking_Categories_Empty}" Style="{StaticResource MutedText}"
+                           IsVisible="{Binding HasCategories, Converter={StaticResource Exists}, ConverterParameter=invert}" />
+                    <VerticalStackLayout BindableLayout.ItemsSource="{Binding Categories}" Spacing="14">
+                        <BindableLayout.ItemTemplate>
+                            <DataTemplate x:DataType="vm:CategoryShareViewModel">
+                                <Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto" ColumnSpacing="12" RowSpacing="5">
+                                    <Border Grid.RowSpan="2" WidthRequest="38" HeightRequest="38" Padding="9" StrokeThickness="0" StrokeShape="RoundRectangle 13" VerticalOptions="Center"
+                                            BackgroundColor="{Binding ColorLight, Converter={StaticResource Hex}}">
+                                        <c:Glyph Kind="{Binding Icon}" Stroke="{Binding Color, Converter={StaticResource Hex}}" />
+                                    </Border>
+                                    <Grid Grid.Column="1" ColumnDefinitions="Auto,*,Auto">
+                                        <Label Text="{Binding LeftText}" FontSize="14" FontAttributes="Bold" TextColor="{Binding LeftColor, Converter={StaticResource Hex}}" />
+                                        <Label Grid.Column="1" Text="{Binding Name}" FontSize="14" HorizontalTextAlignment="Center" LineBreakMode="TailTruncation" />
+                                        <Label Grid.Column="2" Text="{Binding RightText}" FontSize="14" FontAttributes="Bold" TextColor="{Binding RightColor, Converter={StaticResource Hex}}" />
+                                    </Grid>
+                                    <c:DuelGauge Grid.Row="1" Grid.Column="1" HeightRequest="8" Share="{Binding LeftShare}"
+                                                 LeftMain="{Binding LeftColor}" RightMain="{Binding RightColor}" />
+                                </Grid>
+                            </DataTemplate>
+                        </BindableLayout.ItemTemplate>
+                    </VerticalStackLayout>
+                </VerticalStackLayout>
+            </Border>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentView>

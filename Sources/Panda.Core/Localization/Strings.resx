@@ -93,6 +93,9 @@
   <data name="Home_Hint_Format" xml:space="preserve">
     <value>Un clic = une croix pour {0}</value>
   </data>
+  <data name="Home_Hint_Touch_Format" xml:space="preserve">
+    <value>Un appui = une croix pour {0}. Appui long = avec un commentaire.</value>
+  </data>
   <data name="Home_NoCategory" xml:space="preserve">
     <value>Toutes les catégories sont masquées. Va dans Foyer pour en afficher.</value>
   </data>

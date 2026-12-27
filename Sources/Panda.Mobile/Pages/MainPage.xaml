@@ -1,0 +1,200 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:Panda.Core.ViewModels;assembly=Panda.Core"
+             xmlns:text="clr-namespace:Panda.Core.Localization;assembly=Panda.Core"
+             xmlns:c="clr-namespace:Panda.Mobile.Controls"
+             xmlns:views="clr-namespace:Panda.Mobile.Views"
+             x:Class="Panda.Mobile.Pages.MainPage"
+             x:DataType="vm:MainViewModel"
+             SafeAreaEdges="None"
+             BackgroundColor="{DynamicResource Background}">
+    <Grid SafeAreaEdges="None">
+        <BoxView Color="{DynamicResource Rail}" VerticalOptions="End" HeightRequest="70"
+                 IsVisible="{Binding IsWelcomeVisible, Converter={StaticResource Exists}, ConverterParameter=invert}" />
+
+        <Grid SafeAreaEdges="All" RowDefinitions="*,Auto">
+            <views:HomeView x:Name="HomeScreen" BindingContext="{Binding Home}" />
+            <views:WeekView x:Name="WeekScreen" BindingContext="{Binding Week}" IsVisible="False" />
+            <views:RankingView x:Name="RankingScreen" BindingContext="{Binding Ranking}" IsVisible="False" />
+            <views:HouseholdView x:Name="HouseholdScreen" BindingContext="{Binding Household}" IsVisible="False" />
+
+            <Border x:Name="SettingsButton" Style="{StaticResource RoundButton}" BackgroundColor="{DynamicResource Card}" HorizontalOptions="End" VerticalOptions="Start" Margin="0,16,18,0">
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding OpenSettingsCommand}" />
+                </Border.GestureRecognizers>
+                <c:Glyph Kind="settings" Stroke="{DynamicResource Text}" />
+            </Border>
+
+            <Grid Grid.Row="1" BackgroundColor="{DynamicResource Rail}" ColumnDefinitions="*,*,*,*" Padding="6,6,6,4">
+                <VerticalStackLayout Spacing="2" Padding="0,4">
+                    <VerticalStackLayout.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnHomeTabTapped" />
+                    </VerticalStackLayout.GestureRecognizers>
+                    <c:Glyph x:Name="HomeTabIcon" Kind="home" WidthRequest="26" HeightRequest="26" HorizontalOptions="Center" />
+                    <Label x:Name="HomeTabLabel" Text="{x:Static text:Strings.Nav_Home}" FontSize="11" FontAttributes="Bold" HorizontalTextAlignment="Center" />
+                </VerticalStackLayout>
+                <VerticalStackLayout Grid.Column="1" Spacing="2" Padding="0,4">
+                    <VerticalStackLayout.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnWeekTabTapped" />
+                    </VerticalStackLayout.GestureRecognizers>
+                    <c:Glyph x:Name="WeekTabIcon" Kind="week" WidthRequest="26" HeightRequest="26" HorizontalOptions="Center" />
+                    <Label x:Name="WeekTabLabel" Text="{x:Static text:Strings.Nav_Week}" FontSize="11" FontAttributes="Bold" HorizontalTextAlignment="Center" />
+                </VerticalStackLayout>
+                <VerticalStackLayout Grid.Column="2" Spacing="2" Padding="0,4">
+                    <VerticalStackLayout.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnRankingTabTapped" />
+                    </VerticalStackLayout.GestureRecognizers>
+                    <c:Glyph x:Name="RankingTabIcon" Kind="ranking" WidthRequest="26" HeightRequest="26" HorizontalOptions="Center" />
+                    <Label x:Name="RankingTabLabel" Text="{x:Static text:Strings.Nav_Ranking}" FontSize="11" FontAttributes="Bold" HorizontalTextAlignment="Center" />
+                </VerticalStackLayout>
+                <VerticalStackLayout Grid.Column="3" Spacing="2" Padding="0,4">
+                    <VerticalStackLayout.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnHouseholdTabTapped" />
+                    </VerticalStackLayout.GestureRecognizers>
+                    <c:Glyph x:Name="HouseholdTabIcon" Kind="household" WidthRequest="26" HeightRequest="26" HorizontalOptions="Center" />
+                    <Label x:Name="HouseholdTabLabel" Text="{x:Static text:Strings.Nav_Household}" FontSize="11" FontAttributes="Bold" HorizontalTextAlignment="Center" />
+                </VerticalStackLayout>
+            </Grid>
+
+            <Grid Grid.RowSpan="2" IsVisible="{Binding IsWelcomeVisible}">
+                <views:WelcomeView BindingContext="{Binding Welcome}" />
+            </Grid>
+        </Grid>
+
+        <Grid SafeAreaEdges="None" IsVisible="{Binding Home.IsCelebrationVisible}">
+            <BoxView Color="{DynamicResource Overlay}" />
+            <c:LeafLayer x:Name="CelebrationLeaves" />
+            <Border Style="{StaticResource CardBox}" StrokeShape="RoundRectangle 30" VerticalOptions="Center" Margin="26,0" Padding="22,24">
+                <VerticalStackLayout Spacing="12">
+                    <c:PandaAvatar WidthRequest="180" HeightRequest="180" HorizontalOptions="Center" Mood="Delighted" ShowCrown="True"
+                                   Main="{Binding Home.Champion.Main}" Light="{Binding Home.Champion.Light}" Dark="{Binding Home.Champion.Dark}" />
+                    <Label Text="{Binding Home.CelebrationTitle}" FontSize="22" FontAttributes="Bold" HorizontalTextAlignment="Center" />
+                    <Label Text="{Binding Home.CelebrationScore}" Style="{StaticResource MutedText}" FontSize="17" HorizontalTextAlignment="Center" />
+                    <Button Style="{StaticResource PrimaryButton}" Text="{x:Static text:Strings.Celebration_Button}" Command="{Binding Home.DismissCelebrationCommand}" Margin="0,8,0,0" />
+                </VerticalStackLayout>
+            </Border>
+        </Grid>
+
+        <c:Sheet x:Name="CommentSheet" Dismissed="OnCommentDismissed">
+            <VerticalStackLayout Spacing="14">
+                <Label Text="{x:Static text:Strings.Home_Comment_Title}" Style="{StaticResource SectionTitle}" />
+                <Label x:Name="CommentChore" Style="{StaticResource MutedText}" FontSize="14" />
+                <Border Style="{StaticResource Field}">
+                    <Entry x:Name="CommentBox" ReturnType="Done" Keyboard="Chat" Completed="OnCommentConfirmed" />
+                </Border>
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                    <Button Style="{StaticResource SoftButton}" Text="{x:Static text:Strings.Common_Cancel}" Clicked="OnCommentCancelled" />
+                    <Button Grid.Column="1" Style="{StaticResource PrimaryButton}" MinimumHeightRequest="48" Text="{x:Static text:Strings.Home_Comment_Confirm}" Clicked="OnCommentConfirmed" />
+                </Grid>
+            </VerticalStackLayout>
+        </c:Sheet>
+
+        <c:Sheet IsOpen="{Binding IsSettingsVisible}" CloseCommand="{Binding ClosePanelCommand}">
+            <VerticalStackLayout Spacing="16">
+                <Label Text="{x:Static text:Strings.Settings_Title}" Style="{StaticResource SectionTitle}" />
+                <Grid ColumnDefinitions="*,Auto">
+                    <Label Text="{x:Static text:Strings.Settings_Theme}" FontSize="16" VerticalOptions="Center" />
+                    <c:SwitchView Grid.Column="1" IsOn="{Binding Preferences.IsDarkTheme}" />
+                </Grid>
+                <Grid ColumnDefinitions="*,Auto">
+                    <Label Text="{x:Static text:Strings.Settings_Sounds}" FontSize="16" VerticalOptions="Center" />
+                    <c:SwitchView Grid.Column="1" IsOn="{Binding Preferences.Sounds}" />
+                </Grid>
+                <Grid ColumnDefinitions="*,Auto">
+                    <Label Text="{x:Static text:Strings.Settings_Animations}" FontSize="16" VerticalOptions="Center" />
+                    <c:SwitchView Grid.Column="1" IsOn="{Binding Preferences.Animations}" />
+                </Grid>
+                <Label Text="{x:Static text:Strings.Settings_Language}" FontSize="16" />
+                <FlexLayout x:Name="LanguageChips" Wrap="Wrap" Direction="Row" Margin="0,-6,0,0" />
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                    <Button Style="{StaticResource SoftButton}" Text="{x:Static text:Strings.About_Title}" Command="{Binding OpenAboutCommand}" />
+                    <Button Grid.Column="1" Style="{StaticResource PrimaryButton}" MinimumHeightRequest="48" Text="{x:Static text:Strings.Common_Close}" Command="{Binding ClosePanelCommand}" />
+                </Grid>
+            </VerticalStackLayout>
+        </c:Sheet>
+
+        <c:Sheet IsOpen="{Binding IsAboutVisible}" CloseCommand="{Binding ClosePanelCommand}">
+            <VerticalStackLayout Spacing="10">
+                <c:PandaAvatar WidthRequest="120" HeightRequest="120" HorizontalOptions="Center" />
+                <Label Text="{Binding About.Name}" FontSize="26" FontAttributes="Bold" HorizontalTextAlignment="Center" />
+                <HorizontalStackLayout Spacing="5" HorizontalOptions="Center">
+                    <Label Text="{x:Static text:Strings.About_Version}" Style="{StaticResource MutedText}" />
+                    <Label Text="{Binding About.Version}" Style="{StaticResource MutedText}" />
+                </HorizontalStackLayout>
+                <Label Text="{x:Static text:Strings.About_Description}" FontSize="14" HorizontalTextAlignment="Center" Margin="0,6" />
+                <Label Text="{x:Static text:Strings.About_Brand}" Style="{StaticResource MutedText}" HorizontalTextAlignment="Center" />
+                <Label Text="{x:Static text:Strings.About_Credits}" Style="{StaticResource MutedText}" HorizontalTextAlignment="Center" />
+                <Label Text="{x:Static text:Strings.About_Artwork}" Style="{StaticResource MutedText}" HorizontalTextAlignment="Center" />
+                <Label Text="{Binding About.Copyright}" Style="{StaticResource MutedText}" HorizontalTextAlignment="Center" Margin="0,6,0,0" />
+                <Label Text="{Binding About.Runtime}" Style="{StaticResource MutedText}" FontSize="11" HorizontalTextAlignment="Center" />
+                <Button Style="{StaticResource PrimaryButton}" MinimumHeightRequest="48" Text="{x:Static text:Strings.Common_Close}" Command="{Binding ClosePanelCommand}" Margin="0,8,0,0" />
+            </VerticalStackLayout>
+        </c:Sheet>
+
+        <c:Sheet IsOpen="{Binding Sharing.IsInviteVisible}" CloseCommand="{Binding Sharing.CloseCommand}">
+            <VerticalStackLayout Spacing="14">
+                <Label Text="{x:Static text:Strings.Invite_Title}" Style="{StaticResource SectionTitle}" />
+                <VerticalStackLayout Spacing="14" IsVisible="{Binding Sharing.InviteCode, Converter={StaticResource Exists}}">
+                    <Label Text="{x:Static text:Strings.Invite_Intro}" Style="{StaticResource MutedText}" FontSize="14"
+                           IsVisible="{Binding Sharing.IsInviteDone, Converter={StaticResource Exists}, ConverterParameter=invert}" />
+                    <Border Background="{DynamicResource Hero}" StrokeThickness="0" StrokeShape="RoundRectangle 22" Padding="10,18"
+                            IsVisible="{Binding Sharing.IsInviteDone, Converter={StaticResource Exists}, ConverterParameter=invert}">
+                        <Label Text="{Binding Sharing.InviteCode}" TextColor="{DynamicResource HeroText}" FontSize="38" FontAttributes="Bold" CharacterSpacing="2" HorizontalTextAlignment="Center" />
+                    </Border>
+                    <c:PandaAvatar WidthRequest="140" HeightRequest="140" HorizontalOptions="Center" Mood="Delighted" IsVisible="{Binding Sharing.IsInviteDone}" />
+                </VerticalStackLayout>
+                <Label Text="{Binding Sharing.InviteMessage}" FontSize="16" FontAttributes="Bold" HorizontalTextAlignment="Center"
+                       IsVisible="{Binding Sharing.InviteMessage, Converter={StaticResource Exists}}" />
+                <Label Text="{Binding Sharing.InviteHint}" Style="{StaticResource MutedText}" HorizontalTextAlignment="Center"
+                       IsVisible="{Binding Sharing.InviteHint, Converter={StaticResource Exists}}" />
+                <Button Style="{StaticResource PrimaryButton}" MinimumHeightRequest="48" Text="{x:Static text:Strings.Common_Close}" Command="{Binding Sharing.CloseCommand}"
+                        IsVisible="{Binding Sharing.IsInviteDone}" />
+                <Button Style="{StaticResource SoftButton}" Text="{x:Static text:Strings.Common_Cancel}" Command="{Binding Sharing.CloseCommand}"
+                        IsVisible="{Binding Sharing.IsInviteDone, Converter={StaticResource Exists}, ConverterParameter=invert}" />
+            </VerticalStackLayout>
+        </c:Sheet>
+
+        <c:Sheet IsOpen="{Binding Sharing.IsJoinVisible}" CloseCommand="{Binding Sharing.CloseCommand}">
+            <VerticalStackLayout Spacing="14">
+                <Label Text="{x:Static text:Strings.Join_Title}" Style="{StaticResource SectionTitle}" />
+                <Label Text="{x:Static text:Strings.Join_Intro}" Style="{StaticResource MutedText}" FontSize="14" />
+                <Border Style="{StaticResource Field}" Padding="14,8">
+                    <Entry x:Name="JoinBox" Text="{Binding Sharing.JoinCode}" Placeholder="{x:Static text:Strings.Join_Code}" FontSize="24" CharacterSpacing="2"
+                           HorizontalTextAlignment="Center" IsSpellCheckEnabled="False" IsTextPredictionEnabled="False" ReturnType="Done"
+                           ReturnCommand="{Binding Sharing.JoinCommand}" />
+                </Border>
+                <Label Text="{x:Static text:Strings.Join_Replace}" Style="{StaticResource MutedText}" IsVisible="{Binding Sharing.WillReplace}" />
+                <Label Text="{Binding Sharing.JoinError}" TextColor="{StaticResource Danger}" FontSize="14"
+                       IsVisible="{Binding Sharing.JoinError, Converter={StaticResource Exists}}" />
+                <Label Text="{x:Static text:Strings.Join_Working}" Style="{StaticResource MutedText}" HorizontalTextAlignment="Center" IsVisible="{Binding Sharing.IsJoining}" />
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                    <Button Style="{StaticResource SoftButton}" Text="{x:Static text:Strings.Common_Cancel}" Command="{Binding Sharing.CloseCommand}" />
+                    <Button Grid.Column="1" Style="{StaticResource PrimaryButton}" MinimumHeightRequest="48" Text="{x:Static text:Strings.Join_Action}" Command="{Binding Sharing.JoinCommand}" />
+                </Grid>
+            </VerticalStackLayout>
+        </c:Sheet>
+
+        <c:Sheet IsOpen="{Binding Sharing.IsWhoVisible}" CloseCommand="{Binding Sharing.CloseCommand}">
+            <VerticalStackLayout Spacing="14">
+                <Label Text="{x:Static text:Strings.Who_Title}" Style="{StaticResource SectionTitle}" />
+                <Label Text="{x:Static text:Strings.Who_Intro}" Style="{StaticResource MutedText}" FontSize="14" />
+                <FlexLayout BindableLayout.ItemsSource="{Binding Sharing.Profiles}" Direction="Row" JustifyContent="SpaceEvenly">
+                    <BindableLayout.ItemTemplate>
+                        <DataTemplate x:DataType="vm:PlayerViewModel">
+                            <Border Style="{StaticResource ChipBox}" StrokeShape="RoundRectangle 24" Padding="14,10,14,14">
+                                <Border.GestureRecognizers>
+                                    <TapGestureRecognizer Tapped="OnProfileChosen" />
+                                </Border.GestureRecognizers>
+                                <VerticalStackLayout Spacing="4">
+                                    <c:PandaAvatar WidthRequest="112" HeightRequest="112" Main="{Binding Main}" Light="{Binding Light}" Dark="{Binding Dark}" />
+                                    <Label Text="{Binding Name}" FontSize="16" FontAttributes="Bold" HorizontalTextAlignment="Center" />
+                                </VerticalStackLayout>
+                            </Border>
+                        </DataTemplate>
+                    </BindableLayout.ItemTemplate>
+                </FlexLayout>
+            </VerticalStackLayout>
+        </c:Sheet>
+    </Grid>
+</ContentPage>

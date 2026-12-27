@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:Panda.Core.ViewModels;assembly=Panda.Core"
+             xmlns:text="clr-namespace:Panda.Core.Localization;assembly=Panda.Core"
+             xmlns:c="clr-namespace:Panda.Mobile.Controls"
+             x:Class="Panda.Mobile.Views.WeekView"
+             x:DataType="vm:WeekViewModel">
+    <ScrollView VerticalScrollBarVisibility="Never">
+        <VerticalStackLayout Padding="18,14,18,28" Spacing="16">
+            <VerticalStackLayout Margin="0,0,52,0">
+                <Label Text="{Binding Title}" Style="{StaticResource ScreenTitle}" />
+                <Label Text="{Binding Dates}" Style="{StaticResource MutedText}" />
+            </VerticalStackLayout>
+
+            <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="10">
+                <Border Style="{StaticResource RoundButton}" BackgroundColor="{DynamicResource Card}">
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding PreviousCommand}" />
+                    </Border.GestureRecognizers>
+                    <c:Glyph Kind="previous" Stroke="{DynamicResource Text}" />
+                </Border>
+                <Border Grid.Column="1" Style="{StaticResource ChipBox}" BackgroundColor="{DynamicResource Card}" Padding="16,0" HeightRequest="40"
+                        HorizontalOptions="Center" IsVisible="{Binding IsPast}">
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding ShowCurrentCommand}" />
+                    </Border.GestureRecognizers>
+                    <Label Text="{x:Static text:Strings.Week_Today}" FontSize="14" FontAttributes="Bold" TextColor="{StaticResource Accent}" VerticalOptions="Center" />
+                </Border>
+                <Border Grid.Column="2" Style="{StaticResource RoundButton}" BackgroundColor="{DynamicResource Card}"
+                        Opacity="{Binding IsPast, Converter={StaticResource Dim}}">
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding NextCommand}" />
+                    </Border.GestureRecognizers>
+                    <c:Glyph Kind="next" Stroke="{DynamicResource Text}" />
+                </Border>
+            </Grid>
+
+            <FlexLayout BindableLayout.ItemsSource="{Binding Totals}" Direction="Row">
+                <BindableLayout.ItemTemplate>
+                    <DataTemplate x:DataType="vm:WeekTotalViewModel">
+                        <Border Style="{StaticResource CardBox}" Padding="14,12" Margin="4,0" FlexLayout.Grow="1" FlexLayout.Basis="0">
+                            <VerticalStackLayout Spacing="2">
+                                <HorizontalStackLayout Spacing="7">
+                                    <Ellipse WidthRequest="10" HeightRequest="10" VerticalOptions="Center" Fill="{Binding Color, Converter={StaticResource HexBrush}}" />
+                                    <Label Text="{Binding Name}" FontSize="14" FontAttributes="Bold" LineBreakMode="TailTruncation" />
+                                </HorizontalStackLayout>
+                                <Label Text="{Binding PointsText}" FontSize="20" FontAttributes="Bold" />
+                            </VerticalStackLayout>
+                        </Border>
+                    </DataTemplate>
+                </BindableLayout.ItemTemplate>
+            </FlexLayout>
+
+            <ScrollView Orientation="Horizontal" HorizontalScrollBarVisibility="Never" Margin="-18,0">
+                <HorizontalStackLayout BindableLayout.ItemsSource="{Binding Filters}" Spacing="8" Padding="18,0">
+                    <BindableLayout.ItemTemplate>
+                        <DataTemplate x:DataType="vm:WeekFilterViewModel">
+                            <Grid>
+                                <Grid.GestureRecognizers>
+                                    <TapGestureRecognizer Tapped="OnFilterTapped" />
+                                </Grid.GestureRecognizers>
+                                <Border Style="{StaticResource ChipBox}" BackgroundColor="{DynamicResource Card}" Padding="14,9">
+                                    <HorizontalStackLayout Spacing="7">
+                                        <Ellipse WidthRequest="10" HeightRequest="10" VerticalOptions="Center" Fill="{Binding Color, Converter={StaticResource HexBrush}}"
+                                                 IsVisible="{Binding MemberId, Converter={StaticResource Exists}}" />
+                                        <Label Text="{Binding Name}" FontSize="14" FontAttributes="Bold" />
+                                    </HorizontalStackLayout>
+                                </Border>
+                                <Border InputTransparent="True" BackgroundColor="Transparent" StrokeThickness="2" StrokeShape="RoundRectangle 18"
+                                        Stroke="{StaticResource Accent}" IsVisible="{Binding IsSelected}" />
+                            </Grid>
+                        </DataTemplate>
+                    </BindableLayout.ItemTemplate>
+                </HorizontalStackLayout>
+            </ScrollView>
+
+            <Label Text="{Binding EmptyText}" Style="{StaticResource MutedText}" FontSize="15" HorizontalTextAlignment="Center" Margin="12,36" IsVisible="{Binding IsEmpty}" />
+
+            <VerticalStackLayout BindableLayout.ItemsSource="{Binding Days}" Spacing="18">
+                <BindableLayout.ItemTemplate>
+                    <DataTemplate x:DataType="vm:WeekDayViewModel">
+                        <VerticalStackLayout Spacing="8">
+                            <Grid ColumnDefinitions="*,Auto" Margin="4,0">
+                                <Label Text="{Binding Title}" FontSize="16" FontAttributes="Bold" />
+                                <Label Grid.Column="1" Text="{Binding PointsText}" Style="{StaticResource MutedText}" VerticalOptions="Center" />
+                            </Grid>
+                            <VerticalStackLayout BindableLayout.ItemsSource="{Binding Ticks}" Spacing="8">
+                                <BindableLayout.ItemTemplate>
+                                    <DataTemplate x:DataType="vm:WeekTickViewModel">
+                                        <Border Style="{StaticResource CardBox}" StrokeShape="RoundRectangle 18" Padding="12,10,8,10">
+                                            <Grid ColumnDefinitions="Auto,*,Auto,Auto" ColumnSpacing="10">
+                                                <Border WidthRequest="36" HeightRequest="36" Padding="8" StrokeThickness="0" StrokeShape="RoundRectangle 12" VerticalOptions="Center"
+                                                        BackgroundColor="{Binding ColorLight, Converter={StaticResource Hex}}">
+                                                    <c:Glyph Kind="{Binding Icon}" Stroke="{Binding Color, Converter={StaticResource Hex}}" />
+                                                </Border>
+                                                <VerticalStackLayout Grid.Column="1" Spacing="1" VerticalOptions="Center">
+                                                    <Label Text="{Binding ChoreName}" FontSize="15" />
+                                                    <HorizontalStackLayout Spacing="7">
+                                                        <Label Text="{Binding MemberName}" FontSize="12" FontAttributes="Bold" TextColor="{Binding MemberColor, Converter={StaticResource Hex}}" />
+                                                        <Label Text="{Binding Time}" Style="{StaticResource MutedText}" FontSize="12" />
+                                                    </HorizontalStackLayout>
+                                                    <Label Text="{Binding Comment}" Style="{StaticResource MutedText}" FontAttributes="Italic" IsVisible="{Binding HasComment}" />
+                                                </VerticalStackLayout>
+                                                <Label Grid.Column="2" Text="{Binding PointsText}" FontSize="15" FontAttributes="Bold" VerticalOptions="Center" />
+                                                <Border Grid.Column="3" WidthRequest="34" HeightRequest="34" Padding="9" BackgroundColor="Transparent" StrokeThickness="0" VerticalOptions="Center">
+                                                    <Border.GestureRecognizers>
+                                                        <TapGestureRecognizer Tapped="OnRemoveTapped" />
+                                                    </Border.GestureRecognizers>
+                                                    <c:Glyph Kind="close" Stroke="{DynamicResource Muted}" />
+                                                </Border>
+                                            </Grid>
+                                        </Border>
+                                    </DataTemplate>
+                                </BindableLayout.ItemTemplate>
+                            </VerticalStackLayout>
+                        </VerticalStackLayout>
+                    </DataTemplate>
+                </BindableLayout.ItemTemplate>
+            </VerticalStackLayout>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentView>

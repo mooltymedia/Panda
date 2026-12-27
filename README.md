@@ -2,7 +2,7 @@
 
 Le ménage à deux, en points et dans la bonne humeur : chacun coche les tâches qu'il a faites, elles rapportent des points, et la semaine désigne son gagnant.
 
-L'application est en cours de construction. Le dépôt contient le socle, l'application Windows et le petit serveur qui permet de partager un foyer entre plusieurs appareils. Sans serveur, l'application fonctionne sur un seul PC avec deux profils. Les versions mobiles viendront ensuite.
+L'application est en cours de construction. Le dépôt contient le socle, l'application Windows, l'application mobile (Android pour l'instant) et le petit serveur qui permet de partager un foyer entre plusieurs appareils. Sans serveur, l'application fonctionne sur un seul appareil avec deux profils.
 
 ## Les écrans
 
@@ -24,12 +24,13 @@ L'application existe en français, anglais, espagnol, portugais, allemand et ita
 | `Sources/Panda.Core` | Catalogue des tâches et textes dans les six langues, base SQLite, profils, tâches, croix, semaines, statistiques et modèles de vue des écrans |
 | `Sources/Panda.Core/Sync` | Le partage du foyer : chiffrement, code d'invitation, file des changements à envoyer, échanges avec le serveur |
 | `Sources/Panda` | L'application Windows (WPF) : fenêtre, écrans, thèmes clair et sombre, mascotte, animations, sons |
+| `Sources/Panda.Mobile` | L'application mobile (.NET MAUI) : les mêmes écrans et les mêmes modèles de vue, mis en page pour un téléphone |
 | `Sources/Panda.Server` | Le serveur du foyer partagé (ASP.NET Core, base SQLite) |
 | `Tests/Panda.Tests` | Tests de la logique, des modèles de vue, du serveur et de la synchronisation entre deux appareils |
 
 ## Compiler, tester, lancer
 
-Il faut le SDK .NET 11.
+Il faut le SDK .NET 11 et, pour le projet mobile, les outils MAUI (`dotnet workload restore` à la racine du dépôt). Sans eux, compiler les projets un par un (`dotnet build Sources/Panda`).
 
 ```
 dotnet build Panda.slnx
@@ -65,6 +66,35 @@ dotnet publish Sources/Panda -p:PublishProfile=Portable
 ```
 
 La publication ne remplace que ces deux fichiers : `config.json`, la base, les sauvegardes et les journaux, rangés à côté de l'exécutable, sont conservés.
+
+## La version mobile
+
+`Sources/Panda.Mobile` reprend les quatre écrans dans une seule page, avec une barre d'onglets en bas. Un appui sur une tâche = une croix, un appui long = une croix avec un commentaire. Les Réglages et l'À propos s'ouvrent par le bouton en haut à droite ; le bouton Retour du téléphone referme le panneau ouvert, puis revient à l'Accueil.
+
+| Cible | Usage |
+|---|---|
+| `net11.0-android` | L'application Android (Android 8 au minimum) |
+| `net11.0-windows10.0.19041.0` | La même application dans une fenêtre de la taille d'un téléphone, pour l'essayer sur le PC sans émulateur |
+| `net11.0-ios` | L'application iPhone ; elle ne se compile que sur un Mac, où elle remplace les deux autres cibles |
+
+```
+dotnet build Sources/Panda.Mobile -f net11.0-android
+dotnet build Sources/Panda.Mobile -f net11.0-windows10.0.19041.0
+```
+
+Le premier produit `com.mooltymedia.panda-Signed.apk` dans `Sources/Panda.Mobile/bin/Debug/net11.0-android`, à installer avec `adb install -r` ; ajouter `-p:EmbedAssembliesIntoApk=true` pour un fichier qui se suffit à lui-même.
+
+Un téléphone n'a pas de `config.json` à modifier : l'adresse du serveur du foyer partagé est donnée à la compilation, dans `Local.props` (ignoré par git). Sans elle, l'application mobile ne montre rien du partage.
+
+```xml
+<Project>
+  <PropertyGroup>
+    <PandaSyncServer>https://panda.example.org</PandaSyncServer>
+  </PropertyGroup>
+</Project>
+```
+
+Sur Android, les données (base, réglages) sont rangées dans le dossier privé de l'application et suivent la sauvegarde automatique du compte du téléphone. La version d'essai Windows les range dans un dossier `data` à côté de l'exécutable et accepte trois variables d'environnement : `Panda__DataDirectory`, `Panda__Demo=true` et `Panda__SyncServer`.
 
 ## Le foyer partagé
 

@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:Panda.Core.ViewModels;assembly=Panda.Core"
+             xmlns:text="clr-namespace:Panda.Core.Localization;assembly=Panda.Core"
+             xmlns:c="clr-namespace:Panda.Mobile.Controls"
+             xmlns:views="clr-namespace:Panda.Mobile.Views"
+             x:Class="Panda.Mobile.Views.HouseholdView"
+             x:DataType="vm:HouseholdViewModel">
+    <ScrollView VerticalScrollBarVisibility="Never">
+        <VerticalStackLayout Padding="18,14,18,28" Spacing="16">
+            <Label Text="{x:Static text:Strings.Household_Title}" Style="{StaticResource ScreenTitle}" Margin="0,0,52,0" />
+
+            <Border Style="{StaticResource CardBox}">
+                <VerticalStackLayout Spacing="16">
+                    <Label Text="{x:Static text:Strings.Household_Profiles_Title}" Style="{StaticResource SectionTitle}" />
+                    <VerticalStackLayout BindableLayout.ItemsSource="{Binding Members}" Spacing="20">
+                        <BindableLayout.ItemTemplate>
+                            <DataTemplate x:DataType="vm:ProfileDraftViewModel">
+                                <views:ProfileEditor ShowMe="True" />
+                            </DataTemplate>
+                        </BindableLayout.ItemTemplate>
+                    </VerticalStackLayout>
+                    <Label Text="{Binding MemberError}" TextColor="{StaticResource Danger}" FontSize="13"
+                           IsVisible="{Binding MemberError, Converter={StaticResource Exists}}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Border Style="{StaticResource CardBox}" IsVisible="{Binding Sharing.IsAvailable}">
+                <VerticalStackLayout Spacing="12">
+                    <Label Text="{x:Static text:Strings.Sharing_Title}" Style="{StaticResource SectionTitle}" />
+                    <Label Text="{x:Static text:Strings.Sharing_Intro}" Style="{StaticResource MutedText}" FontSize="14"
+                           IsVisible="{Binding Sharing.IsLinked, Converter={StaticResource Exists}, ConverterParameter=invert}" />
+                    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="9" IsVisible="{Binding Sharing.IsLinked}">
+                        <Grid WidthRequest="12" HeightRequest="12" VerticalOptions="Center">
+                            <Ellipse Fill="{StaticResource Accent}" />
+                            <Ellipse Fill="#F5B400" IsVisible="{Binding Sharing.IsOffline}" />
+                        </Grid>
+                        <Label Grid.Column="1" Text="{Binding Sharing.Status}" FontSize="14" />
+                    </Grid>
+                    <Button Style="{StaticResource PrimaryButton}" Text="{x:Static text:Strings.Sharing_Invite}" Command="{Binding Sharing.InviteCommand}"
+                            IsVisible="{Binding Sharing.IsLinked, Converter={StaticResource Exists}, ConverterParameter=invert}" />
+                    <Button Style="{StaticResource SoftButton}" Text="{x:Static text:Strings.Sharing_Join}" Command="{Binding Sharing.OpenJoinCommand}"
+                            IsVisible="{Binding Sharing.IsLinked, Converter={StaticResource Exists}, ConverterParameter=invert}" />
+                    <Button Style="{StaticResource SoftButton}" Text="{x:Static text:Strings.Sharing_InviteDevice}" Command="{Binding Sharing.InviteCommand}"
+                            IsVisible="{Binding Sharing.IsLinked}" />
+                    <Button Style="{StaticResource SoftButton}" Text="{x:Static text:Strings.Sharing_Leave}" TextColor="{StaticResource Danger}"
+                            Command="{Binding Sharing.AskLeaveCommand}" IsVisible="{Binding Sharing.IsLinked}" />
+                    <VerticalStackLayout Spacing="10" IsVisible="{Binding Sharing.IsLeaveAsked}">
+                        <Label Text="{x:Static text:Strings.Sharing_Leave_Confirm}" Style="{StaticResource MutedText}" FontSize="14" />
+                        <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                            <Button Style="{StaticResource SoftButton}" Text="{x:Static text:Strings.Common_Cancel}" Command="{Binding Sharing.CancelLeaveCommand}" />
+                            <Button Grid.Column="1" Style="{StaticResource DangerButton}" Text="{x:Static text:Strings.Sharing_Leave_Yes}" Command="{Binding Sharing.LeaveCommand}" />
+                        </Grid>
+                    </VerticalStackLayout>
+                </VerticalStackLayout>
+            </Border>
+
+            <VerticalStackLayout Spacing="3" Margin="0,6,0,0">
+                <Label Text="{x:Static text:Strings.Household_Categories_Title}" Style="{StaticResource SectionTitle}" />
+                <Label Text="{x:Static text:Strings.Household_Categories_Hint}" Style="{StaticResource MutedText}" />
+            </VerticalStackLayout>
+
+            <ScrollView Orientation="Horizontal" HorizontalScrollBarVisibility="Never" Margin="-18,0">
+                <HorizontalStackLayout BindableLayout.ItemsSource="{Binding Categories}" Spacing="10" Padding="18,0">
+                    <BindableLayout.ItemTemplate>
+                        <DataTemplate x:DataType="vm:CategoryEditViewModel">
+                            <Grid WidthRequest="96">
+                                <Grid.GestureRecognizers>
+                                    <TapGestureRecognizer Tapped="OnCategoryTapped" />
+                                </Grid.GestureRecognizers>
+                                <Border Style="{StaticResource CardBox}" StrokeShape="RoundRectangle 22" Padding="8,12">
+                                    <VerticalStackLayout Spacing="6" Opacity="{Binding IsVisible, Converter={StaticResource Dim}}">
+                                        <Border WidthRequest="44" HeightRequest="44" Padding="10" StrokeThickness="0" StrokeShape="RoundRectangle 15" HorizontalOptions="Center"
+                                                BackgroundColor="{Binding ColorLight, Converter={StaticResource Hex}}">
+                                            <c:Glyph Kind="{Binding Icon}" Stroke="{Binding Color, Converter={StaticResource Hex}}" />
+                                        </Border>
+                                        <Label Text="{Binding Name}" FontSize="13" FontAttributes="Bold" HorizontalTextAlignment="Center" LineBreakMode="TailTruncation" />
+                                    </VerticalStackLayout>
+                                </Border>
+                                <Border InputTransparent="True" BackgroundColor="Transparent" StrokeThickness="2.5" StrokeShape="RoundRectangle 22"
+                                        Stroke="{Binding Color, Converter={StaticResource HexBrush}}" IsVisible="{Binding IsSelected}" />
+                            </Grid>
+                        </DataTemplate>
+                    </BindableLayout.ItemTemplate>
+                </HorizontalStackLayout>
+            </ScrollView>
+
+            <Border Style="{StaticResource CardBox}" IsVisible="{Binding SelectedCategory, Converter={StaticResource Exists}}">
+                <VerticalStackLayout Spacing="14">
+                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+                        <VerticalStackLayout VerticalOptions="Center">
+                            <Label Text="{Binding SelectedCategory.Name}" FontSize="17" FontAttributes="Bold" />
+                            <Label Text="{Binding SelectedCategory.CountText}" Style="{StaticResource MutedText}" />
+                        </VerticalStackLayout>
+                        <c:SwitchView Grid.Column="1" IsOn="{Binding SelectedCategory.IsVisible, Mode=OneWay}" Command="{Binding SelectedCategory.ToggleVisibleCommand}" />
+                    </Grid>
+                    <BoxView HeightRequest="1" Color="{DynamicResource Line}" />
+                    <VerticalStackLayout BindableLayout.ItemsSource="{Binding SelectedCategory.Chores}" Spacing="12">
+                        <BindableLayout.ItemTemplate>
+                            <DataTemplate x:DataType="vm:ChoreEditViewModel">
+                                <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="10">
+                                    <Label Text="{Binding Name}" FontSize="15" VerticalOptions="Center" LineBreakMode="TailTruncation"
+                                           Opacity="{Binding IsVisible, Converter={StaticResource Dim}}" />
+                                    <HorizontalStackLayout Grid.Column="1" Spacing="4" VerticalOptions="Center">
+                                        <Border Style="{StaticResource RoundButton}" WidthRequest="34" HeightRequest="34" Padding="8" StrokeShape="RoundRectangle 12">
+                                            <Border.GestureRecognizers>
+                                                <TapGestureRecognizer Command="{Binding DecreaseCommand}" />
+                                            </Border.GestureRecognizers>
+                                            <c:Glyph Kind="minus" Stroke="{DynamicResource Text}" />
+                                        </Border>
+                                        <Label Text="{Binding Points}" FontSize="16" FontAttributes="Bold" WidthRequest="28" HorizontalTextAlignment="Center" VerticalOptions="Center" />
+                                        <Border Style="{StaticResource RoundButton}" WidthRequest="34" HeightRequest="34" Padding="8" StrokeShape="RoundRectangle 12">
+                                            <Border.GestureRecognizers>
+                                                <TapGestureRecognizer Command="{Binding IncreaseCommand}" />
+                                            </Border.GestureRecognizers>
+                                            <c:Glyph Kind="plus" Stroke="{DynamicResource Text}" />
+                                        </Border>
+                                    </HorizontalStackLayout>
+                                    <c:SwitchView Grid.Column="2" IsOn="{Binding IsVisible, Mode=OneWay}" Command="{Binding ToggleVisibleCommand}" />
+                                </Grid>
+                            </DataTemplate>
+                        </BindableLayout.ItemTemplate>
+                    </VerticalStackLayout>
+                    <BoxView HeightRequest="1" Color="{DynamicResource Line}" />
+                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+                        <Border Style="{StaticResource Field}">
+                            <Entry Placeholder="{x:Static text:Strings.Household_NewChore_Placeholder}" Text="{Binding NewChoreName}"
+                                   MaxLength="{Binding MaxChoreNameLength}" ReturnType="Done" Keyboard="Text" />
+                        </Border>
+                        <HorizontalStackLayout Grid.Column="1" Spacing="4" VerticalOptions="Center">
+                            <Border Style="{StaticResource RoundButton}" WidthRequest="34" HeightRequest="34" Padding="8" StrokeShape="RoundRectangle 12">
+                                <Border.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding DecreaseNewPointsCommand}" />
+                                </Border.GestureRecognizers>
+                                <c:Glyph Kind="minus" Stroke="{DynamicResource Text}" />
+                            </Border>
+                            <Label Text="{Binding NewChorePoints}" FontSize="16" FontAttributes="Bold" WidthRequest="28" HorizontalTextAlignment="Center" VerticalOptions="Center" />
+                            <Border Style="{StaticResource RoundButton}" WidthRequest="34" HeightRequest="34" Padding="8" StrokeShape="RoundRectangle 12">
+                                <Border.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding IncreaseNewPointsCommand}" />
+                                </Border.GestureRecognizers>
+                                <c:Glyph Kind="plus" Stroke="{DynamicResource Text}" />
+                            </Border>
+                        </HorizontalStackLayout>
+                    </Grid>
+                    <Button Style="{StaticResource PrimaryButton}" Text="{x:Static text:Strings.Household_NewChore_Add}" Command="{Binding AddChoreCommand}" />
+                </VerticalStackLayout>
+            </Border>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentView>

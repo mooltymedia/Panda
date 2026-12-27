@@ -33,6 +33,38 @@ public static class PandaSettingsFile
         return true;
     }
 
+    public static PandaSettings Load(string filePath)
+    {
+        var settings = new PandaSettings();
+        if (!File.Exists(filePath))
+        {
+            return settings;
+        }
+
+        JsonNode? document;
+        try
+        {
+            document = JsonNode.Parse(File.ReadAllText(filePath));
+        }
+        catch (JsonException)
+        {
+            return settings;
+        }
+
+        if (document is not JsonObject root || root[PandaSettings.SectionName] is not JsonObject section)
+        {
+            return settings;
+        }
+
+        settings.Language = ReadText(section, nameof(PandaSettings.Language), settings.Language);
+        settings.Theme = ReadText(section, nameof(PandaSettings.Theme), settings.Theme);
+        settings.Sounds = ReadFlag(section, nameof(PandaSettings.Sounds), settings.Sounds);
+        settings.Animations = ReadFlag(section, nameof(PandaSettings.Animations), settings.Animations);
+        settings.ActiveMemberId = ReadText(section, nameof(PandaSettings.ActiveMemberId), settings.ActiveMemberId);
+        settings.CelebratedWeek = ReadText(section, nameof(PandaSettings.CelebratedWeek), settings.CelebratedWeek);
+        return settings;
+    }
+
     public static void SaveUserSettings(string filePath, PandaSettings settings)
     {
         ArgumentNullException.ThrowIfNull(settings);
@@ -47,6 +79,12 @@ public static class PandaSettingsFile
             section[nameof(PandaSettings.CelebratedWeek)] = settings.CelebratedWeek;
         });
     }
+
+    private static string ReadText(JsonObject section, string name, string fallback) =>
+        section[name] is JsonValue value && value.TryGetValue<string>(out var text) ? text : fallback;
+
+    private static bool ReadFlag(JsonObject section, string name, bool fallback) =>
+        section[name] is JsonValue value && value.TryGetValue<bool>(out var flag) ? flag : fallback;
 
     private static void Update(string filePath, Action<JsonObject> apply)
     {

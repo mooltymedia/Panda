@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:Panda.Core.ViewModels;assembly=Panda.Core"
+             xmlns:text="clr-namespace:Panda.Core.Localization;assembly=Panda.Core"
+             xmlns:c="clr-namespace:Panda.Mobile.Controls"
+             x:Class="Panda.Mobile.Views.ProfileEditor"
+             x:DataType="vm:ProfileDraftViewModel">
+    <VerticalStackLayout Spacing="10">
+        <Label x:Name="Caption" Style="{StaticResource MutedText}" IsVisible="False" />
+        <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="10">
+            <c:PandaAvatar WidthRequest="68" HeightRequest="68" Margin="-6,-8,-4,0"
+                           Main="{Binding Color.Main}" Light="{Binding Color.Light}" Dark="{Binding Color.Dark}" />
+            <Border Grid.Column="1" Style="{StaticResource Field}" VerticalOptions="Center">
+                <Entry Text="{Binding Name}" MaxLength="{Binding MaxNameLength}" ReturnType="Done" Keyboard="Text"
+                       Completed="OnNameCommitted" Unfocused="OnNameUnfocused" />
+            </Border>
+            <Grid x:Name="MeChip" Grid.Column="2" VerticalOptions="Center" IsVisible="False">
+                <Grid.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding ActivateCommand}" />
+                </Grid.GestureRecognizers>
+                <Border Style="{StaticResource ChipBox}" Padding="12,9">
+                    <Label Text="{x:Static text:Strings.Household_Me}" FontSize="13" FontAttributes="Bold" />
+                </Border>
+                <Border Background="{StaticResource AccentBrush}" StrokeThickness="0" StrokeShape="RoundRectangle 18" Padding="12,9" IsVisible="{Binding IsActive}">
+                    <Label Text="{x:Static text:Strings.Household_Me}" FontSize="13" FontAttributes="Bold" TextColor="White" />
+                </Border>
+            </Grid>
+        </Grid>
+        <HorizontalStackLayout BindableLayout.ItemsSource="{Binding Colors}" Spacing="8">
+            <BindableLayout.ItemTemplate>
+                <DataTemplate x:DataType="vm:ColorChoiceViewModel">
+                    <Grid WidthRequest="38" HeightRequest="38" Opacity="{Binding IsTaken, Converter={StaticResource Dim}, ConverterParameter=invert}">
+                        <Grid.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnColorTapped" />
+                        </Grid.GestureRecognizers>
+                        <Ellipse Margin="6" Fill="{Binding Main, Converter={StaticResource HexBrush}}" />
+                        <Ellipse StrokeThickness="2.5" Stroke="{Binding Main, Converter={StaticResource HexBrush}}" IsVisible="{Binding IsSelected}" />
+                    </Grid>
+                </DataTemplate>
+            </BindableLayout.ItemTemplate>
+        </HorizontalStackLayout>
+    </VerticalStackLayout>
+</ContentView>

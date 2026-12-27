@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:Panda.Core.ViewModels;assembly=Panda.Core"
+             xmlns:text="clr-namespace:Panda.Core.Localization;assembly=Panda.Core"
+             xmlns:c="clr-namespace:Panda.Mobile.Controls"
+             xmlns:views="clr-namespace:Panda.Mobile.Views"
+             x:Class="Panda.Mobile.Views.WelcomeView"
+             x:DataType="vm:WelcomeViewModel"
+             BackgroundColor="{DynamicResource Background}">
+    <ScrollView VerticalScrollBarVisibility="Never">
+        <VerticalStackLayout Padding="20,24,20,32" Spacing="16">
+            <c:PandaAvatar WidthRequest="150" HeightRequest="150" HorizontalOptions="Center" Mood="Delighted" />
+            <Label Text="{x:Static text:Strings.Welcome_Title}" FontSize="28" FontAttributes="Bold" HorizontalTextAlignment="Center" />
+            <Label Text="{x:Static text:Strings.Welcome_Subtitle}" Style="{StaticResource MutedText}" FontSize="15" HorizontalTextAlignment="Center" Margin="0,-8,0,6" />
+
+            <Border Style="{StaticResource CardBox}">
+                <views:ProfileEditor BindingContext="{Binding First}" Label="{x:Static text:Strings.Welcome_First_Label}" />
+            </Border>
+            <Border Style="{StaticResource CardBox}">
+                <views:ProfileEditor BindingContext="{Binding Second}" Label="{x:Static text:Strings.Welcome_Second_Label}" />
+            </Border>
+
+            <VerticalStackLayout Spacing="3" Margin="0,8,0,0">
+                <Label Text="{x:Static text:Strings.Welcome_Categories_Title}" Style="{StaticResource SectionTitle}" />
+                <Label Text="{x:Static text:Strings.Welcome_Categories_Hint}" Style="{StaticResource MutedText}" />
+            </VerticalStackLayout>
+
+            <FlexLayout BindableLayout.ItemsSource="{Binding OptionalCategories}" Wrap="Wrap" Direction="Row">
+                <BindableLayout.ItemTemplate>
+                    <DataTemplate x:DataType="vm:OptionalCategoryViewModel">
+                        <Grid Margin="0,0,8,8">
+                            <Grid.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding ToggleCommand}" />
+                            </Grid.GestureRecognizers>
+                            <Border Style="{StaticResource ChipBox}" BackgroundColor="{DynamicResource Card}" Padding="12,9">
+                                <HorizontalStackLayout Spacing="8">
+                                    <c:Glyph WidthRequest="20" HeightRequest="20" Kind="{Binding Icon}" Stroke="{Binding Color, Converter={StaticResource Hex}}" />
+                                    <Label Text="{Binding Name}" FontSize="14" VerticalOptions="Center" />
+                                </HorizontalStackLayout>
+                            </Border>
+                            <Border IsVisible="{Binding IsSelected}" Padding="12,9" StrokeThickness="2" StrokeShape="RoundRectangle 18"
+                                    Stroke="{Binding Color, Converter={StaticResource HexBrush}}" BackgroundColor="{Binding ColorLight, Converter={StaticResource Hex}}">
+                                <HorizontalStackLayout Spacing="8">
+                                    <c:Glyph WidthRequest="20" HeightRequest="20" Kind="{Binding Icon}" Stroke="#1E2430" />
+                                    <Label Text="{Binding Name}" FontSize="14" FontAttributes="Bold" TextColor="#1E2430" VerticalOptions="Center" />
+                                </HorizontalStackLayout>
+                            </Border>
+                        </Grid>
+                    </DataTemplate>
+                </BindableLayout.ItemTemplate>
+            </FlexLayout>
+
+            <Label Text="{Binding Error}" TextColor="{StaticResource Danger}" FontSize="14" HorizontalTextAlignment="Center"
+                   IsVisible="{Binding Error, Converter={StaticResource Exists}}" />
+            <Button Style="{StaticResource PrimaryButton}" Text="{x:Static text:Strings.Welcome_Start}" Command="{Binding StartCommand}" />
+            <Button Style="{StaticResource SoftButton}" BackgroundColor="{DynamicResource Card}" Text="{x:Static text:Strings.Sharing_Join}"
+                    Command="{Binding Sharing.OpenJoinCommand}" IsVisible="{Binding Sharing.IsAvailable}" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentView>

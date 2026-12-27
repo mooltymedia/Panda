@@ -73,6 +73,9 @@ public partial class HomeViewModel : ObservableObject, IDisposable
     public partial string Hint { get; set; } = string.Empty;
 
     [ObservableProperty]
+    public partial string TouchHint { get; set; } = string.Empty;
+
+    [ObservableProperty]
     public partial double LeftShare { get; set; } = 0.5;
 
     [ObservableProperty]
@@ -249,6 +252,7 @@ public partial class HomeViewModel : ObservableObject, IDisposable
 
         var active = ActivePlayer;
         Hint = active is null ? string.Empty : TextFormat.Fill(Strings.Home_Hint_Format, active.Name);
+        TouchHint = active is null ? string.Empty : TextFormat.Fill(Strings.Home_Hint_Touch_Format, active.Name);
     }
 
     private async Task PrepareCelebrationAsync(Week week, CancellationToken cancellationToken)

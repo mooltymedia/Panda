@@ -93,6 +93,9 @@
   <data name="Home_Hint_Format" xml:space="preserve">
     <value>Um clique = uma marca para {0}</value>
   </data>
+  <data name="Home_Hint_Touch_Format" xml:space="preserve">
+    <value>Um toque = uma marca para {0}. Toque longo = com um comentário.</value>
+  </data>
   <data name="Home_NoCategory" xml:space="preserve">
     <value>Todas as categorias estão ocultas. Vá em Lar para mostrar alguma.</value>
   </data>

@@ -45,6 +45,55 @@ public sealed class PandaSettingsTests
     }
 
     [Fact]
+    public void Load_ReadsBackWhatWasSaved()
+    {
+        using var database = new TemporaryDatabase();
+        var filePath = Path.Combine(database.Directory, PandaSettingsFile.FileName);
+        var saved = new PandaSettings
+        {
+            Language = "de",
+            Theme = AppThemes.Dark,
+            Sounds = false,
+            Animations = false,
+            ActiveMemberId = "abc",
+            CelebratedWeek = "2026-12-21",
+        };
+
+        new PandaSettingsStore(saved, filePath).Save();
+        var loaded = PandaSettingsFile.Load(filePath);
+
+        Assert.Equal("de", loaded.Language);
+        Assert.Equal(AppThemes.Dark, loaded.Theme);
+        Assert.False(loaded.Sounds);
+        Assert.False(loaded.Animations);
+        Assert.Equal("abc", loaded.ActiveMemberId);
+        Assert.Equal("2026-12-21", loaded.CelebratedWeek);
+    }
+
+    [Theory]
+    [InlineData(null)]
+    [InlineData("")]
+    [InlineData("pas du json")]
+    [InlineData("[1, 2]")]
+    [InlineData("""{ "Panda": { "Sounds": "oui", "Language": 3 } }""")]
+    public void Load_WithoutAUsableFile_GivesTheDefaults(string? content)
+    {
+        using var database = new TemporaryDatabase();
+        var filePath = Path.Combine(database.Directory, PandaSettingsFile.FileName);
+        if (content is not null)
+        {
+            File.WriteAllText(filePath, content);
+        }
+
+        var loaded = PandaSettingsFile.Load(filePath);
+
+        Assert.Equal(string.Empty, loaded.Language);
+        Assert.Equal(AppThemes.Light, loaded.Theme);
+        Assert.True(loaded.Sounds);
+        Assert.True(loaded.Animations);
+    }
+
+    [Fact]
     public void Paths_PutTheDataNextToTheApplicationUnlessAnotherDirectoryIsGiven()
     {
         using var database = new TemporaryDatabase();

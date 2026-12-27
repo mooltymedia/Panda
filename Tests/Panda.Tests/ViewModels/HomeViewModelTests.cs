@@ -106,6 +106,7 @@ public sealed class HomeViewModelTests
         Assert.Equal(0, app.Home.Left.Points);
         Assert.Equal(app.Tom.Id, app.Store.Settings.ActiveMemberId);
         Assert.Contains("Tom", app.Home.Hint, StringComparison.Ordinal);
+        Assert.Contains("Tom", app.Home.TouchHint, StringComparison.Ordinal);
     }
 
     [Fact]
