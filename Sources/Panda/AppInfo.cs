@@ -13,7 +13,7 @@ public static class AppInfo
 
     public static string Version { get; } = ReadVersion();
 
-    public static string Title { get; } = Name;
+    public static string Title { get; } = $"{Name} {Version}";
 
     private static string ReadVersion()
     {
