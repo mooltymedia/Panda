@@ -38,22 +38,6 @@ jobs:
           sudo xcode-select -s "/Applications/Xcode_$version.app"
           xcodebuild -version
 
-      - name: Build for a real iPhone
-        env:
-          PandaSyncServer: ${{ secrets.PANDA_SYNC_SERVER }}
-        run: |
-          dotnet build Sources/Panda.Mobile -f net11.0-ios -c Release -p:RuntimeIdentifier=ios-arm64 -p:EnableCodeSigning=false
-          mkdir -p "$RUNNER_TEMP/ipa/Payload"
-          cp -R "$OUTPUT/ios-arm64/Panda.Mobile.app" "$RUNNER_TEMP/ipa/Payload/"
-          (cd "$RUNNER_TEMP/ipa" && zip -qry "$RUNNER_TEMP/Panda.ipa" Payload)
-          ls -lh "$RUNNER_TEMP/Panda.ipa"
-
-      - uses: actions/upload-artifact@v7
-        with:
-          name: panda-ipa
-          path: ${{ runner.temp }}/Panda.ipa
-          retention-days: 14
-
       - name: Build for the simulator
         env:
           PandaSyncServer: https://panda.example.org

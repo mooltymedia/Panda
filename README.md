@@ -96,7 +96,7 @@ Un téléphone n'a pas de `config.json` à modifier : l'adresse du serveur du fo
 
 Sur Android, les données (base, réglages) sont rangées dans le dossier privé de l'application et suivent la sauvegarde automatique du compte du téléphone. La version d'essai Windows les range dans un dossier `data` à côté de l'exécutable et accepte trois variables d'environnement : `Panda__DataDirectory`, `Panda__Demo=true` et `Panda__SyncServer`.
 
-La tâche GitHub `.github/workflows/mobile-ios.yml`, lancée à la main, compile la version iPhone sur un Mac, parcourt les écrans dans un iPhone simulé (`Tests/Mobile/ios.yaml`) et fabrique `Panda.ipa`, non signé : il faut le signer avec un compte Apple avant de l'installer. L'adresse du serveur de partage vient du secret `PANDA_SYNC_SERVER` du dépôt ; sans lui, le partage est masqué.
+La tâche GitHub `.github/workflows/mobile-ios.yml`, lancée à la main, compile la version iPhone sur un Mac et parcourt les écrans dans un iPhone simulé (`Tests/Mobile/ios.yaml`). La tâche `mobile-testflight.yml` la signe et l'envoie à TestFlight ([étapes](Magasins/App%20Store.md)).
 
 ## Le foyer partagé
 
