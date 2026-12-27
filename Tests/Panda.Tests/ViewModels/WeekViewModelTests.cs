@@ -100,10 +100,11 @@ public sealed class WeekViewModelTests
     }
 
     [Fact]
-    public async Task RefreshAsync_ShowsTheCommentOfATick()
+    public async Task RefreshAsync_ShowsTheCommentOfAnOldTick()
     {
         using var app = await TestApp.CreateAsync();
-        await app.Household.Ticks.AddAsync(app.Lea.Id, Mopping, "Toute la maison", TestContext.Current.CancellationToken);
+        await app.Household.Ticks.AddAsync(app.Lea.Id, Mopping, TestContext.Current.CancellationToken);
+        await app.Household.Database.ExecuteAsync("UPDATE ticks SET comment = 'Toute la maison';");
 
         await app.Week.RefreshAsync(TestContext.Current.CancellationToken);
 

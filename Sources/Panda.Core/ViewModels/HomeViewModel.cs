@@ -64,6 +64,9 @@ public partial class HomeViewModel : ObservableObject, IDisposable
     public partial CategoryTileViewModel? SelectedCategory { get; set; }
 
     [ObservableProperty]
+    public partial bool CanSwitchPlayer { get; set; } = true;
+
+    [ObservableProperty]
     public partial string Dates { get; set; } = string.Empty;
 
     [ObservableProperty]
@@ -109,9 +112,10 @@ public partial class HomeViewModel : ObservableObject, IDisposable
         var week = Week.Of(Today());
         Dates = TextFormat.WeekRange(week);
 
-        var members = _session.Members;
-        Left = members.Count > 0 ? new PlayerViewModel(members[0]) : null;
-        Right = members.Count > 1 ? new PlayerViewModel(members[1]) : null;
+        var players = _session.Players;
+        Left = players.Count > 0 ? new PlayerViewModel(players[0]) : null;
+        Right = players.Count > 1 ? new PlayerViewModel(players[1]) : null;
+        CanSwitchPlayer = !_session.IsShared;
 
         var categories = await _chores.GetCategoriesAsync(_session.Language, cancellationToken: cancellationToken);
         Categories.Clear();
@@ -126,7 +130,14 @@ public partial class HomeViewModel : ObservableObject, IDisposable
         await PrepareCelebrationAsync(week, cancellationToken);
     }
 
-    public async Task TickWithCommentAsync(ChoreViewModel? chore, string? comment, CancellationToken cancellationToken = default)
+    public void Dispose()
+    {
+        CancelToastTimer();
+        GC.SuppressFinalize(this);
+    }
+
+    [RelayCommand]
+    private async Task TickAsync(ChoreViewModel? chore)
     {
         var active = ActivePlayer;
         if (chore is null || active is null)
@@ -135,25 +146,16 @@ public partial class HomeViewModel : ObservableObject, IDisposable
         }
 
         var leaderBefore = Players.FirstOrDefault(player => player.IsLeader)?.MemberId;
-        var tick = await _ticks.AddAsync(active.MemberId, chore.Id, comment, cancellationToken);
+        var tick = await _ticks.AddAsync(active.MemberId, chore.Id);
         _lastTickId = tick.Id;
 
-        var leaderAfter = await UpdateScoresAsync(cancellationToken);
+        var leaderAfter = await UpdateScoresAsync(CancellationToken.None);
         var leadChanged = leaderAfter == active.MemberId && leaderAfter != leaderBefore;
 
         ShowToast(chore.Name, TextFormat.Fill(Strings.Home_Toast_Format, tick.Points, active.Name));
         _sounds.Play(leadChanged ? SoundEffect.Lead : tick.Points >= BigTickPoints ? SoundEffect.BigTick : SoundEffect.Tick);
         Ticked?.Invoke(this, new TickedEventArgs(active.MemberId, chore.Id, tick.Points, leadChanged));
     }
-
-    public void Dispose()
-    {
-        CancelToastTimer();
-        GC.SuppressFinalize(this);
-    }
-
-    [RelayCommand]
-    private Task TickAsync(ChoreViewModel? chore) => TickWithCommentAsync(chore, null);
 
     [RelayCommand]
     private async Task UndoAsync()
@@ -185,7 +187,7 @@ public partial class HomeViewModel : ObservableObject, IDisposable
     [RelayCommand]
     private void SelectPlayer(PlayerViewModel? player)
     {
-        if (player is null)
+        if (player is null || _session.IsShared)
         {
             return;
         }

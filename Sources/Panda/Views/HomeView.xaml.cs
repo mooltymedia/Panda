@@ -1,11 +1,9 @@
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Animation;
 using Panda.Converters;
 using Panda.Core.Localization;
-using Panda.Core.Ticks;
 using Panda.Core.ViewModels;
 using Panda.Services;
 
@@ -20,13 +18,11 @@ public partial class HomeView : UserControl
     private const int BaseLeaves = 7;
 
     private HomeViewModel? _viewModel;
-    private ChoreViewModel? _commentChore;
     private Point? _origin;
 
     public HomeView()
     {
         InitializeComponent();
-        CommentBox.MaxLength = TickService.MaxCommentLength;
         DataContextChanged += OnDataContextChanged;
     }
 
@@ -60,66 +56,6 @@ public partial class HomeView : UserControl
         RememberOrigin(button);
         Pop(button);
         await _viewModel.TickCommand.ExecuteAsync(chore);
-    }
-
-    private void OnChoreRightClick(object sender, MouseButtonEventArgs e)
-    {
-        if (sender is not Button { DataContext: ChoreViewModel chore } button)
-        {
-            return;
-        }
-
-        RememberOrigin(button);
-        _commentChore = chore;
-        CommentChore.Text = $"{chore.Name}  ·  {chore.PointsText}";
-        CommentBox.Text = string.Empty;
-        CommentPanel.Visibility = Visibility.Visible;
-        CommentBox.Focus();
-        e.Handled = true;
-    }
-
-    private async void OnCommentConfirm(object sender, RoutedEventArgs e) => await ConfirmCommentAsync();
-
-    private void OnCommentCancel(object sender, RoutedEventArgs e) => CloseComment();
-
-    private void OnCommentBackgroundClick(object sender, MouseButtonEventArgs e)
-    {
-        if (ReferenceEquals(e.OriginalSource, CommentPanel))
-        {
-            CloseComment();
-        }
-    }
-
-    private async void OnCommentKeyDown(object sender, KeyEventArgs e)
-    {
-        if (e.Key == Key.Enter)
-        {
-            e.Handled = true;
-            await ConfirmCommentAsync();
-        }
-        else if (e.Key == Key.Escape)
-        {
-            e.Handled = true;
-            CloseComment();
-        }
-    }
-
-    private async Task ConfirmCommentAsync()
-    {
-        var chore = _commentChore;
-        var comment = CommentBox.Text.Trim();
-        CloseComment();
-
-        if (chore is not null && _viewModel is not null)
-        {
-            await _viewModel.TickWithCommentAsync(chore, comment.Length == 0 ? null : comment);
-        }
-    }
-
-    private void CloseComment()
-    {
-        _commentChore = null;
-        CommentPanel.Visibility = Visibility.Collapsed;
     }
 
     private void RememberOrigin(Button button) =>

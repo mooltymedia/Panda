@@ -1,0 +1,60 @@
+# Fiche des magasins, en anglais
+
+## Nom (30 caractères)
+
+Panda Chores for Two
+
+## Sous-titre, Apple (30 caractères)
+
+Share housework, earn points
+
+## Description courte, Google (80 caractères)
+
+Housework for two, with points: tick your chores and see who wins the week.
+
+## Texte promotionnel, Apple (170 caractères)
+
+Dishes, laundry, groceries: tick what you've done, earn points and find out who wins the week. Free, with no account and no ads.
+
+## Mots-clés, Apple (100 octets)
+
+couple,household,cleaning,home,tasks,partner,tracker,game,laundry,dishes,routine,ranking
+
+## Description (4 000 caractères)
+
+Who does more around the house? With Panda, housework becomes a game for two.
+
+Every chore earns points. Done the dishes, vacuumed or taken out the trash? One tap and it's ticked. The points add up, and every week has its winner.
+
+READY RIGHT AWAY
+65 chores sorted into categories are already there: home, kitchen, laundry, bathroom, groceries, living room. Add outdoors, children, pets, paperwork and sport if you need them.
+
+ONE TAP, IT'S DONE
+Pick a category, tap the chore, done. Made a mistake? Undo it right away, or delete the tick later.
+
+EVERY WEEK HAS ITS WINNER
+This week's duel is always in sight. On Monday, a crowned panda announces who won, and everything starts again from zero.
+
+CHARTS THAT SPEAK FOR THEMSELVES
+Points per week, running total, who does what by category: all you need to even things out with a smile.
+
+MAKE IT YOURS
+Change the points, hide what doesn't concern you, add your own chores and choose your panda's color.
+
+TWO DEVICES, ONE HOUSEHOLD
+Invite your partner with a QR code or an 8-character code. Your ticks show up on both sides, even between an iPhone, an Android phone and a PC. Without a connection, Panda keeps working and catches up when you're back online. Sharing a single device? That works too.
+
+YOUR DATA STAYS YOURS
+No account, no ads, no purchases. Sharing is end-to-end encrypted: the server can't read your names or your chores, and you can erase everything on it from the app.
+
+In English, French, Spanish, Portuguese, German and Italian.
+
+## Microsoft Store
+
+Même description, avec "tap" remplacé par "click".
+
+Mots-clés (7 au plus) : chores, couple, household, cleaning, home, points, housework
+
+## Nouveautés de la version 1.0.0
+
+First version of Panda.

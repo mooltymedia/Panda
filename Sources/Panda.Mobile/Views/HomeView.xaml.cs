@@ -28,10 +28,6 @@ public partial class HomeView : ContentView
         Summary.SizeChanged += OnLayoutChanged;
     }
 
-    public event EventHandler<ChoreViewModel>? CommentRequested;
-
-    public bool IsCommenting { get; set; }
-
     public bool ShowCategories()
     {
         if (!_isShowingChores)
@@ -183,7 +179,7 @@ public partial class HomeView : ContentView
 
     private async void OnChoreTapped(object? sender, TappedEventArgs e)
     {
-        if (IsCommenting || _viewModel is null || sender is not View { BindingContext: ChoreViewModel chore } row)
+        if (_viewModel is null || sender is not View { BindingContext: ChoreViewModel chore } row)
         {
             return;
         }
@@ -191,21 +187,6 @@ public partial class HomeView : ContentView
         _origin = e.GetPosition(Leaves);
         _ = Motion.PopAsync(row);
         await _viewModel.TickCommand.ExecuteAsync(chore);
-    }
-
-    private void OnChoreSecondaryTapped(object? sender, TappedEventArgs e) => AskComment(sender, e.GetPosition(Leaves));
-
-    private void OnChoreLongPressed(object? sender, LongPressedEventArgs e) => AskComment(sender, e.GetPosition(Leaves));
-
-    private void AskComment(object? sender, Point? origin)
-    {
-        if (IsCommenting || sender is not BindableObject { BindingContext: ChoreViewModel chore })
-        {
-            return;
-        }
-
-        _origin = origin;
-        CommentRequested?.Invoke(this, chore);
     }
 
     private void OnTicked(object? sender, TickedEventArgs e)

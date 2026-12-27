@@ -34,6 +34,12 @@ public sealed class HttpSyncServer(HttpClient client) : ISyncServer
         EnsureSuccess(response);
     }
 
+    public async Task DeleteHouseholdAsync(string householdId, string accessToken, CancellationToken cancellationToken = default)
+    {
+        using var response = await SendAsync(HttpMethod.Delete, $"v1/households/{householdId}", accessToken, cancellationToken);
+        EnsureSuccess(response);
+    }
+
     public async Task PushAsync(string householdId, string accessToken, string deviceId, IReadOnlyList<byte[]> payloads, CancellationToken cancellationToken = default)
     {
         ArgumentNullException.ThrowIfNull(payloads);

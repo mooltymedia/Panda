@@ -21,3 +21,16 @@ Le script vérifie que les fichiers vont ensemble, puis les envoie au dépôt en
 1. Lancer la tâche "Panda TestFlight" sur la branche `main`. Son numéro devient le numéro de build.
 2. Attendre le mail d'Apple. La question sur le chiffrement n'est plus posée : la réponse est dans `Info.plist` (`ITSAppUsesNonExemptEncryption` à `false`), car Panda n'utilise que le chiffrement fourni par iOS. À revoir si l'application embarque un jour son propre chiffrement.
 3. Ajouter la version à un groupe de test interne, puis l'installer avec l'application TestFlight de l'iPhone.
+
+## Fiche
+
+| Champ | Réponse |
+|---|---|
+| Nom | Panda Ménage à deux ; en anglais, Panda Chores for Two (à vérifier) |
+| Textes | [français](Fiche%20-%20français.md), [anglais](Fiche%20-%20anglais.md) |
+| Catégorie | Style de vie |
+| Confidentialité | `https://panda.mooltymedia.com/confidentialite` et `https://panda.mooltymedia.com/en/privacy` |
+| Captures | `Images/iphone-*` (1206 x 2622), à créer |
+| Données collectées | À décider : les données du foyer sont illisibles pour MooltyMedia, mais Apple ne parle pas du chiffrement de bout en bout. Réponse prudente : "Contenu utilisateur" et "Identifiants", pour le fonctionnement de l'application, sans suivi |
+
+Note pour l'équipe de validation : l'application marche en entier sur un seul appareil, sans compte. Le partage se teste avec deux appareils, écran Foyer.

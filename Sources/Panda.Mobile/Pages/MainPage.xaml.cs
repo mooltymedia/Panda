@@ -1,6 +1,5 @@
 using System.ComponentModel;
 using Panda.Core.Localization;
-using Panda.Core.Ticks;
 using Panda.Core.ViewModels;
 using Panda.Mobile.Controls;
 using Panda.Mobile.Services;
@@ -17,7 +16,6 @@ public partial class MainPage : ContentPage
     private readonly MainViewModel _main;
     private readonly IQrScanner? _scanner;
     private readonly Dictionary<AppScreen, ScrollView> _scrolls = [];
-    private ChoreViewModel? _commentChore;
 
     public MainPage(MainViewModel main, IQrScanner? scanner)
     {
@@ -33,13 +31,11 @@ public partial class MainPage : ContentPage
             JoinIntro.Text = Strings.Join_Intro_Scan;
         }
 
-        CommentBox.MaxLength = TickService.MaxCommentLength;
         JoinBox.Keyboard = Keyboard.Create(KeyboardFlags.CapitalizeCharacter);
         BuildLanguages();
 
         main.PropertyChanged += OnMainChanged;
         main.Home.PropertyChanged += OnHomeChanged;
-        HomeScreen.CommentRequested += OnCommentRequested;
         Track(AppScreen.Home, HomeScreen);
         Track(AppScreen.Week, WeekScreen);
         Track(AppScreen.Ranking, RankingScreen);
@@ -52,7 +48,6 @@ public partial class MainPage : ContentPage
     {
         _main.PropertyChanged -= OnMainChanged;
         _main.Home.PropertyChanged -= OnHomeChanged;
-        HomeScreen.CommentRequested -= OnCommentRequested;
         HomeScreen.Detach();
 
         foreach (var scroll in _scrolls.Values)
@@ -63,11 +58,7 @@ public partial class MainPage : ContentPage
 
     protected override bool OnBackButtonPressed()
     {
-        if (CommentSheet.IsOpen)
-        {
-            CloseComment();
-        }
-        else if (_main.Home.IsCelebrationVisible)
+        if (_main.Home.IsCelebrationVisible)
         {
             _main.Home.DismissCelebrationCommand.Execute(null);
         }
@@ -270,39 +261,5 @@ public partial class MainPage : ContentPage
             ScanButton.Text = Strings.Join_Scan;
             ScanButton.IsEnabled = true;
         }
-    }
-
-    private void OnCommentRequested(object? sender, ChoreViewModel chore)
-    {
-        _commentChore = chore;
-        HomeScreen.IsCommenting = true;
-        CommentChore.Text = $"{chore.Name}  ·  {chore.PointsText}";
-        CommentBox.Text = string.Empty;
-        CommentSheet.IsOpen = true;
-        Dispatcher.DispatchDelayed(TimeSpan.FromMilliseconds(260), () => CommentBox.Focus());
-    }
-
-    private async void OnCommentConfirmed(object? sender, EventArgs e)
-    {
-        var chore = _commentChore;
-        var comment = CommentBox.Text?.Trim() ?? string.Empty;
-        CloseComment();
-
-        if (chore is not null)
-        {
-            await _main.Home.TickWithCommentAsync(chore, comment.Length == 0 ? null : comment);
-        }
-    }
-
-    private void OnCommentCancelled(object? sender, EventArgs e) => CloseComment();
-
-    private void OnCommentDismissed(object? sender, EventArgs e) => CloseComment();
-
-    private void CloseComment()
-    {
-        _commentChore = null;
-        CommentBox.Unfocus();
-        CommentSheet.IsOpen = false;
-        Dispatcher.DispatchDelayed(TimeSpan.FromMilliseconds(350), () => HomeScreen.IsCommenting = false);
     }
 }

@@ -11,14 +11,13 @@ public sealed class TickServiceTests
         using var household = await TestHousehold.CreateAsync();
         var lea = await household.Members.AddAsync("Léa", cancellationToken: TestContext.Current.CancellationToken);
 
-        var tick = await household.Ticks.AddAsync(lea.Id, "kitchen.dishwasher", "  avec les casseroles ", TestContext.Current.CancellationToken);
+        var tick = await household.Ticks.AddAsync(lea.Id, "kitchen.dishwasher", TestContext.Current.CancellationToken);
 
         Assert.Equal(lea.Id, tick.MemberId);
         Assert.Equal("kitchen.dishwasher", tick.ChoreId);
         Assert.Equal(4, tick.Points);
         Assert.Equal(new DateOnly(2026, 12, 23), tick.DoneOn);
         Assert.Equal(new DateTimeOffset(2026, 12, 23, 10, 0, 0, TimeSpan.Zero), tick.DoneAt);
-        Assert.Equal("avec les casseroles", tick.Comment);
     }
 
     [Fact]
@@ -61,16 +60,6 @@ public sealed class TickServiceTests
             () => household.Ticks.AddAsync("nobody", "kitchen.dishes", cancellationToken: TestContext.Current.CancellationToken));
         await Assert.ThrowsAsync<InvalidOperationException>(
             () => household.Ticks.AddAsync(lea.Id, "kitchen.unknown", cancellationToken: TestContext.Current.CancellationToken));
-    }
-
-    [Fact]
-    public async Task AddAsync_WithATooLongComment_Refuses()
-    {
-        using var household = await TestHousehold.CreateAsync();
-        var lea = await household.Members.AddAsync("Léa", cancellationToken: TestContext.Current.CancellationToken);
-
-        await Assert.ThrowsAsync<ArgumentException>(
-            () => household.Ticks.AddAsync(lea.Id, "kitchen.dishes", new string('a', 101), TestContext.Current.CancellationToken));
     }
 
     [Fact]

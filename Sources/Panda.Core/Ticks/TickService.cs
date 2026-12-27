@@ -7,7 +7,7 @@ namespace Panda.Core.Ticks;
 
 public interface ITickService
 {
-    Task<Tick> AddAsync(string memberId, string choreId, string? comment = null, CancellationToken cancellationToken = default);
+    Task<Tick> AddAsync(string memberId, string choreId, CancellationToken cancellationToken = default);
 
     Task<bool> RemoveAsync(string tickId, CancellationToken cancellationToken = default);
 
@@ -19,18 +19,10 @@ public sealed class TickService(
     ChoreCatalog catalog,
     TimeProvider timeProvider) : ITickService
 {
-    public const int MaxCommentLength = 100;
-
-    public async Task<Tick> AddAsync(string memberId, string choreId, string? comment = null, CancellationToken cancellationToken = default)
+    public async Task<Tick> AddAsync(string memberId, string choreId, CancellationToken cancellationToken = default)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(memberId);
         ArgumentException.ThrowIfNullOrWhiteSpace(choreId);
-
-        var cleanComment = string.IsNullOrWhiteSpace(comment) ? null : comment.Trim();
-        if (cleanComment?.Length > MaxCommentLength)
-        {
-            throw new ArgumentException($"A comment cannot exceed {MaxCommentLength} characters.", nameof(comment));
-        }
 
         var now = timeProvider.GetLocalNow();
 
@@ -59,15 +51,14 @@ public sealed class TickService(
             Points = points,
             DoneOn = DateOnly.FromDateTime(now.DateTime),
             DoneAt = now.ToUniversalTime(),
-            Comment = cleanComment,
         };
 
         await connection.ExecuteAsync(new CommandDefinition(
             """
-            INSERT INTO ticks (id, member_id, chore_id, points, done_on, done_at, comment, created_at, updated_at)
-            VALUES (@Id, @MemberId, @ChoreId, @Points, @DoneOn, @DoneAt, @Comment, @DoneAt, @DoneAt);
+            INSERT INTO ticks (id, member_id, chore_id, points, done_on, done_at, created_at, updated_at)
+            VALUES (@Id, @MemberId, @ChoreId, @Points, @DoneOn, @DoneAt, @DoneAt, @DoneAt);
             """,
-            new { tick.Id, tick.MemberId, tick.ChoreId, tick.Points, DoneOn = SqlDates.ToSql(tick.DoneOn), tick.DoneAt, tick.Comment },
+            new { tick.Id, tick.MemberId, tick.ChoreId, tick.Points, DoneOn = SqlDates.ToSql(tick.DoneOn), tick.DoneAt },
             cancellationToken: cancellationToken));
 
         return tick;

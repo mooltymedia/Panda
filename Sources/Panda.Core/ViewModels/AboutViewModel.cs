@@ -1,6 +1,7 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Panda.Core.Configuration;
+using Panda.Core.Localization;
 
 namespace Panda.Core.ViewModels;
 
@@ -17,6 +18,9 @@ public partial class AboutViewModel(AppDetails details, PandaPaths paths, IShell
     public string Runtime { get; } = details.Runtime;
 
     public string DataDirectory { get; } = paths.DataDirectory;
+
+    [RelayCommand]
+    private void OpenPrivacy() => launcher.Open(Strings.About_Privacy_Url);
 
     [RelayCommand]
     private void OpenDataDirectory()

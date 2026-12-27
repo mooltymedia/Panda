@@ -381,6 +381,51 @@ public sealed class SyncServiceTests
     }
 
     [Fact]
+    public async Task Erase_ClosesTheHouseholdForEveryoneAndKeepsLocalData()
+    {
+        await using var server = await LocalServer.StartAsync();
+        using var lea = await SyncedDevice.CreateAsync(server.CreateClient());
+        using var tom = await SyncedDevice.CreateAsync(server.CreateClient());
+        var cancellationToken = TestContext.Current.CancellationToken;
+        var first = await lea.Household.Members.AddAsync("Léa", MemberColors.Bamboo, cancellationToken);
+        await lea.Household.TickOnAsync(first, await FirstChoreAsync(lea), TestHousehold.Monday);
+        await LinkAsync(lea, tom);
+        await tom.SyncAsync();
+
+        await lea.Service.EraseAsync(cancellationToken);
+
+        Assert.False(lea.Service.IsLinked);
+        Assert.Equal(1, await lea.LiveTicksAsync());
+        var refusal = await Assert.ThrowsAsync<SyncServerException>(() => tom.Service.PullAsync(0, cancellationToken));
+        Assert.Equal(SyncFailure.Refused, refusal.Failure);
+
+        Assert.False(await tom.Service.RepairAsync(cancellationToken));
+        Assert.False(tom.Service.IsLinked);
+        Assert.Equal(1, await tom.LiveTicksAsync());
+
+        await LinkAsync(tom, lea);
+        Assert.Equal(1, await lea.LiveTicksAsync());
+    }
+
+    [Fact]
+    public async Task Erase_ByBothDevices_Works()
+    {
+        await using var server = await LocalServer.StartAsync();
+        using var lea = await SyncedDevice.CreateAsync(server.CreateClient());
+        using var tom = await SyncedDevice.CreateAsync(server.CreateClient());
+        var cancellationToken = TestContext.Current.CancellationToken;
+        await lea.Household.Members.AddAsync("Léa", MemberColors.Bamboo, cancellationToken);
+        await LinkAsync(lea, tom);
+
+        await lea.Service.EraseAsync(cancellationToken);
+        await tom.Service.EraseAsync(cancellationToken);
+        await tom.Service.EraseAsync(cancellationToken);
+
+        Assert.False(lea.Service.IsLinked);
+        Assert.False(tom.Service.IsLinked);
+    }
+
+    [Fact]
     public async Task Join_AfterLeaving_BringsBackWhatThisDeviceHadShared()
     {
         await using var server = await LocalServer.StartAsync();

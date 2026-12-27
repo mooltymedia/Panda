@@ -19,17 +19,17 @@ internal sealed class TestApp : IDisposable
         Household = household;
         Store = new RecordingSettingsStore();
         Sounds = new RecordingSoundPlayer();
-        Session = new HouseholdSession(household.Members, Store);
         Preferences = new AppPreferences(Store);
-        Home = new HomeViewModel(Session, household.Chores, household.Ticks, household.Stats, Store, Sounds, household.Clock);
-        Week = new WeekViewModel(Session, household.Chores, household.Ticks, household.Stats, household.Clock);
-        Ranking = new RankingViewModel(Session, household.Chores, household.Stats, household.Clock);
         Sync = new SyncService(
             new SyncStore(household.Database.ConnectionFactory, household.Clock),
             server,
             new CatalogSynchronizer(household.Database.ConnectionFactory, ChoreCatalog.Embedded, household.Clock),
             new DatabaseBackup(household.Database.ConnectionFactory, household.Database.BackupsDirectory, household.Clock),
             household.Clock);
+        Session = new HouseholdSession(household.Members, Store, Sync);
+        Home = new HomeViewModel(Session, household.Chores, household.Ticks, household.Stats, Store, Sounds, household.Clock);
+        Week = new WeekViewModel(Session, household.Chores, household.Ticks, household.Stats, household.Clock);
+        Ranking = new RankingViewModel(Session, household.Chores, household.Stats, household.Clock);
         Sharing = new SharingViewModel(Sync, Session, household.Clock);
         Settings = new HouseholdViewModel(Session, household.Members, household.Chores, Sharing);
         Welcome = new WelcomeViewModel(Session, household.Members, household.Chores, Sharing);

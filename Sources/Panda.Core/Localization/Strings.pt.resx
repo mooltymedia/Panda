@@ -33,6 +33,12 @@
   <data name="About_OpenFolder" xml:space="preserve">
     <value>Abrir a pasta</value>
   </data>
+  <data name="About_Privacy" xml:space="preserve">
+    <value>Privacidade</value>
+  </data>
+  <data name="About_Privacy_Url" xml:space="preserve">
+    <value>https://panda.mooltymedia.com/en/privacy</value>
+  </data>
   <data name="About_Title" xml:space="preserve">
     <value>Sobre</value>
   </data>
@@ -81,20 +87,11 @@
   <data name="Format_Time" xml:space="preserve">
     <value>{0:HH:mm}</value>
   </data>
-  <data name="Home_Comment_Confirm" xml:space="preserve">
-    <value>Marcar</value>
-  </data>
-  <data name="Home_Comment_Tip" xml:space="preserve">
-    <value>Clique direito: marcar com um comentário</value>
-  </data>
-  <data name="Home_Comment_Title" xml:space="preserve">
-    <value>Adicionar um comentário</value>
-  </data>
   <data name="Home_Hint_Format" xml:space="preserve">
     <value>Um clique = uma marca para {0}</value>
   </data>
   <data name="Home_Hint_Touch_Format" xml:space="preserve">
-    <value>Um toque = uma marca para {0}. Toque longo = com um comentário.</value>
+    <value>Um toque = uma marca para {0}</value>
   </data>
   <data name="Home_Me" xml:space="preserve">
     <value>SOU EU</value>
@@ -302,6 +299,12 @@
   </data>
   <data name="Settings_Title" xml:space="preserve">
     <value>Configurações</value>
+  </data>
+  <data name="Sharing_Erase" xml:space="preserve">
+    <value>Parar e apagar do servidor</value>
+  </data>
+  <data name="Sharing_Erase_Hint" xml:space="preserve">
+    <value>O servidor guarda uma cópia criptografada da casa. Apagá-la encerra o compartilhamento em todos os dispositivos, e cada um mantém os seus dados.</value>
   </data>
   <data name="Sharing_Error_Failed" xml:space="preserve">
     <value>Não foi possível compartilhar. Tente de novo em instantes.</value>

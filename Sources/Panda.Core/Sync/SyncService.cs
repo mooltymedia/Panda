@@ -45,6 +45,7 @@ public sealed class SyncService : IDisposable
     private const int PushBatchSize = 200;
     private const int AnswerAttempts = 3;
     private const int AnswerWaitSeconds = 15;
+    private const int EraseAttempts = 3;
 
     private static readonly TimeSpan PushInterval = TimeSpan.FromSeconds(2);
     private static readonly TimeSpan IdleInterval = TimeSpan.FromSeconds(1);
@@ -268,6 +269,28 @@ public sealed class SyncService : IDisposable
         SetOffline(false);
     }
 
+    public async Task EraseAsync(CancellationToken cancellationToken = default)
+    {
+        var server = RequireServer();
+        var state = _state;
+        if (!state.IsLinked)
+        {
+            return;
+        }
+
+        await _pushGate.WaitAsync(cancellationToken);
+        try
+        {
+            await EraseHouseholdAsync(server, state, cancellationToken);
+        }
+        finally
+        {
+            _pushGate.Release();
+        }
+
+        await LeaveAsync(cancellationToken);
+    }
+
     public async Task<bool> PushAsync(CancellationToken cancellationToken = default)
     {
         var server = _server;
@@ -379,9 +402,10 @@ public sealed class SyncService : IDisposable
             return false;
         }
 
-        if (isMissing)
+        if (isMissing && !await RecreateHouseholdAsync(server, state, cancellationToken))
         {
-            await RecreateHouseholdAsync(server, state, cancellationToken);
+            await LeaveAsync(cancellationToken);
+            return false;
         }
 
         return true;
@@ -408,16 +432,63 @@ public sealed class SyncService : IDisposable
         return page.Payloads.Count == 0 ? null : SHA256.HashData(page.Payloads[0]);
     }
 
-    private static async Task RecreateHouseholdAsync(ISyncServer server, SyncState state, CancellationToken cancellationToken)
+    private static async Task<bool> RecreateHouseholdAsync(ISyncServer server, SyncState state, CancellationToken cancellationToken)
     {
         try
         {
             await server.CreateHouseholdAsync(state.HouseholdId!, SyncCrypto.AccessHash(Token(state)), cancellationToken);
+            return true;
         }
         catch (SyncServerException exception) when (exception.Failure == SyncFailure.Conflict)
         {
-            return;
+            return await HasAccessAsync(server, state, cancellationToken);
         }
+    }
+
+    private static async Task<bool> HasAccessAsync(ISyncServer server, SyncState state, CancellationToken cancellationToken)
+    {
+        try
+        {
+            await ReadProofAsync(server, state, cancellationToken);
+            return true;
+        }
+        catch (SyncServerException exception) when (exception.Failure == SyncFailure.Refused)
+        {
+            return false;
+        }
+    }
+
+    private static async Task EraseHouseholdAsync(ISyncServer server, SyncState state, CancellationToken cancellationToken)
+    {
+        var isTaken = false;
+
+        for (var attempt = 0; attempt < EraseAttempts; attempt++)
+        {
+            try
+            {
+                await server.DeleteHouseholdAsync(state.HouseholdId!, Token(state), cancellationToken);
+            }
+            catch (SyncServerException exception) when (exception.Failure == SyncFailure.Refused)
+            {
+                if (isTaken)
+                {
+                    return;
+                }
+            }
+
+            try
+            {
+                var closedAccess = SyncCrypto.AccessHash(SyncCrypto.AccessToken(SyncCrypto.NewKey()));
+                await server.CreateHouseholdAsync(state.HouseholdId!, closedAccess, cancellationToken);
+                return;
+            }
+            catch (SyncServerException exception) when (exception.Failure == SyncFailure.Conflict)
+            {
+                isTaken = true;
+            }
+        }
+
+        throw new SyncServerException(SyncFailure.Conflict, "The household could not be erased.");
     }
 
     private static string Token(SyncState state) => SyncCrypto.AccessToken(state.HouseholdKey);

@@ -1,0 +1,60 @@
+# Fiche des magasins, en français
+
+## Nom (30 caractères)
+
+Panda Ménage à deux
+
+## Sous-titre, Apple (30 caractères)
+
+Les tâches à deux, en points
+
+## Description courte, Google (80 caractères)
+
+Le ménage à deux, en points : cochez vos tâches, la semaine désigne son gagnant.
+
+## Texte promotionnel, Apple (170 caractères)
+
+Vaisselle, linge, courses : coche ce que tu as fait, gagne des points et découvre qui remporte la semaine. Gratuit, sans compte et sans publicité.
+
+## Mots-clés, Apple (100 octets)
+
+couple,corvée,maison,foyer,vaisselle,linge,partage,jeu,organisation,routine,défi,classement
+
+## Description (4 000 caractères)
+
+Qui en fait le plus à la maison ? Avec Panda, le ménage devient un jeu à deux.
+
+Chaque tâche rapporte des points. Tu as fait la vaisselle, passé l'aspirateur ou sorti les poubelles ? Un appui, c'est coché. Les points montent, et chaque semaine a son gagnant.
+
+PRÊT TOUT DE SUITE
+65 tâches rangées par catégories sont déjà là : maison, cuisine, linge, salle de bain, courses, salon. Extérieur, enfants, animaux, papiers et sport s'ajoutent si tu en as besoin.
+
+UN APPUI, C'EST COCHÉ
+Choisis une catégorie, touche la tâche, c'est fait. Une erreur ? Annule aussitôt, ou supprime la croix plus tard.
+
+CHAQUE SEMAINE A SON GAGNANT
+Le duel de la semaine est toujours sous vos yeux. Le lundi, un panda couronné annonce qui a gagné, et tout repart à zéro.
+
+DES COURBES QUI PARLENT
+Points par semaine, cumul, qui fait quoi par catégorie : de quoi rééquilibrer les choses dans la bonne humeur.
+
+À VOTRE FAÇON
+Change les points, masque ce qui ne vous concerne pas, ajoute vos propres tâches et choisis la couleur de ton panda.
+
+CHACUN SON APPAREIL, UN SEUL FOYER
+Invite ton ou ta partenaire avec un QR code ou un code de 8 caractères. Vos croix se retrouvent des deux côtés, même entre un iPhone, un Android et un PC. Sans connexion, Panda continue de marcher et se met à jour au retour du réseau. Un seul appareil pour deux ? Ça marche aussi.
+
+VOS DONNÉES RESTENT À VOUS
+Pas de compte, pas de publicité, pas d'achat. Le partage est chiffré de bout en bout : le serveur ne peut lire ni vos prénoms ni vos tâches, et vous pouvez tout y effacer depuis l'application.
+
+En français, anglais, espagnol, portugais, allemand et italien.
+
+## Microsoft Store
+
+Même description, avec "Un appui" remplacé par "Un clic", "touche la tâche" par "clique sur la tâche" et "UN APPUI, C'EST COCHÉ" par "UN CLIC, C'EST COCHÉ".
+
+Mots-clés (7 au plus) : ménage, couple, tâches, maison, foyer, points, corvées
+
+## Nouveautés de la version 1.0.0
+
+Première version de Panda.

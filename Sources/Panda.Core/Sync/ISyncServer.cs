@@ -41,6 +41,8 @@ public interface ISyncServer
 {
     Task CreateHouseholdAsync(string householdId, string accessHash, CancellationToken cancellationToken = default);
 
+    Task DeleteHouseholdAsync(string householdId, string accessToken, CancellationToken cancellationToken = default);
+
     Task PushAsync(string householdId, string accessToken, string deviceId, IReadOnlyList<byte[]> payloads, CancellationToken cancellationToken = default);
 
     Task<SyncPage> PullAsync(string householdId, string accessToken, string deviceId, long after, int waitSeconds, CancellationToken cancellationToken = default);

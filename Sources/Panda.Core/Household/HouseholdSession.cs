@@ -1,8 +1,9 @@
 using Panda.Core.Configuration;
+using Panda.Core.Sync;
 
 namespace Panda.Core.Household;
 
-public sealed class HouseholdSession(IMemberRepository members, IPandaSettingsStore store)
+public sealed class HouseholdSession(IMemberRepository members, IPandaSettingsStore store, SyncService sync)
 {
     public IReadOnlyList<Member> Members { get; private set; } = [];
 
@@ -11,6 +12,10 @@ public sealed class HouseholdSession(IMemberRepository members, IPandaSettingsSt
     public string Language => store.Settings.Language;
 
     public Member? ActiveMember => Members.FirstOrDefault(member => member.Id == ActiveMemberId);
+
+    public bool IsShared => sync.IsLinked;
+
+    public IReadOnlyList<Member> Players => IsShared ? [.. Members.OrderByDescending(member => member.Id == ActiveMemberId)] : Members;
 
     public async Task ReloadAsync(CancellationToken cancellationToken = default)
     {

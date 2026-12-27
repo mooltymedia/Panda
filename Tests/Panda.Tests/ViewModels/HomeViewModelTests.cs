@@ -2,6 +2,7 @@ using Panda.Core.Localization;
 using Panda.Core.Sounds;
 using Panda.Core.ViewModels;
 using Panda.Core.Weeks;
+using Panda.Tests.Sync;
 
 namespace Panda.Tests.ViewModels;
 
@@ -110,17 +111,38 @@ public sealed class HomeViewModelTests
     }
 
     [Fact]
-    public async Task TickWithCommentAsync_KeepsTheComment()
+    public async Task SharedHousehold_KeepsMeOnTheLeftAndTicksOnlyForMe()
     {
-        using var app = await TestApp.CreateAsync();
-        await app.Home.RefreshAsync(TestContext.Current.CancellationToken);
+        await using var server = await LocalServer.StartAsync();
+        using var app = await TestApp.CreateAsync(server: server.CreateClient());
+        var cancellationToken = TestContext.Current.CancellationToken;
+        app.Session.SetActive(app.Tom.Id);
+        await app.Home.RefreshAsync(cancellationToken);
+        Assert.Equal("Léa", app.Home.Left?.Name);
+        Assert.True(app.Home.CanSwitchPlayer);
 
-        await app.Home.TickWithCommentAsync(app.Home.SelectedCategory!.Chores[0], "Avec le nouveau balai", TestContext.Current.CancellationToken);
+        using var invitation = await app.Sync.InviteAsync(cancellationToken);
+        await app.Home.RefreshAsync(cancellationToken);
 
-        var entries = await app.Household.Ticks.GetWeekAsync(Week.Of(TestHousehold.Monday), AppLanguages.French, cancellationToken: TestContext.Current.CancellationToken);
-        Assert.Equal("Avec le nouveau balai", Assert.Single(entries).Comment);
+        Assert.Equal("Tom", app.Home.Left?.Name);
+        Assert.Equal("Léa", app.Home.Right?.Name);
+        Assert.True(app.Home.Left!.IsActive);
+        Assert.False(app.Home.CanSwitchPlayer);
+
+        app.Home.SelectPlayerCommand.Execute(app.Home.Right);
+        await app.Home.TickCommand.ExecuteAsync(app.Home.SelectedCategory!.Chores[0]);
+
+        Assert.Equal(app.Tom.Id, app.Session.ActiveMemberId);
+        Assert.True(app.Home.Left.Points > 0);
+        Assert.Equal(0, app.Home.Right!.Points);
+
+        await app.Week.RefreshAsync(cancellationToken);
+        Assert.Equal("Tom", app.Week.Totals[0].Name);
+
+        app.Session.SetActive(app.Lea.Id);
+        await app.Home.RefreshAsync(cancellationToken);
+        Assert.Equal("Léa", app.Home.Left?.Name);
     }
-
     [Fact]
     public async Task SelectCategoryCommand_ShowsTheChoresOfThatCategoryAndKeepsItAfterARefresh()
     {

@@ -33,6 +33,12 @@
   <data name="About_OpenFolder" xml:space="preserve">
     <value>Ouvrir le dossier</value>
   </data>
+  <data name="About_Privacy" xml:space="preserve">
+    <value>Confidentialité</value>
+  </data>
+  <data name="About_Privacy_Url" xml:space="preserve">
+    <value>https://panda.mooltymedia.com/confidentialite</value>
+  </data>
   <data name="About_Title" xml:space="preserve">
     <value>À propos</value>
   </data>
@@ -81,20 +87,11 @@
   <data name="Format_Time" xml:space="preserve">
     <value>{0:HH:mm}</value>
   </data>
-  <data name="Home_Comment_Confirm" xml:space="preserve">
-    <value>Cocher</value>
-  </data>
-  <data name="Home_Comment_Tip" xml:space="preserve">
-    <value>Clic droit : cocher avec un commentaire</value>
-  </data>
-  <data name="Home_Comment_Title" xml:space="preserve">
-    <value>Ajouter un commentaire</value>
-  </data>
   <data name="Home_Hint_Format" xml:space="preserve">
     <value>Un clic = une croix pour {0}</value>
   </data>
   <data name="Home_Hint_Touch_Format" xml:space="preserve">
-    <value>Un appui = une croix pour {0}. Appui long = avec un commentaire.</value>
+    <value>Un appui = une croix pour {0}</value>
   </data>
   <data name="Home_Me" xml:space="preserve">
     <value>C'EST MOI</value>
@@ -302,6 +299,12 @@
   </data>
   <data name="Settings_Title" xml:space="preserve">
     <value>Réglages</value>
+  </data>
+  <data name="Sharing_Erase" xml:space="preserve">
+    <value>Quitter et effacer du serveur</value>
+  </data>
+  <data name="Sharing_Erase_Hint" xml:space="preserve">
+    <value>Le serveur garde une copie chiffrée du foyer. L'effacer arrête le partage sur tous les appareils, et chacun garde ses données.</value>
   </data>
   <data name="Sharing_Error_Failed" xml:space="preserve">
     <value>Le partage n'a pas pu se faire. Réessaie dans un instant.</value>

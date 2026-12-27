@@ -98,7 +98,7 @@
 
                     <StackPanel Orientation="Horizontal" Visibility="{Binding Left, Converter={StaticResource Visible}}">
                         <Button Style="{StaticResource LiftButton}" Command="{Binding SelectPlayerCommand}" CommandParameter="{Binding Left}" AutomationProperties.Name="{Binding Left.Name}"
-                                ToolTip="{x:Static text:Strings.Home_Player_Tip}" Padding="8">
+                                ToolTip="{x:Static text:Strings.Home_Player_Tip}" IsHitTestVisible="{Binding CanSwitchPlayer}" Focusable="{Binding CanSwitchPlayer}" Padding="8">
                             <controls:PandaAvatar x:Name="LeftAvatar" Width="140" Height="140"
                                                   Main="{Binding Left.Main}" Light="{Binding Left.Light}" Dark="{Binding Left.Dark}"
                                                   Mood="{Binding Left.Mood}" IsActive="{Binding Left.IsActive}" ShowCrown="{Binding Left.IsLeader}"
@@ -148,7 +148,7 @@
                             <TextBlock Text="{Binding Right.TodayText}" FontSize="13" Opacity="0.8" HorizontalAlignment="Right" />
                         </StackPanel>
                         <Button Style="{StaticResource LiftButton}" Command="{Binding SelectPlayerCommand}" CommandParameter="{Binding Right}" AutomationProperties.Name="{Binding Right.Name}"
-                                ToolTip="{x:Static text:Strings.Home_Player_Tip}" Padding="8">
+                                ToolTip="{x:Static text:Strings.Home_Player_Tip}" IsHitTestVisible="{Binding CanSwitchPlayer}" Focusable="{Binding CanSwitchPlayer}" Padding="8">
                             <controls:PandaAvatar x:Name="RightAvatar" Width="140" Height="140"
                                                   Main="{Binding Right.Main}" Light="{Binding Right.Light}" Dark="{Binding Right.Dark}"
                                                   Mood="{Binding Right.Mood}" IsActive="{Binding Right.IsActive}" ShowCrown="{Binding Right.IsLeader}"
@@ -240,8 +240,7 @@
                                     </ItemsControl.ItemsPanel>
                                     <ItemsControl.ItemTemplate>
                                         <DataTemplate>
-                                            <Button Style="{StaticResource ChoreButton}" AutomationProperties.Name="{Binding Name}" Click="OnChoreClick" MouseRightButtonUp="OnChoreRightClick"
-                                                    ToolTip="{x:Static text:Strings.Home_Comment_Tip}" ToolTipService.InitialShowDelay="1200" />
+                                            <Button Style="{StaticResource ChoreButton}" AutomationProperties.Name="{Binding Name}" Click="OnChoreClick" />
                                         </DataTemplate>
                                     </ItemsControl.ItemTemplate>
                                 </ItemsControl>
@@ -254,19 +253,5 @@
 
         <Canvas x:Name="Effects" IsHitTestVisible="False" />
 
-        <Grid x:Name="CommentPanel" Visibility="Collapsed" Background="{DynamicResource OverlayBrush}" MouseLeftButtonDown="OnCommentBackgroundClick">
-            <ContentControl Style="{StaticResource Card}" Width="440" HorizontalAlignment="Center" VerticalAlignment="Center" Padding="26,24">
-                <StackPanel>
-                    <TextBlock Text="{x:Static text:Strings.Home_Comment_Title}" Style="{StaticResource SectionTitle}" />
-                    <TextBlock x:Name="CommentChore" Style="{StaticResource Muted}" FontSize="14" Margin="0,4,0,14" />
-                    <TextBox x:Name="CommentBox" Style="{StaticResource Field}" KeyDown="OnCommentKeyDown" />
-                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,20,0,0">
-                        <Button Style="{StaticResource ChipButton}" Content="{x:Static text:Strings.Home_Undo}" Click="OnCommentCancel"
-                                Margin="0,0,12,0" Padding="18,10" VerticalAlignment="Center" />
-                        <Button Style="{StaticResource PrimaryButton}" Content="{x:Static text:Strings.Home_Comment_Confirm}" Click="OnCommentConfirm" />
-                    </StackPanel>
-                </StackPanel>
-            </ContentControl>
-        </Grid>
     </Grid>
 </UserControl>

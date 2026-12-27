@@ -49,6 +49,8 @@
                     <TextBlock Text="{Binding About.DataDirectory}" FontSize="12.5" TextTrimming="CharacterEllipsis"
                                ToolTip="{Binding About.DataDirectory}" VerticalAlignment="Center" />
                 </DockPanel>
+                <Button Style="{StaticResource ChipButton}" Margin="0,12,0,0" HorizontalAlignment="Left"
+                        Content="{x:Static text:Strings.About_Privacy}" Command="{Binding About.OpenPrivacyCommand}" />
 
                 <TextBlock Text="{Binding About.Runtime}" Style="{StaticResource Note}" FontSize="11" Margin="0,18,0,0" />
                 <TextBlock Text="{Binding About.Copyright}" Style="{StaticResource Muted}" FontSize="12" Margin="0,6,0,2" />

@@ -43,6 +43,9 @@ public partial class SharingViewModel : ObservableObject, IDisposable
     public partial bool IsLeaveAsked { get; set; }
 
     [ObservableProperty]
+    public partial string LeaveError { get; set; } = string.Empty;
+
+    [ObservableProperty]
     public partial bool IsInviteVisible { get; set; }
 
     [ObservableProperty]
@@ -262,7 +265,11 @@ public partial class SharingViewModel : ObservableObject, IDisposable
     }
 
     [RelayCommand]
-    private void AskLeave() => IsLeaveAsked = true;
+    private void AskLeave()
+    {
+        LeaveError = string.Empty;
+        IsLeaveAsked = true;
+    }
 
     [RelayCommand]
     private void CancelLeave() => IsLeaveAsked = false;
@@ -272,6 +279,24 @@ public partial class SharingViewModel : ObservableObject, IDisposable
     {
         CancelInvitation();
         await _sync.LeaveAsync();
+        Refresh();
+    }
+
+    [RelayCommand]
+    private async Task EraseAsync()
+    {
+        CancelInvitation();
+        LeaveError = string.Empty;
+
+        try
+        {
+            await _sync.EraseAsync();
+        }
+        catch (SyncServerException exception)
+        {
+            LeaveError = Describe(exception);
+        }
+
         Refresh();
     }
 

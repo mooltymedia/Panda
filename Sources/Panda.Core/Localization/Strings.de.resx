@@ -33,6 +33,12 @@
   <data name="About_OpenFolder" xml:space="preserve">
     <value>Ordner öffnen</value>
   </data>
+  <data name="About_Privacy" xml:space="preserve">
+    <value>Datenschutz</value>
+  </data>
+  <data name="About_Privacy_Url" xml:space="preserve">
+    <value>https://panda.mooltymedia.com/en/privacy</value>
+  </data>
   <data name="About_Title" xml:space="preserve">
     <value>Über Panda</value>
   </data>
@@ -81,20 +87,11 @@
   <data name="Format_Time" xml:space="preserve">
     <value>{0:HH:mm}</value>
   </data>
-  <data name="Home_Comment_Confirm" xml:space="preserve">
-    <value>Abhaken</value>
-  </data>
-  <data name="Home_Comment_Tip" xml:space="preserve">
-    <value>Rechtsklick: mit Kommentar abhaken</value>
-  </data>
-  <data name="Home_Comment_Title" xml:space="preserve">
-    <value>Kommentar hinzufügen</value>
-  </data>
   <data name="Home_Hint_Format" xml:space="preserve">
     <value>Ein Klick = ein Häkchen für {0}</value>
   </data>
   <data name="Home_Hint_Touch_Format" xml:space="preserve">
-    <value>Ein Tipp = ein Häkchen für {0}. Lange drücken = mit Kommentar.</value>
+    <value>Ein Tipp = ein Häkchen für {0}</value>
   </data>
   <data name="Home_Me" xml:space="preserve">
     <value>DAS BIN ICH</value>
@@ -302,6 +299,12 @@
   </data>
   <data name="Settings_Title" xml:space="preserve">
     <value>Einstellungen</value>
+  </data>
+  <data name="Sharing_Erase" xml:space="preserve">
+    <value>Beenden und vom Server löschen</value>
+  </data>
+  <data name="Sharing_Erase_Hint" xml:space="preserve">
+    <value>Der Server speichert eine verschlüsselte Kopie eures Haushalts. Wird sie gelöscht, endet das Teilen auf allen Geräten, und jedes behält seine Daten.</value>
   </data>
   <data name="Sharing_Error_Failed" xml:space="preserve">
     <value>Das Teilen hat nicht geklappt. Versuche es gleich noch einmal.</value>

@@ -13,8 +13,6 @@ public sealed class Tick
     public DateOnly DoneOn { get; init; }
 
     public DateTimeOffset DoneAt { get; init; }
-
-    public string? Comment { get; init; }
 }
 
 public sealed class TickEntry

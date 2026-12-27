@@ -17,6 +17,10 @@
   </ItemGroup>
 
   <ItemGroup>
+    <AssemblyMetadata Include="PandaSyncServer" Value="$(PandaSyncServer)" />
+  </ItemGroup>
+
+  <ItemGroup>
     <ProjectReference Include="..\Panda.Core\Panda.Core.csproj" />
   </ItemGroup>
 

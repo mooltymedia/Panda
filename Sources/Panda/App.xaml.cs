@@ -37,6 +37,8 @@ public partial class App : Application
     private MainWindow? _window;
     private bool _isCapturing;
 
+    private static string HomeDirectory => StorePackage.DataDirectory ?? AppContext.BaseDirectory;
+
     protected override async void OnStartup(StartupEventArgs e)
     {
         ArgumentNullException.ThrowIfNull(e);
@@ -71,8 +73,9 @@ public partial class App : Application
 
     private async Task StartAsync(string[] arguments)
     {
-        var applicationDirectory = AppContext.BaseDirectory;
-        var settingsPath = Path.Combine(applicationDirectory, PandaSettingsFile.FileName);
+        var homeDirectory = HomeDirectory;
+        Directory.CreateDirectory(homeDirectory);
+        var settingsPath = Path.Combine(homeDirectory, PandaSettingsFile.FileName);
         PandaSettingsFile.EnsureExists(settingsPath);
 
         var builder = Host.CreateEmptyApplicationBuilder(new HostApplicationBuilderSettings { Args = arguments });
@@ -82,7 +85,7 @@ public partial class App : Application
             .AddCommandLine(arguments);
 
         var settings = builder.Configuration.GetSection(PandaSettings.SectionName).Get<PandaSettings>() ?? new PandaSettings();
-        var paths = PandaPaths.FromSettings(settings, applicationDirectory);
+        var paths = PandaPaths.FromSettings(settings, homeDirectory);
         var hasExistingData = File.Exists(paths.DatabasePath);
         paths.EnsureDirectoriesExist();
         _paths = paths;
@@ -102,7 +105,8 @@ public partial class App : Application
         IPandaSettingsStore store = _isCapturing ? new MemorySettingsStore(settings) : new PandaSettingsStore(settings, settingsPath);
         ConfigureServices(builder.Services, settings, paths, store);
 
-        if (HttpSyncServer.ParseAddress(settings.SyncServer) is { } serverAddress)
+        var syncServer = string.IsNullOrWhiteSpace(settings.SyncServer) ? AppInfo.SyncServer : settings.SyncServer;
+        if (HttpSyncServer.ParseAddress(syncServer) is { } serverAddress)
         {
             builder.Services.AddSingleton(_ => new HttpClient { BaseAddress = serverAddress });
             builder.Services.AddSingleton<ISyncServer, HttpSyncServer>();
@@ -305,7 +309,7 @@ public partial class App : Application
     {
         try
         {
-            var directory = _paths?.LogsDirectory ?? Path.Combine(AppContext.BaseDirectory, "Journaux");
+            var directory = _paths?.LogsDirectory ?? Path.Combine(HomeDirectory, "Journaux");
             Directory.CreateDirectory(directory);
 
             var now = DateTimeOffset.Now;

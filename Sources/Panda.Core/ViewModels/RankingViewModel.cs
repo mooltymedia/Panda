@@ -61,7 +61,7 @@ public partial class RankingViewModel : ObservableObject
 
     public async Task RefreshAsync(CancellationToken cancellationToken = default)
     {
-        var members = _session.Members;
+        var members = _session.Players;
         var current = Week.Of(DateOnly.FromDateTime(_timeProvider.GetLocalNow().DateTime));
 
         Periods.Clear();

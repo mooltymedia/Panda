@@ -123,7 +123,7 @@ public partial class WeekViewModel : ObservableObject
         Dates = TextFormat.WeekRange(_week);
         EmptyText = IsPast ? Strings.Week_Empty_Past : Strings.Week_Empty_Current;
 
-        var members = _session.Members;
+        var members = _session.Players;
         if (members.All(member => member.Id != _memberId))
         {
             _memberId = null;

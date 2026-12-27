@@ -8,7 +8,7 @@ L'application est en cours de construction. Le dépôt contient le socle, l'appl
 
 | Écran | Ce qu'on y fait |
 |---|---|
-| Accueil | Le duel de la semaine, les catégories et les tâches : un clic sur une tâche = une croix pour le profil choisi, un clic droit pour ajouter un commentaire |
+| Accueil | Le duel de la semaine, les catégories et les tâches : un clic sur une tâche = une croix. Sur un appareil commun, un clic sur un panda change de personne ; quand le foyer est partagé, chacun est à gauche sur son appareil et ne coche que pour lui |
 | Semaine | Les croix jour par jour, filtrées par profil, avec la possibilité d'en supprimer une |
 | Classement | Les points par semaine, le cumul et qui fait quoi par catégorie |
 | Foyer | Les profils, le partage du foyer avec un autre appareil, et les catégories et tâches à masquer, noter ou ajouter |
@@ -67,9 +67,11 @@ dotnet publish Sources/Panda -p:PublishProfile=Portable
 
 La publication ne remplace que ces deux fichiers : `config.json`, la base, les sauvegardes et les journaux, rangés à côté de l'exécutable, sont conservés.
 
+Le profil `Complete.pubxml` publie une version qui contient .NET ; il sert au paquet du Microsoft Store. Les fiches, les images et les scripts des magasins sont dans [Magasins](Magasins/README.md).
+
 ## La version mobile
 
-`Sources/Panda.Mobile` reprend les quatre écrans dans une seule page, avec une barre d'onglets en bas. L'Accueil a deux niveaux : les catégories, puis les tâches de la catégorie choisie. Un appui sur une tâche = une croix, un appui long = une croix avec un commentaire. Les Réglages et l'À propos s'ouvrent par le bouton en haut à droite ; le bouton Retour du téléphone referme le panneau ouvert, puis revient à l'Accueil.
+`Sources/Panda.Mobile` reprend les quatre écrans dans une seule page, avec une barre d'onglets en bas. L'Accueil a deux niveaux : les catégories, puis les tâches de la catégorie choisie. Un appui sur une tâche = une croix. Les Réglages et l'À propos s'ouvrent par le bouton en haut à droite ; le bouton Retour du téléphone referme le panneau ouvert, puis revient à l'Accueil.
 
 | Cible | Usage |
 |---|---|
@@ -102,7 +104,7 @@ La tâche GitHub `.github/workflows/mobile-ios.yml`, lancée à la main, compile
 
 Deux appareils peuvent partager le même foyer : les profils, les tâches et les croix se retrouvent des deux côtés en quelques secondes. Chaque appareil garde sa base complète et continue de fonctionner sans connexion ; les changements partent au retour du réseau.
 
-Tant qu'aucun serveur n'est réglé, l'application ne montre rien du partage. Pour l'activer, indiquer l'adresse du serveur dans `config.json` (ou avec `--Panda:SyncServer=`). L'adresse doit être en `https`, sauf pour un serveur local (`http://localhost:...`).
+Tant qu'aucun serveur n'est réglé, l'application ne montre rien du partage. L'adresse donnée à la compilation dans `Local.props` (`PandaSyncServer`) vaut aussi pour l'application Windows. Pour en choisir une autre, indiquer l'adresse du serveur dans `config.json` (ou avec `--Panda:SyncServer=`). L'adresse doit être en `https`, sauf pour un serveur local (`http://localhost:...`).
 
 ```json
 {
@@ -120,6 +122,8 @@ Pour lier deux appareils :
 Le QR code contient seulement le code d'invitation (`PANDA:XXXX-XXXX`). Sur Android, il est lu par le lecteur de codes des services Google Play : l'application ne demande pas l'accès à l'appareil photo. Sans ces services, il reste la saisie du code. Sur iPhone, Panda le lit lui-même et demande l'accès à l'appareil photo au premier scan.
 
 Les deux appareils doivent être ouverts en même temps pendant cette étape. Si le second appareil avait déjà des données, elles sont remplacées par celles du foyer rejoint, après une sauvegarde dans `Sauvegardes`.
+
+Pour arrêter, écran Foyer, "Quitter le partage" : l'appareil garde ses données. "Quitter et effacer du serveur" supprime aussi la copie chiffrée ; les autres appareils quittent alors le partage tout seuls et gardent leurs données.
 
 ### Ce que voit le serveur
 

@@ -76,20 +76,6 @@
             </Border>
         </Grid>
 
-        <c:Sheet x:Name="CommentSheet" Dismissed="OnCommentDismissed">
-            <VerticalStackLayout Spacing="14">
-                <Label Text="{x:Static text:Strings.Home_Comment_Title}" Style="{StaticResource SectionTitle}" />
-                <Label x:Name="CommentChore" Style="{StaticResource MutedText}" FontSize="14" />
-                <Border Style="{StaticResource Field}">
-                    <Entry x:Name="CommentBox" ReturnType="Done" Keyboard="Chat" Completed="OnCommentConfirmed" />
-                </Border>
-                <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
-                    <Button Style="{StaticResource SoftButton}" Text="{x:Static text:Strings.Common_Cancel}" Clicked="OnCommentCancelled" />
-                    <Button Grid.Column="1" Style="{StaticResource PrimaryButton}" MinimumHeightRequest="48" Text="{x:Static text:Strings.Home_Comment_Confirm}" Clicked="OnCommentConfirmed" />
-                </Grid>
-            </VerticalStackLayout>
-        </c:Sheet>
-
         <c:Sheet IsOpen="{Binding IsSettingsVisible}" CloseCommand="{Binding ClosePanelCommand}">
             <VerticalStackLayout Spacing="16">
                 <Label Text="{x:Static text:Strings.Settings_Title}" Style="{StaticResource SectionTitle}" />
@@ -133,7 +119,8 @@
                 <Label Text="{x:Static text:Strings.About_Artwork}" Style="{StaticResource MutedText}" HorizontalTextAlignment="Center" />
                 <Label Text="{Binding About.Copyright}" Style="{StaticResource MutedText}" HorizontalTextAlignment="Center" Margin="0,6,0,0" />
                 <Label Text="{Binding About.Runtime}" Style="{StaticResource MutedText}" FontSize="11" HorizontalTextAlignment="Center" />
-                <Button Style="{StaticResource PrimaryButton}" MinimumHeightRequest="48" Text="{x:Static text:Strings.Common_Close}" Command="{Binding ClosePanelCommand}" Margin="0,8,0,0" />
+                <Button Style="{StaticResource SoftButton}" Text="{x:Static text:Strings.About_Privacy}" Command="{Binding About.OpenPrivacyCommand}" Margin="0,8,0,0" />
+                <Button Style="{StaticResource PrimaryButton}" MinimumHeightRequest="48" Text="{x:Static text:Strings.Common_Close}" Command="{Binding ClosePanelCommand}" />
             </VerticalStackLayout>
         </c:Sheet>
 

@@ -8,12 +8,18 @@ public static class AppInfo
 
     public const string Author = "Mathieu Colin";
 
+    private const string SyncServerKey = "PandaSyncServer";
+
     public static string Copyright { get; } =
         typeof(AppInfo).Assembly.GetCustomAttribute<AssemblyCopyrightAttribute>()?.Copyright ?? $"© {Author}";
 
     public static string Version { get; } = ReadVersion();
 
     public static string Title { get; } = $"{Name} {Version}";
+
+    public static string SyncServer { get; } =
+        typeof(AppInfo).Assembly.GetCustomAttributes<AssemblyMetadataAttribute>()
+            .FirstOrDefault(metadata => metadata.Key == SyncServerKey)?.Value ?? string.Empty;
 
     private static string ReadVersion()
     {

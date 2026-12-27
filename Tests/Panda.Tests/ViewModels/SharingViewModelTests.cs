@@ -235,6 +235,30 @@ public sealed class SharingViewModelTests
     }
 
     [Fact]
+    public async Task Erase_SaysWhenTheServerIsUnreachableThenWorks()
+    {
+        await using var server = await LocalServer.StartAsync();
+        using var app = await TestApp.CreateAsync(server: server.CreateClient());
+        await app.Sync.ShareAsync(TestContext.Current.CancellationToken);
+        app.Sharing.Refresh();
+        app.Sharing.AskLeaveCommand.Execute(null);
+
+        await server.StopAsync();
+        await app.Sharing.EraseCommand.ExecuteAsync(null);
+
+        Assert.Equal(Strings.Sharing_Error_Offline, app.Sharing.LeaveError);
+        Assert.True(app.Sharing.IsLinked);
+        Assert.True(app.Sharing.IsLeaveAsked);
+
+        await server.RestartAsync();
+        await app.Sharing.EraseCommand.ExecuteAsync(null);
+
+        Assert.Equal(string.Empty, app.Sharing.LeaveError);
+        Assert.False(app.Sharing.IsLinked);
+        Assert.False(app.Sharing.IsLeaveAsked);
+    }
+
+    [Fact]
     public async Task ChangesFromTheOtherDevice_ShowAfterAReload()
     {
         await using var server = await LocalServer.StartAsync();
