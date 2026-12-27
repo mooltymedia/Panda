@@ -8,43 +8,9 @@
       <stop offset="0.4" stop-color="#FFFFFF"/>
       <stop offset="1" stop-color="#E3E9EE"/>
     </radialGradient>
-    <linearGradient id="plumeFoncee" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#FF8FA8"/>
-      <stop offset="1" stop-color="#F7668A"/>
-    </linearGradient>
-    <linearGradient id="plumeClaire" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#FFD3DC"/>
-      <stop offset="1" stop-color="#FFA4B8"/>
-    </linearGradient>
   </defs>
-  <g transform="translate(70 78) scale(0.66)">
-    <ellipse cx="226" cy="530" rx="196" ry="142" fill="#23232B"/>
-    <rect x="30" y="530" width="392" height="260" fill="#23232B"/>
-    <ellipse cx="226" cy="552" rx="104" ry="120" fill="url(#ventre)"/>
-
-    <path d="M366 458 Q448 424 422 312" fill="none" stroke="#23232B" stroke-width="66" stroke-linecap="round"/>
-
-    <path d="M411 398 L432 186" stroke="#F6BE4A" stroke-width="15" stroke-linecap="round"/>
-    <circle cx="434" cy="98" r="24" fill="url(#plumeFoncee)"/>
-    <circle cx="458" cy="108" r="24" fill="url(#plumeFoncee)"/>
-    <circle cx="468" cy="132" r="24" fill="url(#plumeFoncee)"/>
-    <circle cx="458" cy="156" r="24" fill="url(#plumeFoncee)"/>
-    <circle cx="434" cy="166" r="24" fill="url(#plumeFoncee)"/>
-    <circle cx="410" cy="156" r="24" fill="url(#plumeFoncee)"/>
-    <circle cx="400" cy="132" r="24" fill="url(#plumeFoncee)"/>
-    <circle cx="410" cy="108" r="24" fill="url(#plumeFoncee)"/>
-    <circle cx="442.5" cy="117.3" r="17" fill="url(#plumeClaire)"/>
-    <circle cx="451" cy="132" r="17" fill="url(#plumeClaire)"/>
-    <circle cx="442.5" cy="146.7" r="17" fill="url(#plumeClaire)"/>
-    <circle cx="425.5" cy="146.7" r="17" fill="url(#plumeClaire)"/>
-    <circle cx="417" cy="132" r="17" fill="url(#plumeClaire)"/>
-    <circle cx="425.5" cy="117.3" r="17" fill="url(#plumeClaire)"/>
-    <circle cx="430" cy="126" r="13" fill="#FFE6EB"/>
-    <rect x="418" y="180" width="28" height="18" rx="8" fill="#E79B2C" transform="rotate(5.6 432 189)"/>
-
-    <circle cx="422" cy="312" r="35" fill="#23232B"/>
-
-    <circle cx="112" cy="178" r="56" fill="#23232B"/>
+  <g transform="translate(82 82) scale(0.68)">
+<ellipse cx="256" cy="500" rx="196" ry="128" fill="#23232B"/><rect x="60" y="500" width="392" height="400" fill="#23232B"/><ellipse cx="256" cy="520" rx="104" ry="116" fill="url(#ventre)"/><g transform="translate(-4.3 -84) scale(1.152)"><circle cx="112" cy="178" r="56" fill="#23232B"/>
     <circle cx="340" cy="178" r="56" fill="#23232B"/>
     <circle cx="112" cy="178" r="25" fill="#3D3D4A"/>
     <circle cx="340" cy="178" r="25" fill="#3D3D4A"/>
@@ -71,5 +37,12 @@
     <path d="M226 338 V348" stroke="#23232B" stroke-width="5" stroke-linecap="round"/>
     <path d="M194 348 Q226 398 258 348 Q226 360 194 348 Z" fill="#23232B" stroke="#23232B" stroke-width="5" stroke-linejoin="round"/>
     <ellipse cx="226" cy="368" rx="12" ry="7" fill="#FF8FA8"/>
+  </g><g transform="rotate(-5 256 436)">
+<rect x="150" y="392" width="212" height="96" rx="26" fill="#FFD23F"/>
+<path d="M150 418 V418 Q150 392 176 392 H336 Q362 392 362 418 V424 H150 Z" fill="#2F9E6B"/>
+<circle cx="200" cy="452" r="8" fill="#F2B705"/><circle cx="236" cy="466" r="6" fill="#F2B705"/><circle cx="268" cy="446" r="9" fill="#F2B705"/><circle cx="312" cy="462" r="8" fill="#F2B705"/>
+</g>
+<ellipse cx="146" cy="446" rx="42" ry="48" fill="#23232B"/><ellipse cx="366" cy="446" rx="42" ry="48" fill="#23232B"/>
+<g fill="#FFFFFF" fill-opacity="0.75" stroke="#FFFFFF" stroke-width="5"><circle cx="446" cy="356" r="26"/><circle cx="470" cy="298" r="15"/><circle cx="66" cy="372" r="20"/><circle cx="42" cy="322" r="11"/></g>
   </g>
 </svg>

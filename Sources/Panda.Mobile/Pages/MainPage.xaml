@@ -106,7 +106,7 @@
                     <c:SwitchView Grid.Column="1" IsOn="{Binding Preferences.Animations}" />
                 </Grid>
                 <Label Text="{x:Static text:Strings.Settings_Language}" FontSize="16" />
-                <FlexLayout x:Name="LanguageChips" Wrap="Wrap" Direction="Row" Margin="0,-6,0,0" />
+                <Grid x:Name="LanguageChips" ColumnDefinitions="*,*" ColumnSpacing="10" RowSpacing="10" Margin="0,-4,0,10" />
                 <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
                     <Button Style="{StaticResource SoftButton}" Text="{x:Static text:Strings.About_Title}" Command="{Binding OpenAboutCommand}" />
                     <Button Grid.Column="1" Style="{StaticResource PrimaryButton}" MinimumHeightRequest="48" Text="{x:Static text:Strings.Common_Close}" Command="{Binding ClosePanelCommand}" />

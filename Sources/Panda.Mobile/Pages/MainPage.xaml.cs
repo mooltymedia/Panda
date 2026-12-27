@@ -12,6 +12,7 @@ public partial class MainPage : ContentPage
 {
     private const int RainLeaves = 70;
     private const double SettingsFadeDistance = 28;
+    private const int LanguageColumns = 2;
 
     private readonly MainViewModel _main;
     private readonly IQrScanner? _scanner;
@@ -166,14 +167,28 @@ public partial class MainPage : ContentPage
         foreach (var language in _main.Preferences.Languages)
         {
             var isCurrent = language == _main.Preferences.Language;
-            var name = new Label { Text = language.Name, FontSize = 14, FontAttributes = FontAttributes.Bold };
+            var name = new Label
+            {
+                Text = language.Name,
+                FontSize = 15,
+                FontAttributes = FontAttributes.Bold,
+                VerticalOptions = LayoutOptions.Center,
+                VerticalTextAlignment = TextAlignment.Center,
+            };
+            var content = new Grid
+            {
+                ColumnDefinitions = [new ColumnDefinition(GridLength.Auto), new ColumnDefinition(GridLength.Star)],
+                ColumnSpacing = 12,
+                Children = { new FlagView(language.Code), name },
+            };
+            Grid.SetColumn(name, 1);
             var chip = new Border
             {
                 StrokeThickness = 0,
                 StrokeShape = Palette.Rounded(16),
-                Padding = new Thickness(14, 9),
-                Margin = new Thickness(0, 8, 8, 0),
-                Content = name,
+                Padding = new Thickness(14, 0),
+                HeightRequest = 48,
+                Content = content,
             };
 
             if (isCurrent)
@@ -189,7 +204,13 @@ public partial class MainPage : ContentPage
             var tap = new TapGestureRecognizer();
             tap.Tapped += (_, _) => _main.Preferences.Language = language;
             chip.GestureRecognizers.Add(tap);
-            LanguageChips.Children.Add(chip);
+            var index = LanguageChips.Children.Count;
+            if (index % LanguageColumns == 0)
+            {
+                LanguageChips.RowDefinitions.Add(new RowDefinition(GridLength.Auto));
+            }
+
+            LanguageChips.Add(chip, index % LanguageColumns, index / LanguageColumns);
         }
     }
 

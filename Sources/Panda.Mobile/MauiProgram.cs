@@ -39,6 +39,11 @@ public static class MauiProgram
 #endif
         });
 
+#if IOS
+        Microsoft.Maui.Handlers.ButtonHandler.Mapper.AppendToMapping("RoundedGradient", (handler, _) =>
+            handler.PlatformView.ClipsToBounds = true);
+#endif
+
         var paths = new PandaPaths(DataDirectory);
         var hasExistingData = File.Exists(paths.DatabasePath);
         paths.EnsureDirectoriesExist();
