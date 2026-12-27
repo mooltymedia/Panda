@@ -52,6 +52,12 @@ public static class PandaServer
             forwarded.KnownIPNetworks.Clear();
             forwarded.KnownProxies.Clear();
             app.UseForwardedHeaders(forwarded);
+            app.Use((context, next) =>
+            {
+                context.Connection.RemoteIpAddress = ClientAddress.Resolve(
+                    context.Connection.RemoteIpAddress, context.Request.Headers[ClientAddress.CloudflareHeader]);
+                return next(context);
+            });
         }
 
         app.UseRateLimiter();
@@ -322,7 +328,7 @@ public static class PandaServer
 
     private static RateLimitPartition<string> Window(HttpContext context, int permits, TimeSpan window) =>
         RateLimitPartition.GetFixedWindowLimiter(
-            context.Connection.RemoteIpAddress?.ToString() ?? "local",
+            ClientAddress.LimitKey(context.Connection.RemoteIpAddress),
             _ => new FixedWindowRateLimiterOptions { PermitLimit = permits, Window = window });
 
     private static bool IsId(string? value) =>

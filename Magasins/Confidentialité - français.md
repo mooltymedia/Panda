@@ -19,7 +19,7 @@ Le partage est facultatif et ne commence que si tu invites quelqu'un ou si tu re
 - un identifiant de foyer et un identifiant d'appareil tirés au hasard, l'empreinte d'un jeton d'accès, et la date et l'heure de chaque envoi ;
 - pendant une invitation, 15 minutes au plus, de quoi mettre les deux appareils en relation.
 
-Comme tout serveur, il voit ton adresse IP pendant l'échange. Elle sert à limiter les abus et n'est pas rangée avec les données du foyer. Rien n'est vendu ni transmis à qui que ce soit.
+Comme tout serveur, il voit ton adresse IP pendant l'échange. Elle sert à limiter les abus et n'est pas rangée avec les données du foyer. Les échanges passent par Cloudflare, qui protège le serveur : Cloudflare voit aussi ton adresse IP, mais ne peut pas lire les données du foyer, déjà chiffrées sur ton appareil ([confidentialité de Cloudflare](https://www.cloudflare.com/privacypolicy/)). Rien n'est vendu, ni transmis à quelqu'un d'autre.
 
 ## Appareil photo
 

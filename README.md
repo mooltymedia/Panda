@@ -138,10 +138,10 @@ dotnet run --project Sources/Panda.Server -- --urls http://localhost:5080
 | Réglage (`appsettings.json`, variable d'environnement ou ligne de commande) | Effet |
 |---|---|
 | `Panda:DataDirectory` | Dossier de la base `panda-server.db` (`data` par défaut) |
-| `Panda:TrustProxy` | `true` derrière un proxy inverse, pour lire l'adresse du client dans `X-Forwarded-For` |
+| `Panda:TrustProxy` | `true` derrière un proxy inverse, pour lire l'adresse du client dans `X-Forwarded-For`. Si la connexion vient de Cloudflare, l'adresse est lue dans `CF-Connecting-IP` |
 | `Panda:InviteMinutes` | Durée de validité d'un code d'invitation (15 par défaut) |
 
-Le serveur limite le nombre de requêtes par adresse, en particulier les essais de codes d'invitation.
+Le serveur limite le nombre de requêtes par adresse, en particulier les essais de codes d'invitation. Les adresses IPv6 d'une même connexion (/64) comptent pour une seule. Les plages de Cloudflare sont dans `ClientAddress.cs`, à comparer de temps en temps à la [liste officielle](https://www.cloudflare.com/ips/).
 
 ### L'installer sur un NAS ou un serveur
 

@@ -19,7 +19,7 @@ Sharing is optional and only starts when you invite someone or join a household.
 - a random household identifier and a random device identifier, the fingerprint of an access token, and the date and time of each upload;
 - during an invitation, for 15 minutes at most, what is needed to connect the two devices.
 
-Like any server, it sees your IP address during the exchange. It is used to limit abuse and is not stored with the household's data. Nothing is sold or passed on to anyone.
+Like any server, it sees your IP address during the exchange. It is used to limit abuse and is not stored with the household's data. Exchanges go through Cloudflare, which protects the server: Cloudflare also sees your IP address, but cannot read your household's data, which is already encrypted on your device ([Cloudflare's privacy policy](https://www.cloudflare.com/privacypolicy/)). Nothing is sold or passed on to anyone else.
 
 ## Camera
 
