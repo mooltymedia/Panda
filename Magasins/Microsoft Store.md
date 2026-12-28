@@ -13,7 +13,7 @@ Fiche publique : https://apps.microsoft.com/detail/9P7NVN0SLQST
 
 | Question | Réponse |
 |---|---|
-| Pourquoi `runFullTrust` ? | Panda est une application de bureau WPF classique. Elle enregistre ses données sur le PC de l'utilisateur. |
+| Pourquoi `runFullTrust` ? | Panda est une application de bureau WPF classique. Elle enregistre ses données sur le PC de l'utilisateur, avec une copie de secours dans le dossier `Panda` de ses Documents. |
 | Prix | Gratuit |
 | Catégorie | Style de vie |
 | Confidentialité | `https://panda.mooltymedia.com/confidentialite` et `https://panda.mooltymedia.com/en/privacy` |
