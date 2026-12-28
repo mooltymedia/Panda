@@ -10,6 +10,8 @@ namespace Panda.Core.Sync;
 
 public sealed class HttpSyncServer(HttpClient client) : ISyncServer
 {
+    public static readonly TimeSpan RequestTimeout = TimeSpan.FromSeconds(45);
+
     public static Uri? ParseAddress(string? address)
     {
         if (string.IsNullOrWhiteSpace(address) || !Uri.TryCreate(address.Trim(), UriKind.Absolute, out var uri))
@@ -139,7 +141,7 @@ public sealed class HttpSyncServer(HttpClient client) : ISyncServer
             HttpStatusCode.NotFound or HttpStatusCode.Gone => SyncFailure.NotFound,
             HttpStatusCode.Conflict => SyncFailure.Conflict,
             HttpStatusCode.TooManyRequests or HttpStatusCode.ServiceUnavailable => SyncFailure.Busy,
-            HttpStatusCode.BadGateway or HttpStatusCode.GatewayTimeout => SyncFailure.Offline,
+            >= HttpStatusCode.BadGateway => SyncFailure.Offline,
             _ => SyncFailure.Unexpected,
         };
 

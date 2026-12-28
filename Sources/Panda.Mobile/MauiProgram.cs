@@ -87,7 +87,7 @@ public static class MauiProgram
 
         if (HttpSyncServer.ParseAddress(settings.SyncServer) is { } serverAddress)
         {
-            services.AddSingleton(_ => new HttpClient { BaseAddress = serverAddress });
+            services.AddSingleton(_ => new HttpClient { BaseAddress = serverAddress, Timeout = HttpSyncServer.RequestTimeout });
             services.AddSingleton<ISyncServer, HttpSyncServer>();
         }
 

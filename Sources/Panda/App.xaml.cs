@@ -159,7 +159,7 @@ public partial class App : Application
         var syncServer = string.IsNullOrWhiteSpace(settings.SyncServer) ? AppInfo.SyncServer : settings.SyncServer;
         if (HttpSyncServer.ParseAddress(syncServer) is { } serverAddress)
         {
-            builder.Services.AddSingleton(_ => new HttpClient { BaseAddress = serverAddress });
+            builder.Services.AddSingleton(_ => new HttpClient { BaseAddress = serverAddress, Timeout = HttpSyncServer.RequestTimeout });
             builder.Services.AddSingleton<ISyncServer, HttpSyncServer>();
         }
 

@@ -36,6 +36,8 @@ public sealed class Invitation : IDisposable
     public void Dispose() => Exchange.Dispose();
 }
 
+internal sealed record PendingJoin(string Code, byte[] Key, byte[]? Payload = null);
+
 public sealed class SyncService : IDisposable
 {
     public const int LongPollSeconds = 25;
@@ -50,6 +52,7 @@ public sealed class SyncService : IDisposable
     private static readonly TimeSpan PushInterval = TimeSpan.FromSeconds(2);
     private static readonly TimeSpan IdleInterval = TimeSpan.FromSeconds(1);
     private static readonly TimeSpan RetryInterval = TimeSpan.FromSeconds(10);
+    private static readonly TimeSpan InviteRetryInterval = TimeSpan.FromSeconds(1);
 
     private readonly SyncStore _store;
     private readonly ISyncServer? _server;
@@ -59,6 +62,7 @@ public sealed class SyncService : IDisposable
     private readonly SemaphoreSlim _pushGate = new(1, 1);
     private volatile SyncState _state = new(null, null, string.Empty, 0, null);
     private int _generation;
+    private PendingJoin? _pendingJoin;
 
     public SyncService(SyncStore store, ISyncServer? server, ICatalogSynchronizer catalog, DatabaseBackup backup, TimeProvider timeProvider)
     {
@@ -138,38 +142,45 @@ public sealed class SyncService : IDisposable
 
         var codeHash = InviteCode.Hash(invitation.Code);
 
+        var mayHaveAnswered = false;
+
         while (_timeProvider.GetUtcNow() < invitation.ExpiresAt)
         {
             cancellationToken.ThrowIfCancellationRequested();
 
-            byte[]? guestKey;
+            var isAnswering = false;
             try
             {
-                guestKey = await server.WaitForGuestAsync(state.HouseholdId!, Token(state), codeHash, LongPollSeconds, cancellationToken);
+                var guestKey = await server.WaitForGuestAsync(state.HouseholdId!, Token(state), codeHash, LongPollSeconds, cancellationToken);
+                if (guestKey is null)
+                {
+                    continue;
+                }
+
+                var key = invitation.Exchange.DeriveKey(guestKey, invitation.Code);
+                if (key is null)
+                {
+                    return false;
+                }
+
+                await PushAsync(cancellationToken);
+
+                var answer = new InviteAnswer { HouseholdId = state.HouseholdId!, Key = Convert.ToBase64String(state.HouseholdKey!) };
+                var payload = SyncCrypto.Encrypt(
+                    key, JsonSerializer.SerializeToUtf8Bytes(answer, SyncJsonContext.Default.InviteAnswer), Encoding.UTF8.GetBytes(codeHash));
+                isAnswering = true;
+                await server.AnswerInviteAsync(state.HouseholdId!, Token(state), codeHash, payload, cancellationToken);
+                return true;
             }
             catch (SyncServerException exception) when (exception.Failure == SyncFailure.NotFound)
             {
-                return false;
+                return mayHaveAnswered;
             }
-
-            if (guestKey is null)
+            catch (SyncServerException exception) when (IsTemporary(exception))
             {
-                continue;
+                mayHaveAnswered |= isAnswering;
+                await Task.Delay(InviteRetryInterval, _timeProvider, cancellationToken);
             }
-
-            var key = invitation.Exchange.DeriveKey(guestKey, invitation.Code);
-            if (key is null)
-            {
-                return false;
-            }
-
-            await PushAsync(cancellationToken);
-
-            var answer = new InviteAnswer { HouseholdId = state.HouseholdId!, Key = Convert.ToBase64String(state.HouseholdKey!) };
-            var payload = SyncCrypto.Encrypt(
-                key, JsonSerializer.SerializeToUtf8Bytes(answer, SyncJsonContext.Default.InviteAnswer), Encoding.UTF8.GetBytes(codeHash));
-            await server.AnswerInviteAsync(state.HouseholdId!, Token(state), codeHash, payload, cancellationToken);
-            return true;
         }
 
         return false;
@@ -186,36 +197,40 @@ public sealed class SyncService : IDisposable
 
         try
         {
-            using var exchange = new InviteExchange();
             var codeHash = InviteCode.Hash(code);
 
-            var hostKey = await server.JoinInviteAsync(codeHash, exchange.PublicKey, cancellationToken);
-            if (hostKey is null)
+            if (_pendingJoin?.Code != code)
             {
-                return JoinOutcome.UnknownCode;
+                _pendingJoin = null;
+                using var exchange = new InviteExchange();
+
+                var hostKey = await server.JoinInviteAsync(codeHash, exchange.PublicKey, cancellationToken);
+                if (hostKey is null)
+                {
+                    return JoinOutcome.UnknownCode;
+                }
+
+                if (exchange.DeriveKey(hostKey, code) is not { } derivedKey)
+                {
+                    return JoinOutcome.Failed;
+                }
+
+                _pendingJoin = new PendingJoin(code, derivedKey);
             }
 
-            var key = exchange.DeriveKey(hostKey, code);
-            if (key is null)
-            {
-                return JoinOutcome.Failed;
-            }
-
-            byte[]? payload = null;
-            for (var attempt = 0; attempt < AnswerAttempts && payload is null; attempt++)
-            {
-                payload = await server.WaitForAnswerAsync(codeHash, AnswerWaitSeconds, cancellationToken);
-            }
-
+            var key = _pendingJoin.Key;
+            var payload = _pendingJoin.Payload ?? await WaitForAnswerAsync(server, codeHash, cancellationToken);
             if (payload is null)
             {
                 return JoinOutcome.NoAnswer;
             }
 
+            _pendingJoin = _pendingJoin with { Payload = payload };
             var plain = SyncCrypto.Decrypt(key, payload, Encoding.UTF8.GetBytes(codeHash));
             var answer = plain is null ? null : JsonSerializer.Deserialize(plain, SyncJsonContext.Default.InviteAnswer);
             if (answer is null || string.IsNullOrEmpty(answer.HouseholdId) || !TryReadKey(answer.Key, out var householdKey))
             {
+                _pendingJoin = null;
                 return JoinOutcome.UnknownCode;
             }
 
@@ -243,11 +258,17 @@ public sealed class SyncService : IDisposable
             await _store.ReplaceWithHouseholdAsync(answer.HouseholdId, householdKey, records, cursor, cancellationToken);
             await _catalog.SynchronizeAsync(cancellationToken);
             await ReloadAsync(cancellationToken);
+            _pendingJoin = null;
             SetOffline(false);
             return JoinOutcome.Joined;
         }
         catch (SyncServerException exception)
         {
+            if (!IsTemporary(exception))
+            {
+                _pendingJoin = null;
+            }
+
             return exception.Failure switch
             {
                 SyncFailure.Offline or SyncFailure.Busy => JoinOutcome.Offline,
@@ -257,6 +278,7 @@ public sealed class SyncService : IDisposable
         }
         catch (JsonException)
         {
+            _pendingJoin = null;
             return JoinOutcome.Failed;
         }
     }
@@ -424,6 +446,27 @@ public sealed class SyncService : IDisposable
     }
 
     public void Dispose() => _pushGate.Dispose();
+
+    private static bool IsTemporary(SyncServerException exception) => exception.Failure is SyncFailure.Offline or SyncFailure.Busy;
+
+    private async Task<byte[]?> WaitForAnswerAsync(ISyncServer server, string codeHash, CancellationToken cancellationToken)
+    {
+        for (var attempt = 1; ; attempt++)
+        {
+            try
+            {
+                var payload = await server.WaitForAnswerAsync(codeHash, AnswerWaitSeconds, cancellationToken);
+                if (payload is not null || attempt >= AnswerAttempts)
+                {
+                    return payload;
+                }
+            }
+            catch (SyncServerException exception) when (IsTemporary(exception) && attempt < AnswerAttempts)
+            {
+                await Task.Delay(InviteRetryInterval, _timeProvider, cancellationToken);
+            }
+        }
+    }
 
     private static async Task<byte[]?> ReadProofAsync(ISyncServer server, SyncState state, CancellationToken cancellationToken)
     {
