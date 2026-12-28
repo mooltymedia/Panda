@@ -12,6 +12,8 @@ public sealed class PandaSettings
 
     public bool KeepsBackup { get; set; } = true;
 
+    public bool IsBackupRefused { get; set; }
+
     public string Theme { get; set; } = AppThemes.Light;
 
     public bool Sounds { get; set; } = true;

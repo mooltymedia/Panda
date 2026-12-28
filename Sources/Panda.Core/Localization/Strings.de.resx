@@ -58,7 +58,7 @@
     <value>Alle Panda-Kopien in Dokumente\Panda werden gelöscht, und die automatische Kopie wird beendet. Dein Haushalt bleibt auf diesem Gerät, lässt sich nach einer Neuinstallation aber nicht mehr wiederherstellen. Ein anderes Gerät mit demselben Account kann wieder eine eigene Kopie erstellen.</value>
   </data>
   <data name="Backup_Erase_Confirm_ICloud" xml:space="preserve">
-    <value>Alle Panda-Kopien in deiner iCloud werden gelöscht, und die automatische Kopie wird beendet. Dein Haushalt bleibt auf diesem Gerät, lässt sich nach einer Neuinstallation aber nicht mehr wiederherstellen. Ein anderes Gerät mit demselben Account kann wieder eine eigene Kopie erstellen.</value>
+    <value>Alle Panda-Kopien in deiner iCloud werden gelöscht, sofern iCloud für Panda aktiviert ist, und die automatische Kopie wird beendet. Dein Haushalt bleibt auf diesem Gerät, lässt sich nach einer Neuinstallation aber nicht mehr wiederherstellen. Ein anderes Gerät mit demselben Account kann wieder eine eigene Kopie erstellen.</value>
   </data>
   <data name="Backup_Erase_ICloud" xml:space="preserve">
     <value>iCloud-Kopie löschen</value>
@@ -74,6 +74,18 @@
   </data>
   <data name="Backup_Last_Format" xml:space="preserve">
     <value>Letzte Kopie: {0:d. MMMM yyyy, HH:mm}</value>
+  </data>
+  <data name="Backup_Last_ICloud_Format" xml:space="preserve">
+    <value>Letzte für iCloud vorbereitete Kopie: {0:d. MMMM yyyy, HH:mm}</value>
+  </data>
+  <data name="Backup_Locked" xml:space="preserve">
+    <value>Dieses Gerät hat noch nicht den Schlüssel, um sie zu lesen. Prüfe, ob der iCloud-Schlüsselbund mit demselben Apple Account aktiviert ist, warte kurz und versuche es noch einmal. Sonst kannst du einen neuen Haushalt anlegen.</value>
+  </data>
+  <data name="Backup_Locked_Retry" xml:space="preserve">
+    <value>Noch einmal versuchen</value>
+  </data>
+  <data name="Backup_Locked_Title" xml:space="preserve">
+    <value>Es gibt eine Kopie deines Haushalts</value>
   </data>
   <data name="Backup_Never" xml:space="preserve">
     <value>Noch keine Kopie.</value>
@@ -94,7 +106,7 @@
     <value>Panda bewahrt eine Kopie in Dokumente\Panda auf, damit du deinen Haushalt nach einer Neuinstallation zurückbekommst.</value>
   </data>
   <data name="Backup_Place_ICloud" xml:space="preserve">
-    <value>Panda bewahrt eine Kopie in deinem iCloud-Account auf, damit du deinen Haushalt nach einer Neuinstallation zurückbekommst.</value>
+    <value>Wenn iCloud für Panda aktiviert ist, liegt eine verschlüsselte Kopie in deinem iCloud-Account, damit du deinen Haushalt nach einer Neuinstallation zurückbekommst. Ohne iCloud funktioniert Panda genauso, nur ohne diese Kopie. Um sie auf einem anderen Gerät zurückzubekommen, aktiviere auch den iCloud-Schlüsselbund.</value>
   </data>
   <data name="Backup_Restore" xml:space="preserve">
     <value>Haushalt wiederherstellen</value>

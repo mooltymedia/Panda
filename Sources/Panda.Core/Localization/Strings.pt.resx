@@ -58,7 +58,7 @@
     <value>Todas as cópias do Panda em Documentos\Panda serão apagadas e a cópia automática vai parar. O seu lar continua neste aparelho, mas não poderá mais ser recuperado depois de reinstalar. Outro aparelho com a mesma conta pode refazer a própria cópia.</value>
   </data>
   <data name="Backup_Erase_Confirm_ICloud" xml:space="preserve">
-    <value>Todas as cópias do Panda no seu iCloud serão apagadas e a cópia automática vai parar. O seu lar continua neste aparelho, mas não poderá mais ser recuperado depois de reinstalar. Outro aparelho com a mesma conta pode refazer a própria cópia.</value>
+    <value>Todas as cópias do Panda no seu iCloud serão apagadas, desde que o iCloud esteja ativado para o Panda, e a cópia automática vai parar. O seu lar continua neste aparelho, mas não poderá mais ser recuperado depois de reinstalar. Outro aparelho com a mesma conta pode refazer a própria cópia.</value>
   </data>
   <data name="Backup_Erase_ICloud" xml:space="preserve">
     <value>Apagar a cópia do iCloud</value>
@@ -74,6 +74,18 @@
   </data>
   <data name="Backup_Last_Format" xml:space="preserve">
     <value>Última cópia: {0:d 'de' MMMM 'de' yyyy, HH:mm}</value>
+  </data>
+  <data name="Backup_Last_ICloud_Format" xml:space="preserve">
+    <value>Última cópia preparada para o iCloud: {0:d 'de' MMMM 'de' yyyy, HH:mm}</value>
+  </data>
+  <data name="Backup_Locked" xml:space="preserve">
+    <value>Este aparelho ainda não tem a chave para ler a cópia. Verifique se as Chaves do iCloud estão ativadas com a mesma conta Apple, espere um pouco e tente de novo. Se preferir, comece um novo lar.</value>
+  </data>
+  <data name="Backup_Locked_Retry" xml:space="preserve">
+    <value>Tentar de novo</value>
+  </data>
+  <data name="Backup_Locked_Title" xml:space="preserve">
+    <value>Existe uma cópia do seu lar</value>
   </data>
   <data name="Backup_Never" xml:space="preserve">
     <value>Ainda não há cópia.</value>
@@ -94,7 +106,7 @@
     <value>O Panda guarda uma cópia em Documentos\Panda para você recuperar o seu lar depois de reinstalar.</value>
   </data>
   <data name="Backup_Place_ICloud" xml:space="preserve">
-    <value>O Panda guarda uma cópia na sua conta do iCloud para você recuperar o seu lar depois de reinstalar.</value>
+    <value>Se o iCloud estiver ativado para o Panda, uma cópia criptografada fica na sua conta do iCloud para você recuperar o seu lar depois de reinstalar. Sem o iCloud, o Panda funciona do mesmo jeito, mas sem essa cópia. Para recuperá-la em outro aparelho, ative também as Chaves do iCloud.</value>
   </data>
   <data name="Backup_Restore" xml:space="preserve">
     <value>Recuperar este lar</value>

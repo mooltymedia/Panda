@@ -25,6 +25,8 @@ public static class MauiProgram
     private const string DataVariable = "Panda__DataDirectory";
 #if DEBUG
     private const string CloudVariable = "Panda__CloudDirectory";
+
+    private const string KeyringVariable = "Panda__KeyringDirectory";
 #endif
 
     public static MauiApp CreateMauiApp()
@@ -161,11 +163,13 @@ public static class MauiProgram
     {
 #if IOS
         services.AddSingleton<ICloudStore, ICloudKeyValueStore>();
+        services.AddSingleton<IBackupKeyring, ICloudKeychain>();
 #endif
 #if DEBUG
         if (Read(CloudVariable) is { } directory)
         {
             services.AddSingleton<ICloudStore>(new FolderCloudStore(directory));
+            services.AddSingleton<IBackupKeyring>(new FolderKeyring(Read(KeyringVariable) ?? Path.Combine(directory, "Clés")));
         }
 #endif
         if (services.Any(service => service.ServiceType == typeof(ICloudStore)))

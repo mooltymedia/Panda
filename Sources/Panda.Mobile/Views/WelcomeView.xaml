@@ -26,6 +26,14 @@
                 </VerticalStackLayout>
             </Border>
 
+            <Border Style="{StaticResource CardBox}" IsVisible="{Binding Backup.IsLocked}">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="{x:Static text:Strings.Backup_Locked_Title}" Style="{StaticResource SectionTitle}" />
+                    <Label Text="{x:Static text:Strings.Backup_Locked}" FontSize="15" />
+                    <Button Style="{StaticResource PrimaryButton}" Text="{x:Static text:Strings.Backup_Locked_Retry}" Command="{Binding Backup.RefreshOfferCommand}" Margin="0,4,0,0" />
+                </VerticalStackLayout>
+            </Border>
+
             <Border Style="{StaticResource CardBox}">
                 <views:ProfileEditor BindingContext="{Binding First}" Label="{x:Static text:Strings.Welcome_First_Label}" />
             </Border>

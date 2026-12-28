@@ -20,6 +20,9 @@ public partial class BackupViewModel(TimeProvider timeProvider, CloudBackup? bac
     public partial bool HasOffer { get; set; }
 
     [ObservableProperty]
+    public partial bool IsLocked { get; set; }
+
+    [ObservableProperty]
     public partial string OfferText { get; set; } = string.Empty;
 
     [ObservableProperty]
@@ -55,19 +58,24 @@ public partial class BackupViewModel(TimeProvider timeProvider, CloudBackup? bac
 
     private bool CanRestore => HasOffer;
 
+    [RelayCommand]
     public async Task RefreshOfferAsync()
     {
-        if (backup is null || RestoreCommand.IsRunning)
+        if (backup is not null && !RestoreCommand.IsRunning)
         {
-            return;
+            await ReadOfferAsync(backup);
         }
+    }
 
-        _offer = await ReadAsync(backup.FindOther);
+    private async Task ReadOfferAsync(CloudBackup copies)
+    {
+        _offer = await ReadAsync(copies.FindOther);
         OfferText = _offer is { } entry
             ? TextFormat.Fill(Strings.Backup_Offer_Format, string.Join(" · ", entry.Info.Members), ToLocal(entry.Info.SavedAt))
             : string.Empty;
         OfferHint = _offer is { Info: { WasShared: true, KeepsLink: false } } ? Strings.Backup_Offer_Shared : string.Empty;
         HasOffer = _offer is not null;
+        IsLocked = !HasOffer && await ReadAsync(() => (object?)(copies.HasLockedCopy() ? copies : null)) is not null;
     }
 
     public async Task RefreshStatusAsync()
@@ -80,7 +88,6 @@ public partial class BackupViewModel(TimeProvider timeProvider, CloudBackup? bac
         IsOn = backup.IsOn;
         IsEraseAsked = false;
         EraseError = string.Empty;
-        IsAvailable = await ReadAsync(() => (object?)(backup.IsSupported ? backup : null)) is not null;
         var isICloud = backup.Place == CloudBackupPlace.ICloud;
         Description = isICloud ? Strings.Backup_Place_ICloud : Strings.Backup_Place_Documents;
         EraseText = isICloud ? Strings.Backup_Erase_ICloud : Strings.Backup_Erase;
@@ -94,12 +101,26 @@ public partial class BackupViewModel(TimeProvider timeProvider, CloudBackup? bac
             Trace.TraceError(exception.ToString());
         }
 
+        await ShowStatusAsync();
+    }
+
+    public async Task ShowStatusAsync()
+    {
+        if (backup is null)
+        {
+            return;
+        }
+
+        IsAvailable = await ReadAsync(() => (object?)(backup.IsSupported ? backup : null)) is not null;
+        IsEraseAsked = IsEraseAsked && IsAvailable;
         var own = await ReadAsync(backup.FindOwn);
         Status = !backup.IsOn
             ? Strings.Backup_Off
             : backup.IsFull
             ? Strings.Backup_Full
-            : own is null ? Strings.Backup_Never : TextFormat.Fill(Strings.Backup_Last_Format, ToLocal(own.SavedAt));
+            : own is null ? Strings.Backup_Never : TextFormat.Fill(
+                backup.Place == CloudBackupPlace.ICloud ? Strings.Backup_Last_ICloud_Format : Strings.Backup_Last_Format,
+                ToLocal(own.SavedAt));
     }
 
     private static async Task<T?> ReadAsync<T>(Func<T?> read)
@@ -133,11 +154,13 @@ public partial class BackupViewModel(TimeProvider timeProvider, CloudBackup? bac
         {
             Trace.TraceError(exception.ToString());
             Error = Strings.Backup_Error;
+            await ReadOfferAsync(backup);
             return;
         }
 
         _offer = null;
         HasOffer = false;
+        IsLocked = false;
         HouseholdRestored?.Invoke(this, EventArgs.Empty);
     }
 

@@ -16,6 +16,8 @@ namespace Panda.Tests.Cloud;
 [Collection(TestApp.Collection)]
 public sealed class CloudBackupTests : IDisposable
 {
+    private readonly MemoryKeyring _keyring = new();
+
     private readonly string _directory = Path.Combine(Path.GetTempPath(), "panda-tests", $"copies-{Guid.NewGuid():N}");
 
     private static CancellationToken CancellationToken => TestContext.Current.CancellationToken;
@@ -187,6 +189,25 @@ public sealed class CloudBackupTests : IDisposable
         Assert.Equal(CloudBackupSaveResult.Saved, await backup.SaveAsync(CancellationToken));
     }
 
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public async Task AnotherICloudAccount_GetsACopyOnlyWhileTheBackupIsOn(bool isOn)
+    {
+        using var phone = await CreateHouseholdAsync(null);
+        using var backup = Open(phone, CloudBackupPlace.ICloud, "ancien", out var settings);
+        await backup.SaveAsync(CancellationToken);
+        File.Delete(Assert.Single(Directory.GetFiles(_directory)));
+        settings.Settings.KeepsBackup = isOn;
+
+        var result = await backup.SaveAsync(CancellationToken);
+
+        Assert.Equal(isOn ? CloudBackupSaveResult.Saved : CloudBackupSaveResult.TurnedOff, result);
+        Assert.Equal(isOn, backup.FindOwn() is not null);
+        Assert.Equal(["Léa", "Tom"], await phone.NamesAsync());
+        Assert.Equal(2, await phone.LiveTicksAsync());
+    }
+
     [Fact]
     public async Task Save_WithoutAnyProfile_LeavesTheOlderCopyAlone()
     {
@@ -200,6 +221,188 @@ public sealed class CloudBackupTests : IDisposable
     }
 
     [Fact]
+    public async Task ICloudCopy_ShowsNothingReadableAndKeepsOneKey()
+    {
+        using var phone = await CreateHouseholdAsync(null);
+        using var backup = Open(phone, CloudBackupPlace.ICloud, "ancien", out _);
+        await backup.SaveAsync(CancellationToken);
+        var path = Assert.Single(Directory.GetFiles(_directory));
+        var first = await File.ReadAllBytesAsync(path, CancellationToken);
+
+        Assert.Equal(-1, first.AsSpan().IndexOf("Members"u8));
+        Assert.Equal(-1, first.AsSpan().IndexOf("Tom"u8));
+        Assert.Equal(-1, first.AsSpan().IndexOf("L\u00E9a"u8));
+        Assert.Null(CloudBackupFile.ReadInfo(first));
+        var (id, key) = Assert.Single(_keyring.Keys);
+        Assert.Equal(-1, first.AsSpan().IndexOf(key));
+
+        await TickAsync(phone, 0, 18);
+        Assert.Equal(CloudBackupSaveResult.Saved, await backup.SaveAsync(CancellationToken));
+        Assert.Equal(id, Assert.Single(_keyring.Keys).Key);
+        Assert.Equal(3, backup.FindOwn()!.TickCount);
+        Assert.Equal(CloudBackupSaveResult.Unchanged, await backup.SaveAsync(CancellationToken));
+    }
+
+    [Fact]
+    public async Task Welcome_WithoutTheKey_SaysSoThenOffersTheCopyOnceItArrives()
+    {
+        using var old = await CreateHouseholdAsync(null);
+        await SaveAsync(old, CloudBackupPlace.ICloud);
+        var (id, key) = Assert.Single(_keyring.Keys);
+        _keyring.Keys.Clear();
+
+        using var app = await TestApp.CreateAsync(
+            withMembers: false,
+            createBackup: (household, sync, store) => Create(household, sync, store, CloudBackupPlace.ICloud, "nouveau"));
+        await app.Main.InitializeAsync(CancellationToken);
+        Assert.True(app.Main.IsWelcomeVisible);
+        Assert.False(app.Backup.HasOffer);
+        Assert.True(app.Backup.IsLocked);
+
+        _keyring.Fails = true;
+        await app.Backup.RefreshOfferCommand.ExecuteAsync(null);
+        Assert.False(app.Backup.HasOffer);
+        Assert.True(app.Backup.IsLocked);
+
+        _keyring.Fails = false;
+        _keyring.Keys.Add(id, key);
+        await app.Backup.RefreshOfferCommand.ExecuteAsync(null);
+        Assert.True(app.Backup.HasOffer);
+        Assert.False(app.Backup.IsLocked);
+
+        await app.Backup.RestoreCommand.ExecuteAsync(null);
+        await TestApp.WaitForAsync(() => !app.Main.IsWelcomeVisible);
+        Assert.Equal(["Léa", "Tom"], app.Session.Members.Select(member => member.Name));
+    }
+
+    [Fact]
+    public async Task NewHousehold_LeavesACopyWithoutItsKeyAlone()
+    {
+        using var old = await CreateHouseholdAsync(null);
+        await SaveAsync(old, CloudBackupPlace.ICloud);
+        var (id, key) = Assert.Single(_keyring.Keys);
+        _keyring.Keys.Clear();
+
+        using var fresh = await CreateHouseholdAsync(null);
+        using var backup = Open(fresh, CloudBackupPlace.ICloud, "nouveau", out _);
+        Assert.Equal(CloudBackupSaveResult.Saved, await backup.SaveAsync(CancellationToken));
+        Assert.True(backup.HasLockedCopy());
+        Assert.Equal(2, Directory.GetFiles(_directory).Length);
+
+        _keyring.Keys.Add(id, key);
+        Assert.False(backup.HasLockedCopy());
+        Assert.NotNull(backup.FindOther());
+    }
+
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public async Task KeychainOutOfOrder_SendsNothing(bool fails)
+    {
+        _keyring.Fails = fails;
+        _keyring.Forgets = !fails;
+        using var app = await TestApp.CreateAsync(
+            createBackup: (household, sync, store) => Create(household, sync, store, CloudBackupPlace.ICloud, "nouveau"));
+        await app.Main.InitializeAsync(CancellationToken);
+
+        await app.Backup.RefreshStatusAsync();
+
+        Assert.False(Directory.Exists(_directory));
+        Assert.Equal(Strings.Backup_Never, app.Backup.Status);
+
+        _keyring.Fails = false;
+        _keyring.Forgets = false;
+        await app.Backup.RefreshStatusAsync();
+        Assert.Single(Directory.GetFiles(_directory));
+    }
+
+    [Fact]
+    public async Task KeychainOutOfOrder_KeepsTheOlderCopyAndItsKey()
+    {
+        using var phone = await CreateHouseholdAsync(null);
+        using var backup = Open(phone, CloudBackupPlace.ICloud, "ancien", out _);
+        await backup.SaveAsync(CancellationToken);
+        await TickAsync(phone, 0, 18);
+
+        _keyring.Fails = true;
+        await Assert.ThrowsAsync<InvalidOperationException>(() => backup.SaveAsync(CancellationToken));
+
+        _keyring.Fails = false;
+        Assert.Equal(2, backup.FindOwn()!.TickCount);
+        Assert.Equal(CloudBackupSaveResult.Saved, await backup.SaveAsync(CancellationToken));
+        Assert.Single(_keyring.Keys);
+    }
+
+    [Fact]
+    public async Task LostKey_IsReplacedAtTheNextSave()
+    {
+        using var phone = await CreateHouseholdAsync(null);
+        using var backup = Open(phone, CloudBackupPlace.ICloud, "ancien", out _);
+        await backup.SaveAsync(CancellationToken);
+        _keyring.Keys.Clear();
+
+        Assert.Equal(CloudBackupSaveResult.Saved, await backup.SaveAsync(CancellationToken));
+        Assert.Equal(2, backup.FindOwn()!.TickCount);
+    }
+
+    [Fact]
+    public async Task ClearCopies_AreReadThenEncrypted()
+    {
+        using var old = await CreateHouseholdAsync(null);
+        await SaveAsync(old, CloudBackupPlace.Documents);
+        using var phone = await CreateHouseholdAsync(null);
+        using (var clear = Open(phone, CloudBackupPlace.Documents, "nouveau", out _))
+        {
+            await clear.SaveAsync(CancellationToken);
+        }
+
+        using var backup = Open(phone, CloudBackupPlace.ICloud, "nouveau", out _);
+        Assert.NotNull(backup.FindOwn());
+        Assert.NotNull(backup.FindOther());
+        Assert.Equal(CloudBackupSaveResult.Saved, await backup.SaveAsync(CancellationToken));
+
+        Assert.All(Directory.GetFiles(_directory), path => Assert.True(CloudBackupSeal.IsSealed(File.ReadAllBytes(path))));
+        Assert.Equal(["Léa", "Tom"], backup.FindOther()!.Info.Members);
+
+        using var fresh = await SyncedDevice.CreateAsync(null);
+        using var restored = Open(fresh, CloudBackupPlace.ICloud, "autre", out _);
+        await restored.RestoreAsync(restored.FindOther()!, CancellationToken);
+        Assert.Equal(["Léa", "Tom"], await fresh.NamesAsync());
+    }
+
+    [Theory]
+    [InlineData(10)]
+    [InlineData(30)]
+    [InlineData(-1)]
+    public async Task ChangedICloudCopy_IsNeitherOfferedNorLockedOut(int position)
+    {
+        using var old = await CreateHouseholdAsync(null);
+        await SaveAsync(old, CloudBackupPlace.ICloud);
+        var path = Assert.Single(Directory.GetFiles(_directory));
+        var content = await File.ReadAllBytesAsync(path, CancellationToken);
+        content[position < 0 ? content.Length - 1 : position] ^= 1;
+        await File.WriteAllBytesAsync(path, content, CancellationToken);
+        using var fresh = await SyncedDevice.CreateAsync(null);
+        using var backup = Open(fresh, CloudBackupPlace.ICloud, "nouveau", out _);
+
+        Assert.Null(backup.FindOther());
+        Assert.Equal(position == 10, backup.HasLockedCopy());
+    }
+
+    [Fact]
+    public async Task RefusedCopy_WithSettingsThatCannotBeSaved_DoesNotCrash()
+    {
+        using var phone = await CreateHouseholdAsync(null);
+        var store = new LimitedCloudStore(new FolderCloudStore(_directory));
+        using var backup = Create(phone.Household, phone.Service, new BrokenSettingsStore(), CloudBackupPlace.ICloud, "ancien", store: store);
+
+        store.Refuse();
+
+        Assert.True(backup.IsFull);
+        Assert.Equal(CloudBackupSaveResult.Saved, await backup.SaveAsync(CancellationToken));
+    }
+
+    [Fact]
     public async Task Save_TooLargeForICloud_SaysSo()
     {
         using var phone = await CreateHouseholdAsync(null);
@@ -208,6 +411,7 @@ public sealed class CloudBackupTests : IDisposable
         Assert.Equal(CloudBackupSaveResult.TooLarge, await backup.SaveAsync(CancellationToken));
         Assert.True(backup.IsFull);
         Assert.Null(backup.FindOwn());
+        Assert.Empty(_keyring.Keys);
     }
 
     [Fact]
@@ -232,18 +436,99 @@ public sealed class CloudBackupTests : IDisposable
     public async Task Restore_OfADamagedCopy_ChangesNothing()
     {
         using var old = await CreateHouseholdAsync(null);
-        await SaveAsync(old, CloudBackupPlace.ICloud);
+        await SaveAsync(old, CloudBackupPlace.Documents);
         var path = Assert.Single(Directory.GetFiles(_directory));
         var content = await File.ReadAllBytesAsync(path, CancellationToken);
         await File.WriteAllBytesAsync(path, content[..(content.Length / 2)], CancellationToken);
 
         using var fresh = await SyncedDevice.CreateAsync(null);
-        using var backup = Open(fresh, CloudBackupPlace.ICloud, "nouveau", out var settings);
+        using var backup = Open(fresh, CloudBackupPlace.Documents, "nouveau", out var settings);
         await Assert.ThrowsAnyAsync<Exception>(() => backup.RestoreAsync(backup.FindOther()!, CancellationToken));
 
         Assert.Empty(await fresh.NamesAsync());
         Assert.Equal(0, settings.SaveCount);
         Assert.True(File.Exists(path));
+    }
+
+    [Fact]
+    public async Task Restore_StaysDoneWhenTheNewCopyCannotBeWritten()
+    {
+        using var old = await CreateHouseholdAsync(null);
+        await SaveAsync(old, CloudBackupPlace.ICloud);
+        using var fresh = await SyncedDevice.CreateAsync(null);
+        var store = new LimitedCloudStore(new FolderCloudStore(_directory)) { FailsToWrite = true };
+        using var backup = Create(fresh.Household, fresh.Service, new RecordingSettingsStore(), CloudBackupPlace.ICloud, "nouveau", store: store);
+
+        await backup.RestoreAsync(backup.FindOther()!, CancellationToken);
+
+        Assert.Equal(["Léa", "Tom"], await fresh.NamesAsync());
+        Assert.Equal(2, await fresh.LiveTicksAsync());
+        Assert.NotNull(backup.FindOther());
+
+        store.FailsToWrite = false;
+        Assert.Equal(CloudBackupSaveResult.Saved, await backup.SaveAsync(CancellationToken));
+    }
+
+    [Fact]
+    public async Task Welcome_ClosesTheOfferWhenTheCopyDisappears()
+    {
+        using var old = await CreateHouseholdAsync(null);
+        await SaveAsync(old, CloudBackupPlace.ICloud);
+        using var app = await TestApp.CreateAsync(
+            withMembers: false,
+            createBackup: (household, sync, store) => Create(household, sync, store, CloudBackupPlace.ICloud, "nouveau"));
+        await app.Main.InitializeAsync(CancellationToken);
+        Assert.True(app.Backup.HasOffer);
+
+        File.Delete(Assert.Single(Directory.GetFiles(_directory)));
+        await app.Backup.RestoreCommand.ExecuteAsync(null);
+
+        Assert.False(app.Backup.HasOffer);
+        Assert.True(app.Main.IsWelcomeVisible);
+    }
+
+    [Fact]
+    public async Task Settings_CloseTheConfirmationWhenICloudDisappears()
+    {
+        var cloud = new LimitedCloudStore(new FolderCloudStore(_directory));
+        using var app = await TestApp.CreateAsync(
+            createBackup: (household, sync, store) => Create(household, sync, store, CloudBackupPlace.ICloud, "nouveau", store: cloud));
+        await app.Main.InitializeAsync(CancellationToken);
+        await app.Backup.RefreshStatusAsync();
+        Assert.StartsWith("Dernière copie préparée pour iCloud : ", app.Backup.Status, StringComparison.Ordinal);
+        app.Backup.AskEraseCommand.Execute(null);
+        await app.Backup.ShowStatusAsync();
+        Assert.True(app.Backup.IsEraseAsked);
+
+        cloud.IsSupported = false;
+        await app.Backup.ShowStatusAsync();
+
+        Assert.False(app.Backup.IsEraseAsked);
+        Assert.False(app.Backup.IsAvailable);
+    }
+
+    [Fact]
+    public async Task RefusedCopy_IsRememberedAndTriedAgainAfterARestart()
+    {
+        using var phone = await CreateHouseholdAsync(null);
+        var store = new LimitedCloudStore(new FolderCloudStore(_directory));
+        var settings = new RecordingSettingsStore();
+        using (var backup = Create(phone.Household, phone.Service, settings, CloudBackupPlace.ICloud, "ancien", store: store))
+        {
+            await backup.SaveAsync(CancellationToken);
+            Assert.False(backup.IsFull);
+            store.Refuse();
+            Assert.True(backup.IsFull);
+        }
+
+        var saves = settings.SaveCount;
+        store.Accept();
+        using var restarted = Create(phone.Household, phone.Service, settings, CloudBackupPlace.ICloud, "ancien", store: store);
+        Assert.True(restarted.IsFull);
+        Assert.Equal(CloudBackupSaveResult.Saved, await restarted.SaveAsync(CancellationToken));
+        Assert.False(restarted.IsFull);
+        Assert.Equal(saves + 1, settings.SaveCount);
+        Assert.Equal(CloudBackupSaveResult.Unchanged, await restarted.SaveAsync(CancellationToken));
     }
 
     [Fact]
@@ -289,6 +574,7 @@ public sealed class CloudBackupTests : IDisposable
         await backup.EraseAsync(CancellationToken);
 
         Assert.Empty(Directory.GetFiles(_directory));
+        Assert.Empty(_keyring.Keys);
         Assert.False(settings.Settings.KeepsBackup);
         Assert.Equal(1, settings.SaveCount);
         await TickAsync(phone, 0, 18);
@@ -351,6 +637,30 @@ public sealed class CloudBackupTests : IDisposable
         Assert.Single(Directory.GetFiles(_directory));
     }
 
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public async Task WithoutICloud_TheAppStartsAndKeepsTicks(bool throws)
+    {
+        using var app = await TestApp.CreateAsync(
+            withMembers: false,
+            createBackup: (household, sync, store) =>
+                Create(household, sync, store, CloudBackupPlace.ICloud, "nouveau", store: new MissingCloudStore(throws)));
+        await app.Main.InitializeAsync(CancellationToken);
+        Assert.True(app.Main.IsWelcomeVisible);
+        Assert.False(app.Welcome.Backup.HasOffer);
+
+        app.Welcome.First.Name = "Léa";
+        app.Welcome.Second.Name = "Tom";
+        await app.Welcome.StartCommand.ExecuteAsync(null);
+        await TestApp.WaitForAsync(() => !app.Main.IsWelcomeVisible);
+
+        app.Main.OpenSettingsCommand.Execute(null);
+        await app.Backup.RefreshStatusAsync();
+        Assert.False(app.Backup.IsAvailable);
+        Assert.Equal(["Léa", "Tom"], app.Session.Members.Select(member => member.Name));
+    }
+
     [Fact]
     public async Task Welcome_WithoutACopy_OffersNothing()
     {
@@ -372,6 +682,7 @@ public sealed class CloudBackupTests : IDisposable
                 var date = new DateTimeOffset(2026, 12, 28, 14, 5, 0, TimeSpan.Zero);
                 Assert.Contains("2026", TextFormat.Fill(Strings.Backup_Offer_Format, "Léa", date), StringComparison.Ordinal);
                 Assert.Contains("05", TextFormat.Fill(Strings.Backup_Last_Format, date), StringComparison.Ordinal);
+                Assert.Contains("05", TextFormat.Fill(Strings.Backup_Last_ICloud_Format, date), StringComparison.Ordinal);
             }
         }
         finally
@@ -451,12 +762,12 @@ public sealed class CloudBackupTests : IDisposable
     }
 
     private CloudBackup Create(
-        TestHousehold household, SyncService sync, IPandaSettingsStore settings, CloudBackupPlace place, string id, int? capacity = null)
+        TestHousehold household, SyncService sync, IPandaSettingsStore settings, CloudBackupPlace place, string id, int? capacity = null, ICloudStore? store = null, IBackupKeyring? keyring = null)
     {
         var options = new CloudBackupOptions(place, id, Path.Combine(household.Database.Directory, "travail"));
         var factory = household.Database.ConnectionFactory;
         return new CloudBackup(
-            new FolderCloudStore(_directory),
+            store ?? new FolderCloudStore(_directory),
             capacity is { } limit ? options with { Capacity = limit } : options,
             factory,
             new DatabaseMigrator(factory, household.Database.BackupsDirectory, household.Clock),
@@ -464,6 +775,104 @@ public sealed class CloudBackupTests : IDisposable
             new DatabaseBackup(factory, household.Database.BackupsDirectory, household.Clock),
             sync,
             settings,
-            household.Clock);
+            household.Clock,
+            keyring ?? _keyring);
+    }
+
+    private sealed class MemoryKeyring : IBackupKeyring
+    {
+        public Dictionary<string, byte[]> Keys { get; } = [];
+
+        public bool Fails { get; set; }
+
+        public bool Forgets { get; set; }
+
+        public byte[]? Read(string id) => Fails ? throw new InvalidOperationException("Trousseau") : Keys.GetValueOrDefault(id);
+
+        public void Write(string id, byte[] key)
+        {
+            if (Fails)
+            {
+                throw new InvalidOperationException("Trousseau");
+            }
+
+            if (!Forgets)
+            {
+                Keys.Add(id, key);
+            }
+        }
+
+        public void Clear()
+        {
+            if (Fails)
+            {
+                throw new InvalidOperationException("Trousseau");
+            }
+
+            Keys.Clear();
+        }
+    }
+
+    private sealed class LimitedCloudStore(ICloudStore inner) : ICloudStore
+    {
+        public event EventHandler? Changed;
+
+        public bool FailsToWrite { get; set; }
+
+        public bool IsSupported { get; set; } = true;
+
+        public bool IsFull { get; private set; }
+
+        public IReadOnlyList<string> Keys => inner.Keys;
+
+        public byte[]? Read(string key) => inner.Read(key);
+
+        public void Write(string key, byte[] content)
+        {
+            if (FailsToWrite)
+            {
+                throw new IOException("iCloud");
+            }
+
+            inner.Write(key, content);
+        }
+
+        public void Remove(string key) => inner.Remove(key);
+
+        public void Accept() => IsFull = false;
+
+        public void Refuse()
+        {
+            IsFull = true;
+            Changed?.Invoke(this, EventArgs.Empty);
+        }
+    }
+
+    private sealed class BrokenSettingsStore : IPandaSettingsStore
+    {
+        public PandaSettings Settings { get; } = new();
+
+        public void Save() => throw new IOException("Réglages");
+    }
+
+    private sealed class MissingCloudStore(bool throws) : ICloudStore
+    {
+        public event EventHandler? Changed
+        {
+            add { }
+            remove { }
+        }
+
+        public bool IsSupported => throws ? throw new InvalidOperationException("iCloud") : false;
+
+        public bool IsFull => false;
+
+        public IReadOnlyList<string> Keys => throw new InvalidOperationException("iCloud");
+
+        public byte[]? Read(string key) => throw new InvalidOperationException("iCloud");
+
+        public void Write(string key, byte[] content) => throw new InvalidOperationException("iCloud");
+
+        public void Remove(string key) => throw new InvalidOperationException("iCloud");
     }
 }

@@ -45,6 +45,22 @@ public sealed class PandaSettingsTests
     }
 
     [Fact]
+    public async Task Save_FromSeveralThreads_KeepsAValidFile()
+    {
+        using var database = new TemporaryDatabase();
+        var filePath = Path.Combine(database.Directory, PandaSettingsFile.FileName);
+        var store = new PandaSettingsStore(new PandaSettings { Language = "de" }, filePath);
+
+        await Parallel.ForAsync(0, 100, TestContext.Current.CancellationToken, (_, _) =>
+        {
+            store.Save();
+            return ValueTask.CompletedTask;
+        });
+
+        Assert.Equal("de", PandaSettingsFile.Load(filePath).Language);
+    }
+
+    [Fact]
     public void Load_ReadsBackWhatWasSaved()
     {
         using var database = new TemporaryDatabase();
@@ -57,6 +73,7 @@ public sealed class PandaSettingsTests
             Animations = false,
             CheckForUpdates = false,
             KeepsBackup = false,
+            IsBackupRefused = true,
             ActiveMemberId = "abc",
             CelebratedWeek = "2026-12-21",
         };
@@ -70,6 +87,7 @@ public sealed class PandaSettingsTests
         Assert.False(loaded.Animations);
         Assert.False(loaded.CheckForUpdates);
         Assert.False(loaded.KeepsBackup);
+        Assert.True(loaded.IsBackupRefused);
         Assert.Equal("abc", loaded.ActiveMemberId);
         Assert.Equal("2026-12-21", loaded.CelebratedWeek);
     }
@@ -97,6 +115,7 @@ public sealed class PandaSettingsTests
         Assert.True(loaded.Animations);
         Assert.True(loaded.CheckForUpdates);
         Assert.True(loaded.KeepsBackup);
+        Assert.False(loaded.IsBackupRefused);
     }
 
     [Fact]

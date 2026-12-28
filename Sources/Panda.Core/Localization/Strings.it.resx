@@ -58,7 +58,7 @@
     <value>Tutte le copie di Panda in Documenti\Panda saranno eliminate e la copia automatica si fermerà. La tua famiglia resta su questo dispositivo, ma una reinstallazione non potrà più recuperarla. Un altro dispositivo con lo stesso account può rifare la propria copia.</value>
   </data>
   <data name="Backup_Erase_Confirm_ICloud" xml:space="preserve">
-    <value>Tutte le copie di Panda nel tuo iCloud saranno eliminate e la copia automatica si fermerà. La tua famiglia resta su questo dispositivo, ma una reinstallazione non potrà più recuperarla. Un altro dispositivo con lo stesso account può rifare la propria copia.</value>
+    <value>Tutte le copie di Panda nel tuo iCloud saranno eliminate, purché iCloud sia attivo per Panda, e la copia automatica si fermerà. La tua famiglia resta su questo dispositivo, ma una reinstallazione non potrà più recuperarla. Un altro dispositivo con lo stesso account può rifare la propria copia.</value>
   </data>
   <data name="Backup_Erase_ICloud" xml:space="preserve">
     <value>Elimina la copia iCloud</value>
@@ -74,6 +74,18 @@
   </data>
   <data name="Backup_Last_Format" xml:space="preserve">
     <value>Ultima copia: {0:d MMMM yyyy, HH:mm}</value>
+  </data>
+  <data name="Backup_Last_ICloud_Format" xml:space="preserve">
+    <value>Ultima copia preparata per iCloud: {0:d MMMM yyyy, HH:mm}</value>
+  </data>
+  <data name="Backup_Locked" xml:space="preserve">
+    <value>Questo dispositivo non ha ancora la chiave per leggerla. Controlla che il portachiavi iCloud sia attivo con lo stesso account Apple, aspetta un momento e riprova. Altrimenti puoi iniziare una nuova famiglia.</value>
+  </data>
+  <data name="Backup_Locked_Retry" xml:space="preserve">
+    <value>Riprova</value>
+  </data>
+  <data name="Backup_Locked_Title" xml:space="preserve">
+    <value>Esiste una copia della tua famiglia</value>
   </data>
   <data name="Backup_Never" xml:space="preserve">
     <value>Ancora nessuna copia.</value>
@@ -94,7 +106,7 @@
     <value>Panda conserva una copia in Documenti\Panda, per ritrovare la tua famiglia dopo una reinstallazione.</value>
   </data>
   <data name="Backup_Place_ICloud" xml:space="preserve">
-    <value>Panda conserva una copia nel tuo account iCloud, per ritrovare la tua famiglia dopo una reinstallazione.</value>
+    <value>Se iCloud è attivo per Panda, una copia cifrata viene conservata nel tuo account iCloud, per ritrovare la tua famiglia dopo una reinstallazione. Senza iCloud, Panda funziona allo stesso modo, ma senza questa copia. Per recuperarla su un altro dispositivo, attiva anche il portachiavi iCloud.</value>
   </data>
   <data name="Backup_Restore" xml:space="preserve">
     <value>Recupera questa famiglia</value>

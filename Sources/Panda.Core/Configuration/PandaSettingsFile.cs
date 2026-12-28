@@ -8,6 +8,8 @@ public static class PandaSettingsFile
 {
     public const string FileName = "config.json";
 
+    private static readonly Lock Gate = new();
+
     private static readonly JsonSerializerOptions SerializerOptions = new()
     {
         WriteIndented = true,
@@ -62,6 +64,7 @@ public static class PandaSettingsFile
         settings.Animations = ReadFlag(section, nameof(PandaSettings.Animations), settings.Animations);
         settings.CheckForUpdates = ReadFlag(section, nameof(PandaSettings.CheckForUpdates), settings.CheckForUpdates);
         settings.KeepsBackup = ReadFlag(section, nameof(PandaSettings.KeepsBackup), settings.KeepsBackup);
+        settings.IsBackupRefused = ReadFlag(section, nameof(PandaSettings.IsBackupRefused), settings.IsBackupRefused);
         settings.ActiveMemberId = ReadText(section, nameof(PandaSettings.ActiveMemberId), settings.ActiveMemberId);
         settings.CelebratedWeek = ReadText(section, nameof(PandaSettings.CelebratedWeek), settings.CelebratedWeek);
         return settings;
@@ -79,6 +82,7 @@ public static class PandaSettingsFile
             section[nameof(PandaSettings.Animations)] = settings.Animations;
             section[nameof(PandaSettings.CheckForUpdates)] = settings.CheckForUpdates;
             section[nameof(PandaSettings.KeepsBackup)] = settings.KeepsBackup;
+            section[nameof(PandaSettings.IsBackupRefused)] = settings.IsBackupRefused;
             section[nameof(PandaSettings.ActiveMemberId)] = settings.ActiveMemberId;
             section[nameof(PandaSettings.CelebratedWeek)] = settings.CelebratedWeek;
         });
@@ -92,18 +96,21 @@ public static class PandaSettingsFile
 
     private static void Update(string filePath, Action<JsonObject> apply)
     {
-        var document = File.Exists(filePath)
-            ? JsonNode.Parse(File.ReadAllText(filePath)) as JsonObject ?? []
-            : [];
-
-        if (document[PandaSettings.SectionName] is not JsonObject section)
+        lock (Gate)
         {
-            section = [];
-            document[PandaSettings.SectionName] = section;
-        }
+            var document = File.Exists(filePath)
+                ? JsonNode.Parse(File.ReadAllText(filePath)) as JsonObject ?? []
+                : [];
 
-        apply(section);
-        Write(filePath, document);
+            if (document[PandaSettings.SectionName] is not JsonObject section)
+            {
+                section = [];
+                document[PandaSettings.SectionName] = section;
+            }
+
+            apply(section);
+            Write(filePath, document);
+        }
     }
 
     private static void Write(string filePath, JsonObject document)

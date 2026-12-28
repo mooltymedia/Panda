@@ -58,7 +58,7 @@
     <value>All Panda copies in Documents\Panda will be erased and automatic copies will stop. Your household stays on this device, but reinstalling will no longer be able to bring it back. Another device on the same account can make its own copy again.</value>
   </data>
   <data name="Backup_Erase_Confirm_ICloud" xml:space="preserve">
-    <value>All Panda copies in your iCloud will be erased and automatic copies will stop. Your household stays on this device, but reinstalling will no longer be able to bring it back. Another device on the same account can make its own copy again.</value>
+    <value>All Panda copies in your iCloud will be erased, as long as iCloud is turned on for Panda, and automatic copies will stop. Your household stays on this device, but reinstalling will no longer be able to bring it back. Another device on the same account can make its own copy again.</value>
   </data>
   <data name="Backup_Erase_ICloud" xml:space="preserve">
     <value>Erase the iCloud copy</value>
@@ -74,6 +74,18 @@
   </data>
   <data name="Backup_Last_Format" xml:space="preserve">
     <value>Last copy: {0:MMMM d, yyyy, h:mm tt}</value>
+  </data>
+  <data name="Backup_Last_ICloud_Format" xml:space="preserve">
+    <value>Last copy prepared for iCloud: {0:MMMM d, yyyy, h:mm tt}</value>
+  </data>
+  <data name="Backup_Locked" xml:space="preserve">
+    <value>This device doesn't have the key to read it yet. Check that iCloud Keychain is on with the same Apple Account, wait a moment, then try again. Otherwise, you can start a new household.</value>
+  </data>
+  <data name="Backup_Locked_Retry" xml:space="preserve">
+    <value>Try again</value>
+  </data>
+  <data name="Backup_Locked_Title" xml:space="preserve">
+    <value>A copy of your household exists</value>
   </data>
   <data name="Backup_Never" xml:space="preserve">
     <value>No copy yet.</value>
@@ -94,7 +106,7 @@
     <value>Panda keeps a copy in Documents\Panda, so you can get your household back after reinstalling.</value>
   </data>
   <data name="Backup_Place_ICloud" xml:space="preserve">
-    <value>Panda keeps a copy in your iCloud account, so you can get your household back after reinstalling.</value>
+    <value>If iCloud is on for Panda, an encrypted copy is kept in your iCloud account so you can get your household back after reinstalling. Without iCloud, Panda works the same, just without this copy. To get it back on another device, turn on iCloud Keychain too.</value>
   </data>
   <data name="Backup_Restore" xml:space="preserve">
     <value>Restore this household</value>

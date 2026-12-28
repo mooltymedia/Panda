@@ -58,7 +58,7 @@
     <value>Se borrarán todas las copias de Panda en Documentos\Panda y se detendrá la copia automática. Tu hogar se queda en este dispositivo, pero ya no podrás recuperarlo después de reinstalar. Otro dispositivo con la misma cuenta puede volver a hacer su propia copia.</value>
   </data>
   <data name="Backup_Erase_Confirm_ICloud" xml:space="preserve">
-    <value>Se borrarán todas las copias de Panda en tu iCloud y se detendrá la copia automática. Tu hogar se queda en este dispositivo, pero ya no podrás recuperarlo después de reinstalar. Otro dispositivo con la misma cuenta puede volver a hacer su propia copia.</value>
+    <value>Se borrarán todas las copias de Panda en tu iCloud, siempre que iCloud esté activado para Panda, y se detendrá la copia automática. Tu hogar se queda en este dispositivo, pero ya no podrás recuperarlo después de reinstalar. Otro dispositivo con la misma cuenta puede volver a hacer su propia copia.</value>
   </data>
   <data name="Backup_Erase_ICloud" xml:space="preserve">
     <value>Borrar la copia de iCloud</value>
@@ -74,6 +74,18 @@
   </data>
   <data name="Backup_Last_Format" xml:space="preserve">
     <value>Última copia: {0:d 'de' MMMM 'de' yyyy, HH:mm}</value>
+  </data>
+  <data name="Backup_Last_ICloud_Format" xml:space="preserve">
+    <value>Última copia preparada para iCloud: {0:d 'de' MMMM 'de' yyyy, HH:mm}</value>
+  </data>
+  <data name="Backup_Locked" xml:space="preserve">
+    <value>Este dispositivo todavía no tiene la clave para leerla. Comprueba que el llavero de iCloud esté activado con la misma cuenta de Apple, espera un momento y vuelve a intentarlo. Si no, puedes empezar un hogar nuevo.</value>
+  </data>
+  <data name="Backup_Locked_Retry" xml:space="preserve">
+    <value>Reintentar</value>
+  </data>
+  <data name="Backup_Locked_Title" xml:space="preserve">
+    <value>Hay una copia de tu hogar</value>
   </data>
   <data name="Backup_Never" xml:space="preserve">
     <value>Todavía no hay ninguna copia.</value>
@@ -94,7 +106,7 @@
     <value>Panda guarda una copia en Documentos\Panda para que recuperes tu hogar después de reinstalar.</value>
   </data>
   <data name="Backup_Place_ICloud" xml:space="preserve">
-    <value>Panda guarda una copia en tu cuenta de iCloud para que recuperes tu hogar después de reinstalar.</value>
+    <value>Si iCloud está activado para Panda, se guarda una copia cifrada en tu cuenta de iCloud para que recuperes tu hogar después de reinstalar. Sin iCloud, Panda funciona igual, pero sin esta copia. Para recuperarla en otro dispositivo, activa también el llavero de iCloud.</value>
   </data>
   <data name="Backup_Restore" xml:space="preserve">
     <value>Recuperar este hogar</value>

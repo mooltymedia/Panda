@@ -14,5 +14,7 @@ public sealed record CloudBackupOptions(CloudBackupPlace Place, string Installat
 
     public bool KeepsLink => Place == CloudBackupPlace.ICloud;
 
+    public bool IsEncrypted => Place == CloudBackupPlace.ICloud;
+
     public int Capacity { get; init; } = Place == CloudBackupPlace.ICloud ? ICloudCapacity : DocumentsCapacity;
 }

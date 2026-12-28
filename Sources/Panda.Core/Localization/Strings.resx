@@ -58,7 +58,7 @@
     <value>Toutes les copies de Panda dans Documents\Panda seront effacées et la copie automatique s'arrêtera. Ton foyer reste sur cet appareil, mais une réinstallation ne pourra plus le reprendre. Un autre appareil avec le même compte peut refaire sa propre copie.</value>
   </data>
   <data name="Backup_Erase_Confirm_ICloud" xml:space="preserve">
-    <value>Toutes les copies de Panda dans ton iCloud seront effacées et la copie automatique s'arrêtera. Ton foyer reste sur cet appareil, mais une réinstallation ne pourra plus le reprendre. Un autre appareil avec le même compte peut refaire sa propre copie.</value>
+    <value>Toutes les copies de Panda dans ton iCloud seront effacées, à condition qu'iCloud soit activé pour Panda, et la copie automatique s'arrêtera. Ton foyer reste sur cet appareil, mais une réinstallation ne pourra plus le reprendre. Un autre appareil avec le même compte peut refaire sa propre copie.</value>
   </data>
   <data name="Backup_Erase_ICloud" xml:space="preserve">
     <value>Effacer la copie iCloud</value>
@@ -74,6 +74,18 @@
   </data>
   <data name="Backup_Last_Format" xml:space="preserve">
     <value>Dernière copie : {0:d MMMM yyyy, HH:mm}</value>
+  </data>
+  <data name="Backup_Last_ICloud_Format" xml:space="preserve">
+    <value>Dernière copie préparée pour iCloud : {0:d MMMM yyyy, HH:mm}</value>
+  </data>
+  <data name="Backup_Locked" xml:space="preserve">
+    <value>Cet appareil n'a pas encore la clé pour la lire. Vérifie que le trousseau iCloud est activé avec le même compte Apple, patiente un peu, puis réessaie. Sinon, tu peux commencer un nouveau foyer.</value>
+  </data>
+  <data name="Backup_Locked_Retry" xml:space="preserve">
+    <value>Réessayer</value>
+  </data>
+  <data name="Backup_Locked_Title" xml:space="preserve">
+    <value>Une copie de ton foyer existe</value>
   </data>
   <data name="Backup_Never" xml:space="preserve">
     <value>Pas encore de copie.</value>
@@ -94,7 +106,7 @@
     <value>Panda garde une copie dans Documents\Panda, pour retrouver ton foyer après une réinstallation.</value>
   </data>
   <data name="Backup_Place_ICloud" xml:space="preserve">
-    <value>Panda garde une copie dans ton compte iCloud, pour retrouver ton foyer après une réinstallation.</value>
+    <value>Si iCloud est activé pour Panda, une copie chiffrée est gardée dans ton compte iCloud pour retrouver ton foyer après une réinstallation. Sans iCloud, Panda marche pareil, mais sans cette copie. Pour la reprendre sur un autre appareil, active aussi le trousseau iCloud.</value>
   </data>
   <data name="Backup_Restore" xml:space="preserve">
     <value>Reprendre ce foyer</value>

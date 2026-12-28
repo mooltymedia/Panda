@@ -1,3 +1,4 @@
+using Dapper;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.Data.Sqlite;
@@ -52,6 +53,12 @@ internal sealed class LocalServer : IAsyncDisposable
             await _app.DisposeAsync();
             _app = null;
         }
+    }
+
+    public async Task<List<string>> ReadInvitesAsync()
+    {
+        await using var connection = new SqliteConnection($"Data Source={Path.Combine(_directory, ServerStore.DatabaseFileName)};Mode=ReadOnly");
+        return [.. await connection.QueryAsync<string>("SELECT code_hash FROM invites ORDER BY code_hash;")];
     }
 
     public async Task LoseDataAsync()

@@ -143,9 +143,15 @@ public partial class App : Application
         Dispatcher.Dispatch(() => _ = ReloadAsync());
 
     private void OnBackupChanged(object? sender, EventArgs e) =>
-        Dispatcher.Dispatch(() => _ = _main is { IsWelcomeVisible: true } main ? main.Backup.RefreshOfferAsync() : Task.CompletedTask);
+        Dispatcher.Dispatch(() => _ = _main is { IsWelcomeVisible: true } main
+            ? main.Backup.RefreshOfferAsync()
+            : _main?.Backup.ShowStatusAsync());
 
-    private void OnResumed(object? sender, EventArgs e) => _ = ReloadAsync();
+    private void OnResumed(object? sender, EventArgs e)
+    {
+        _ = ReloadAsync();
+        OnBackupChanged(this, EventArgs.Empty);
+    }
 
     private void OnStopped(object? sender, EventArgs e)
     {
