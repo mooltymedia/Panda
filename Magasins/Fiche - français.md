@@ -49,6 +49,10 @@ Pas de compte, pas de publicité, pas d'achat. Le partage est chiffré de bout e
 
 En français, anglais, espagnol, portugais, allemand et italien.
 
+## App Store
+
+Même description, sans citer Android : Apple refuse en général qu'une fiche parle d'une autre plateforme mobile. La phrase "Vos croix se retrouvent des deux côtés, même entre un iPhone, un Android et un PC." devient "Vos croix se retrouvent des deux côtés.".
+
 ## Microsoft Store
 
 Même description, avec "Un appui" remplacé par "Un clic", "touche la tâche" par "clique sur la tâche" et "UN APPUI, C'EST COCHÉ" par "UN CLIC, C'EST COCHÉ".
@@ -56,6 +60,12 @@ Même description, avec "Un appui" remplacé par "Un clic", "touche la tâche" p
 Tant que les versions iPhone et Android ne sont pas publiées, la phrase "Vos croix se retrouvent des deux côtés, même entre un iPhone, un Android et un PC." devient "Vos croix se retrouvent des deux côtés.".
 
 Mots-clés (7 au plus) : ménage, couple, tâches, maison, foyer, points, corvées
+
+## Nouveautés de la version 1.1.0
+
+Sur l'App Store, c'est la première version : Apple ne demande pas ce texte.
+
+Panda garde une copie de ton foyer et te propose de la reprendre après une réinstallation : chiffrée dans ton iCloud sur iPhone, dans tes Documents avec la version du Microsoft Store.
 
 ## Nouveautés de la version 1.0.0
 

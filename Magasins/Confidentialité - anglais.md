@@ -9,6 +9,8 @@ Last updated: December 28, 2026
 The names and colors of the two profiles, the chores, the ticks, the points and your settings.
 
 - **Phone backup**: if Google or iCloud backup is turned on, it may include Panda's data, in your own account. MooltyMedia has no access to it.
+- **Backup copy on iPhone**: since version 1.1.0, if iCloud is turned on, Panda keeps a copy of your household there (names, colors, chores, ticks, points and household settings), so you get it back after reinstalling. If your household is shared, the copy also contains its key, so that sharing comes back too. It is in your own iCloud account, fully encrypted. Its key is kept in Apple's keychain, under your account: MooltyMedia has access to neither the copy nor the key. Without iCloud Keychain, another device cannot read this copy.
+- **Backup copy on Windows, Microsoft Store version**: since version 1.1.0, Panda keeps the same copy, unencrypted and without the sharing key, in the `Panda` folder of your Documents. If OneDrive backs up your Documents, it also goes to your own OneDrive account.
 - **Windows**: the data is in Panda's folder, or in your Windows account's folder if you used the installer. The "About" screen shows where.
 
 ## Updates on Windows
@@ -19,9 +21,9 @@ Outside the Microsoft Store, Panda asks GitHub at each start whether a newer ver
 
 Sharing is optional and only starts when you invite someone or join a household. Changes then go through a MooltyMedia server, which keeps:
 
-- your household's data, end-to-end encrypted. Only the household's devices have the key;
+- your household's data, end-to-end encrypted. Only the household's devices have the key, and your iCloud copy if you have an iPhone;
 - a random household identifier and a random device identifier, the fingerprint of an access token, and the date and time of each upload;
-- during an invitation, for 15 minutes at most, what is needed to connect the two devices.
+- during an invitation, what is needed to connect the two devices: the fingerprint of the code, public keys and an encrypted reply. The code only works for 15 minutes, and all of this is erased within the next minute.
 
 Like any server, it sees your IP address during the exchange. It is used to limit abuse and is not stored with the household's data. Exchanges go through Cloudflare, which protects the server: Cloudflare also sees your IP address, but cannot read your household's data, which is already encrypted on your device ([Cloudflare's privacy policy](https://www.cloudflare.com/privacypolicy/)). Nothing is sold or passed on to anyone else.
 
@@ -36,7 +38,8 @@ It is only used to read the invitation QR code, when you ask for it. You can als
 
 - **On the server**: Household screen, "Stop sharing", then "Stop and erase from the server". Data is erased immediately and sharing stops on every device. Only the random identifier remains, without any data, so that this household is not created again. A server backup may keep the encrypted data a little longer.
 - **Please note**: "Stop" alone, or uninstalling, does not erase the encrypted copy on the server. Erase it before uninstalling.
-- **On the device**: uninstalling Panda erases its data from the phone or from the Microsoft Store version. With the Windows installer, it stays in `AppData\Local\MooltyMedia\Panda`; with the portable version, in its folder: delete that folder to erase everything. Google and iCloud backups are deleted in the phone's settings.
+- **On the device**: uninstalling Panda erases its data from the phone or from the Microsoft Store version, except the backup copy. With the Windows installer, it stays in `AppData\Local\MooltyMedia\Panda`; with the portable version, in its folder: delete that folder to erase everything. The phone's full backup, Google or iCloud, is deleted in its settings.
+- **The backup copy**: do this before uninstalling, in Panda's Settings, "Backup copy". On iPhone, "Erase the iCloud copy" erases every Panda copy in your account, and their keys. iCloud must be turned on, with the same account: a copy in a previous iCloud account can no longer be erased from the app. On Windows, "Erase the copy" erases those in your Documents; you can also delete their `Panda` folder. Automatic copies then stop on this device. Another device on the same account can make its own again: do this on each one.
 
 ## Questions?
 

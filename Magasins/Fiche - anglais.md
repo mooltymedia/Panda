@@ -49,6 +49,10 @@ No account, no ads, no purchases. Sharing is end-to-end encrypted: the server ca
 
 In English, French, Spanish, Portuguese, German and Italian.
 
+## App Store
+
+Même description, sans citer Android. La phrase "Your ticks show up on both sides, even between an iPhone, an Android phone and a PC." devient "Your ticks show up on both sides.".
+
 ## Microsoft Store
 
 Même description, avec "tap" remplacé par "click".
@@ -56,6 +60,10 @@ Même description, avec "tap" remplacé par "click".
 Tant que les versions iPhone et Android ne sont pas publiées, la phrase "Your ticks show up on both sides, even between an iPhone, an Android phone and a PC." devient "Your ticks show up on both sides.".
 
 Mots-clés (7 au plus) : chores, couple, household, cleaning, home, points, housework
+
+## Nouveautés de la version 1.1.0
+
+Panda keeps a copy of your household and offers to bring it back after reinstalling: encrypted in your iCloud on iPhone, in your Documents with the Microsoft Store version.
 
 ## Nouveautés de la version 1.0.0
 

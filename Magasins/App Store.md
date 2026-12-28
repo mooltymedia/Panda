@@ -5,7 +5,7 @@ Panda est signé et envoyé à TestFlight par la tâche GitHub `.github/workflow
 ## Une seule fois
 
 1. Sur [developer.apple.com](https://developer.apple.com/account/resources), dans "Certificates, Identifiers & Profiles" :
-   - **Identifiers** : une App ID explicite `com.mooltymedia.panda`, sans rien cocher de plus.
+   - **Identifiers** : une App ID explicite `com.mooltymedia.panda`, avec **iCloud** coché, pour la copie de secours. Changer cette case oblige à refaire le profil.
    - **Profiles** : un profil de distribution **App Store Connect** pour cette App ID et le certificat existant. Télécharger le `.mobileprovision`.
 2. Sur [App Store Connect](https://appstoreconnect.apple.com), **Apps** : une nouvelle app iOS, langue principale français, identifiant `com.mooltymedia.panda`, SKU `panda`. Le nom doit être libre sur l'App Store. Noter son **Apple ID**, un nombre, dans "Informations sur l'app".
 3. Mettre le profil dans un sous-dossier `Panda` du dossier des clés de Cinelo, puis, depuis le dépôt :
@@ -30,7 +30,7 @@ Le script vérifie que les fichiers vont ensemble, puis les envoie au dépôt en
 | Textes | [français](Fiche%20-%20français.md), [anglais](Fiche%20-%20anglais.md) |
 | Catégorie | Style de vie |
 | Confidentialité | `https://panda.mooltymedia.com/confidentialite` et `https://panda.mooltymedia.com/en/privacy` |
-| Captures | `Images/iphone-*` (1206 x 2622), à créer |
-| Données collectées | À décider : les données du foyer sont illisibles pour MooltyMedia, mais Apple ne parle pas du chiffrement de bout en bout. Réponse prudente : "Contenu utilisateur" et "Identifiants", pour le fonctionnement de l'application, sans suivi |
+| Captures | `Images/iphone-*` (1206 x 2622) |
+| Données collectées | Proposition, à relire devant le formulaire : "Identifiants", "Identifiant utilisateur", pour le fonctionnement de l'application, sans lien avec l'identité et sans suivi. Le serveur garde en clair l'identifiant de foyer et celui de l'appareil, tirés au hasard. Le contenu du foyer et la copie iCloud ne comptent pas : pour [Apple](https://developer.apple.com/app-store/app-privacy-details/), une donnée est collectée si elle est gardée sous une forme lisible, et MooltyMedia ne peut pas les lire |
 
 Note pour l'équipe de validation : l'application marche en entier sur un seul appareil, sans compte. Le partage se teste avec deux appareils, écran Foyer.
