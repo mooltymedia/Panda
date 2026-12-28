@@ -24,6 +24,8 @@ public sealed class PandaSettings
 
     public string ActiveMemberId { get; set; } = string.Empty;
 
+    public bool IsMemberUnconfirmed { get; set; }
+
     public string CelebratedWeek { get; set; } = string.Empty;
 
     public string SyncServer { get; set; } = string.Empty;

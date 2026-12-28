@@ -39,6 +39,9 @@ public partial class ProfileDraftViewModel : ObservableObject
     [ObservableProperty]
     public partial bool IsActive { get; set; }
 
+    [ObservableProperty]
+    public partial bool CanActivate { get; set; } = true;
+
     public void MarkTaken(string? colorKey)
     {
         foreach (var choice in Colors)

@@ -74,6 +74,7 @@ public sealed class PandaSettingsTests
             CheckForUpdates = false,
             KeepsBackup = false,
             IsBackupRefused = true,
+            IsMemberUnconfirmed = true,
             ActiveMemberId = "abc",
             CelebratedWeek = "2026-12-21",
         };
@@ -88,6 +89,7 @@ public sealed class PandaSettingsTests
         Assert.False(loaded.CheckForUpdates);
         Assert.False(loaded.KeepsBackup);
         Assert.True(loaded.IsBackupRefused);
+        Assert.True(loaded.IsMemberUnconfirmed);
         Assert.Equal("abc", loaded.ActiveMemberId);
         Assert.Equal("2026-12-21", loaded.CelebratedWeek);
     }

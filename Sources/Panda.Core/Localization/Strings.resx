@@ -225,6 +225,9 @@
   <data name="Household_Me" xml:space="preserve">
     <value>C'est moi</value>
   </data>
+  <data name="Household_Me_Locked" xml:space="preserve">
+    <value>Foyer partagé : chacun reste sur son profil. Pour en changer, quitte le partage puis rejoins-le.</value>
+  </data>
   <data name="Household_Me_Tip" xml:space="preserve">
     <value>Le profil qui coche sur cet appareil</value>
   </data>

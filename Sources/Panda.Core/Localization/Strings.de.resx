@@ -225,6 +225,9 @@
   <data name="Household_Me" xml:space="preserve">
     <value>Das bin ich</value>
   </data>
+  <data name="Household_Me_Locked" xml:space="preserve">
+    <value>Geteilter Haushalt: Jeder bleibt bei seinem Profil. Zum Wechseln beende das Teilen und tritt wieder bei.</value>
+  </data>
   <data name="Household_Me_Tip" xml:space="preserve">
     <value>Das Profil, das auf diesem Gerät abhakt</value>
   </data>

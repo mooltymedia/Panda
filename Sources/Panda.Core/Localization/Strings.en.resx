@@ -225,6 +225,9 @@
   <data name="Household_Me" xml:space="preserve">
     <value>That's me</value>
   </data>
+  <data name="Household_Me_Locked" xml:space="preserve">
+    <value>Shared household: each of you stays on your own profile. To change it, stop sharing, then join again.</value>
+  </data>
   <data name="Household_Me_Tip" xml:space="preserve">
     <value>The profile that ticks on this device</value>
   </data>

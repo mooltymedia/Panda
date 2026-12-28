@@ -29,7 +29,7 @@ public sealed class SharingViewModelTests
         using var app = await TestApp.CreateAsync(server: server.CreateClient());
         using var guest = await SyncedDevice.CreateAsync(server.CreateClient());
 
-        var inviting = app.Sharing.InviteCommand.ExecuteAsync(null);
+        var inviting = app.InviteAsync();
         await TestApp.WaitForAsync(() => app.Sharing.InviteCode.Length > 0);
 
         Assert.True(app.Sharing.IsInviteVisible);
@@ -53,12 +53,70 @@ public sealed class SharingViewModelTests
     }
 
     [Fact]
+    public async Task Invite_AsksWhoFirst_ThenKeepsThatPerson()
+    {
+        await using var server = await LocalServer.StartAsync();
+        using var app = await TestApp.CreateAsync(server: server.CreateClient());
+        await app.Settings.RefreshAsync(TestContext.Current.CancellationToken);
+        app.Session.SetActive(app.Tom.Id);
+
+        await app.Sharing.InviteCommand.ExecuteAsync(null);
+        Assert.True(app.Sharing.IsWhoVisible);
+        app.Main.ClosePanelCommand.Execute(null);
+        Assert.False(app.Sharing.IsWhoVisible);
+        Assert.False(app.Sharing.IsLinked);
+        Assert.Equal(app.Tom.Id, app.Session.ActiveMemberId);
+
+        await app.Sharing.InviteCommand.ExecuteAsync(null);
+        var inviting = app.Sharing.ChooseCommand.ExecuteAsync(app.Sharing.Profiles.Single(profile => profile.MemberId == app.Lea.Id));
+        await TestApp.WaitForAsync(() => app.Sharing.InviteCode.Length > 0);
+        Assert.False(app.Sharing.IsWhoVisible);
+        Assert.True(app.Settings.IsMemberLocked);
+        Assert.Equal([true, false], app.Settings.Members.Select(member => member.IsActive));
+        Assert.Equal([true, false], app.Settings.Members.Select(member => member.CanActivate));
+
+        app.Settings.Members[1].ActivateCommand.Execute(null);
+        Assert.Equal(app.Lea.Id, app.Session.ActiveMemberId);
+
+        app.Sharing.CloseCommand.Execute(null);
+        await inviting.WaitAsync(TimeSpan.FromSeconds(10), TestContext.Current.CancellationToken);
+        await app.Sharing.LeaveCommand.ExecuteAsync(null);
+        Assert.False(app.Settings.IsMemberLocked);
+        app.Settings.Members[1].ActivateCommand.Execute(null);
+        Assert.Equal(app.Tom.Id, app.Session.ActiveMemberId);
+    }
+
+    [Fact]
+    public async Task Join_ClosedWithoutAnswering_AllowsOneChoiceInTheHousehold()
+    {
+        await using var server = await LocalServer.StartAsync();
+        using var host = await TestApp.CreateAsync(server: server.CreateClient());
+        using var guest = await TestApp.CreateAsync(withMembers: false, server: server.CreateClient());
+        var inviting = host.InviteAsync();
+        await TestApp.WaitForAsync(() => host.Sharing.InviteCode.Length > 0);
+        await guest.Sharing.OpenJoinCommand.ExecuteAsync(null);
+        guest.Sharing.JoinCode = host.Sharing.InviteCode;
+        await guest.Sharing.JoinCommand.ExecuteAsync(null);
+        await inviting;
+
+        guest.Sharing.CloseCommand.Execute(null);
+        await guest.Settings.RefreshAsync(TestContext.Current.CancellationToken);
+        Assert.False(guest.Settings.IsMemberLocked);
+        Assert.All(guest.Settings.Members, member => Assert.True(member.CanActivate));
+
+        guest.Settings.Members[0].ActivateCommand.Execute(null);
+        Assert.True(guest.Settings.IsMemberLocked);
+        guest.Settings.Members[1].ActivateCommand.Execute(null);
+        Assert.Equal(host.Lea.Id, guest.Session.ActiveMemberId);
+    }
+
+    [Fact]
     public async Task Invite_Closed_StopsWaiting()
     {
         await using var server = await LocalServer.StartAsync();
         using var app = await TestApp.CreateAsync(server: server.CreateClient());
 
-        var inviting = app.Sharing.InviteCommand.ExecuteAsync(null);
+        var inviting = app.InviteAsync();
         await TestApp.WaitForAsync(() => app.Sharing.InviteCode.Length > 0);
         app.Sharing.CloseCommand.Execute(null);
         await inviting.WaitAsync(TimeSpan.FromSeconds(10), TestContext.Current.CancellationToken);
@@ -75,7 +133,7 @@ public sealed class SharingViewModelTests
         using var app = await TestApp.CreateAsync(server: server.CreateClient());
         await server.StopAsync();
 
-        await app.Sharing.InviteCommand.ExecuteAsync(null);
+        await app.InviteAsync();
 
         Assert.True(app.Sharing.IsInviteVisible);
         Assert.Equal(string.Empty, app.Sharing.InviteCode);
@@ -122,6 +180,9 @@ public sealed class SharingViewModelTests
         Assert.False(app.Sharing.IsPanelOpen);
         Assert.Equal(tom.Id, app.Session.ActiveMemberId);
         Assert.Equal(tom.Id, app.Store.Settings.ActiveMemberId);
+        Assert.True(app.Session.IsMemberLocked);
+        await app.Settings.RefreshAsync(cancellationToken);
+        Assert.Equal([false, true], app.Settings.Members.Select(member => member.CanActivate));
     }
 
     [Fact]
@@ -156,7 +217,7 @@ public sealed class SharingViewModelTests
         using var host = await TestApp.CreateAsync(server: server.CreateClient());
         using var guest = await TestApp.CreateAsync(withMembers: false, server: server.CreateClient());
 
-        var inviting = host.Sharing.InviteCommand.ExecuteAsync(null);
+        var inviting = host.InviteAsync();
         await TestApp.WaitForAsync(() => host.Sharing.InviteQr is not null);
         var scanned = QrReader.Read(host.Sharing.InviteQr!);
         Assert.Equal($"PANDA:{host.Sharing.InviteCode}", scanned);
@@ -199,7 +260,7 @@ public sealed class SharingViewModelTests
         await using var server = await LocalServer.StartAsync();
         using var app = await TestApp.CreateAsync(server: server.CreateClient());
 
-        var inviting = app.Sharing.InviteCommand.ExecuteAsync(null);
+        var inviting = app.InviteAsync();
         await TestApp.WaitForAsync(() => app.Sharing.InviteQr is not null);
         Assert.Equal(21, app.Sharing.InviteQr!.Size);
 

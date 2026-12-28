@@ -26,6 +26,14 @@ public partial class HouseholdViewModel : ObservableObject
         _members = members;
         _chores = chores;
         _reset = reset;
+        Sharing.MemberChosen += (_, _) => ShowActiveMember();
+        Sharing.PropertyChanged += (_, e) =>
+        {
+            if (e.PropertyName == nameof(SharingViewModel.IsLinked))
+            {
+                ShowActiveMember();
+            }
+        };
     }
 
     public event EventHandler? WasReset;
@@ -52,6 +60,9 @@ public partial class HouseholdViewModel : ObservableObject
 
     [ObservableProperty]
     public partial string MemberError { get; set; } = string.Empty;
+
+    [ObservableProperty]
+    public partial bool IsMemberLocked { get; set; }
 
     [ObservableProperty]
     public partial bool IsResetAsked { get; set; }
@@ -170,13 +181,14 @@ public partial class HouseholdViewModel : ObservableObject
         Members.Clear();
         foreach (var member in _session.Members)
         {
-            var draft = new ProfileDraftViewModel(member.Id, member.Name, member.Color) { IsActive = member.Id == _session.ActiveMemberId };
+            var draft = new ProfileDraftViewModel(member.Id, member.Name, member.Color);
             draft.NameCommitted += OnMemberChanged;
             draft.ColorChosen += OnMemberChanged;
             draft.Activated += OnMemberActivated;
             Members.Add(draft);
         }
 
+        ShowActiveMember();
         MarkTakenColors();
     }
 
@@ -225,15 +237,22 @@ public partial class HouseholdViewModel : ObservableObject
 
     private void OnMemberActivated(object? sender, EventArgs e)
     {
-        if (sender is not ProfileDraftViewModel draft)
+        if (sender is not ProfileDraftViewModel draft || _session.IsMemberLocked)
         {
             return;
         }
 
         _session.SetActive(draft.Id);
-        foreach (var item in Members)
+        ShowActiveMember();
+    }
+
+    private void ShowActiveMember()
+    {
+        IsMemberLocked = _session.IsMemberLocked;
+        foreach (var draft in Members)
         {
-            item.IsActive = item.Id == _session.ActiveMemberId;
+            draft.IsActive = draft.Id == _session.ActiveMemberId;
+            draft.CanActivate = draft.IsActive || !IsMemberLocked;
         }
     }
 

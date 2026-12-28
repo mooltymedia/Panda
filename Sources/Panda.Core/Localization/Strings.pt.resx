@@ -225,6 +225,9 @@
   <data name="Household_Me" xml:space="preserve">
     <value>Sou eu</value>
   </data>
+  <data name="Household_Me_Locked" xml:space="preserve">
+    <value>Lar compartilhado: cada um fica no seu perfil. Para mudar, pare de compartilhar e entre de novo.</value>
+  </data>
   <data name="Household_Me_Tip" xml:space="preserve">
     <value>O perfil que marca neste dispositivo</value>
   </data>

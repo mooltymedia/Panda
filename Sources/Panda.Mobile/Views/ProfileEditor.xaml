@@ -19,7 +19,7 @@
                 <Grid.GestureRecognizers>
                     <TapGestureRecognizer Command="{Binding ActivateCommand}" />
                 </Grid.GestureRecognizers>
-                <Border Style="{StaticResource ChipBox}" Padding="12,9">
+                <Border Style="{StaticResource ChipBox}" Padding="12,9" IsVisible="{Binding CanActivate}">
                     <Label Text="{x:Static text:Strings.Household_Me}" FontSize="13" FontAttributes="Bold" />
                 </Border>
                 <Border Background="{StaticResource AccentBrush}" StrokeThickness="0" StrokeShape="RoundRectangle 18" Padding="12,9" IsVisible="{Binding IsActive}">

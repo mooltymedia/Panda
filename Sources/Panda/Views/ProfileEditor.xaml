@@ -12,10 +12,12 @@
             <TextBlock Text="{Binding Label, ElementName=Editor}" Style="{StaticResource Muted}" Margin="2,0,0,5"
                        Visibility="{Binding Label, ElementName=Editor, Converter={StaticResource Visible}}" />
             <DockPanel>
-                <controls:CommandToggle DockPanel.Dock="Right" Style="{StaticResource ChipToggle}" Margin="10,0,0,0" VerticalAlignment="Center"
-                              Content="{x:Static text:Strings.Household_Me}" ToolTip="{x:Static text:Strings.Household_Me_Tip}"
-                              IsChecked="{Binding IsActive, Mode=OneWay}" Command="{Binding ActivateCommand}"
-                              Visibility="{Binding ShowActivation, ElementName=Editor, Converter={StaticResource Visible}}" />
+                <Border DockPanel.Dock="Right" VerticalAlignment="Center" Visibility="{Binding CanActivate, Converter={StaticResource Visible}}">
+                    <controls:CommandToggle Style="{StaticResource ChipToggle}" Margin="10,0,0,0"
+                                  Content="{x:Static text:Strings.Household_Me}" ToolTip="{x:Static text:Strings.Household_Me_Tip}"
+                                  IsChecked="{Binding IsActive, Mode=OneWay}" Command="{Binding ActivateCommand}"
+                                  Visibility="{Binding ShowActivation, ElementName=Editor, Converter={StaticResource Visible}}" />
+                </Border>
                 <TextBox Style="{StaticResource Field}" Text="{Binding Name, UpdateSourceTrigger=PropertyChanged}"
                          MaxLength="{Binding MaxNameLength}" AutomationProperties.Name="{Binding Label, ElementName=Editor}" LostFocus="OnNameLostFocus" KeyDown="OnNameKeyDown" />
             </DockPanel>

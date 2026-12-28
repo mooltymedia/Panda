@@ -116,6 +116,15 @@ internal sealed class TestApp : IDisposable
         Assert.True(condition());
     }
 
+    public async Task InviteAsync()
+    {
+        await Sharing.InviteCommand.ExecuteAsync(null);
+        if (Sharing.IsWhoVisible)
+        {
+            await Sharing.ChooseCommand.ExecuteAsync(Sharing.Profiles.Single(profile => profile.MemberId == Session.ActiveMemberId));
+        }
+    }
+
     public async Task<Chore> FindChoreAsync(string choreId)
     {
         var categories = await Household.Chores.GetCategoriesAsync(AppLanguages.French, includeHidden: true, TestContext.Current.CancellationToken);

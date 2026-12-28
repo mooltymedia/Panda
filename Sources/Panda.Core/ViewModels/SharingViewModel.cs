@@ -13,6 +13,7 @@ public partial class SharingViewModel : ObservableObject, IDisposable
     private readonly HouseholdSession _session;
     private readonly TimeProvider _timeProvider;
     private CancellationTokenSource? _inviteCancellation;
+    private bool _isInvitingAfterChoice;
 
     public SharingViewModel(SyncService sync, HouseholdSession session, TimeProvider timeProvider)
     {
@@ -25,6 +26,8 @@ public partial class SharingViewModel : ObservableObject, IDisposable
     public event EventHandler? HouseholdChanged;
 
     public event EventHandler? Left;
+
+    public event EventHandler? MemberChosen;
 
     public ObservableCollection<PlayerViewModel> Profiles { get; } = [];
 
@@ -141,6 +144,31 @@ public partial class SharingViewModel : ObservableObject, IDisposable
             return;
         }
 
+        if (!_sync.IsLinked && _session.Members.Count > 1)
+        {
+            _isInvitingAfterChoice = true;
+            AskWho();
+            return;
+        }
+
+        await StartInvitingAsync();
+    }
+
+    private void AskWho()
+    {
+        Profiles.Clear();
+        foreach (var member in _session.Members)
+        {
+            Profiles.Add(new PlayerViewModel(member));
+        }
+
+        IsInviteVisible = false;
+        IsJoinVisible = false;
+        IsWhoVisible = Profiles.Count > 1;
+    }
+
+    private async Task StartInvitingAsync()
+    {
         CancelInvitation();
         var cancellation = new CancellationTokenSource();
         _inviteCancellation = cancellation;
@@ -235,16 +263,11 @@ public partial class SharingViewModel : ObservableObject, IDisposable
             }
 
             await _session.ReloadAsync();
+            _session.ExpectChoice();
             Refresh();
 
-            Profiles.Clear();
-            foreach (var member in _session.Members)
-            {
-                Profiles.Add(new PlayerViewModel(member));
-            }
-
-            IsJoinVisible = false;
-            IsWhoVisible = Profiles.Count > 1;
+            _isInvitingAfterChoice = false;
+            AskWho();
             HouseholdChanged?.Invoke(this, EventArgs.Empty);
         }
         finally
@@ -253,8 +276,8 @@ public partial class SharingViewModel : ObservableObject, IDisposable
         }
     }
 
-    [RelayCommand]
-    private void Choose(PlayerViewModel? profile)
+    [RelayCommand(AllowConcurrentExecutions = true)]
+    private async Task ChooseAsync(PlayerViewModel? profile)
     {
         if (profile is null)
         {
@@ -263,6 +286,15 @@ public partial class SharingViewModel : ObservableObject, IDisposable
 
         _session.SetActive(profile.MemberId);
         IsWhoVisible = false;
+        MemberChosen?.Invoke(this, EventArgs.Empty);
+
+        if (_isInvitingAfterChoice)
+        {
+            _isInvitingAfterChoice = false;
+            await StartInvitingAsync();
+            return;
+        }
+
         HouseholdChanged?.Invoke(this, EventArgs.Empty);
     }
 
@@ -315,6 +347,7 @@ public partial class SharingViewModel : ObservableObject, IDisposable
         }
 
         CancelInvitation();
+        _isInvitingAfterChoice = false;
         IsInviteVisible = false;
         IsJoinVisible = false;
         IsWhoVisible = false;

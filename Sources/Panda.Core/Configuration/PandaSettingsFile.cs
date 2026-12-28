@@ -66,6 +66,7 @@ public static class PandaSettingsFile
         settings.KeepsBackup = ReadFlag(section, nameof(PandaSettings.KeepsBackup), settings.KeepsBackup);
         settings.IsBackupRefused = ReadFlag(section, nameof(PandaSettings.IsBackupRefused), settings.IsBackupRefused);
         settings.ActiveMemberId = ReadText(section, nameof(PandaSettings.ActiveMemberId), settings.ActiveMemberId);
+        settings.IsMemberUnconfirmed = ReadFlag(section, nameof(PandaSettings.IsMemberUnconfirmed), settings.IsMemberUnconfirmed);
         settings.CelebratedWeek = ReadText(section, nameof(PandaSettings.CelebratedWeek), settings.CelebratedWeek);
         return settings;
     }
@@ -84,6 +85,7 @@ public static class PandaSettingsFile
             section[nameof(PandaSettings.KeepsBackup)] = settings.KeepsBackup;
             section[nameof(PandaSettings.IsBackupRefused)] = settings.IsBackupRefused;
             section[nameof(PandaSettings.ActiveMemberId)] = settings.ActiveMemberId;
+            section[nameof(PandaSettings.IsMemberUnconfirmed)] = settings.IsMemberUnconfirmed;
             section[nameof(PandaSettings.CelebratedWeek)] = settings.CelebratedWeek;
         });
     }

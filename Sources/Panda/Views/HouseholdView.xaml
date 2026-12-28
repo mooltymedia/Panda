@@ -56,6 +56,8 @@
                                     </DataTemplate>
                                 </ItemsControl.ItemTemplate>
                             </ItemsControl>
+                            <TextBlock Text="{x:Static text:Strings.Household_Me_Locked}" Style="{StaticResource Muted}" TextWrapping="Wrap" Margin="0,12,0,0"
+                                       Visibility="{Binding IsMemberLocked, Converter={StaticResource Visible}}" />
                             <TextBlock Text="{Binding MemberError}" Foreground="{StaticResource DangerBrush}" FontSize="13" Margin="0,10,0,0" TextWrapping="Wrap"
                                        Visibility="{Binding MemberError, Converter={StaticResource Visible}}" />
                         </StackPanel>

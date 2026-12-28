@@ -225,6 +225,9 @@
   <data name="Household_Me" xml:space="preserve">
     <value>Sono io</value>
   </data>
+  <data name="Household_Me_Locked" xml:space="preserve">
+    <value>Famiglia condivisa: ognuno resta sul proprio profilo. Per cambiarlo, interrompi la condivisione e unisciti di nuovo.</value>
+  </data>
   <data name="Household_Me_Tip" xml:space="preserve">
     <value>Il profilo che spunta su questo dispositivo</value>
   </data>
