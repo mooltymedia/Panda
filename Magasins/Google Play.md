@@ -58,7 +58,7 @@ Un compte personnel récent doit d'abord faire un test fermé : 12 testeurs insc
 
 ## Fichier d'installation hors de Google Play
 
-L'APK proposé sur GitHub vient de la Play Console, pas du PC : il porte la même signature que la version du magasin.
+L'APK destiné à GitHub viendra de la Play Console, pas du PC : il portera la même signature que la version du magasin.
 
 1. En préparant la version, couper la [protection automatique](https://support.google.com/googleplay/android-developer/answer/10183279) avant d'envoyer le `.aab`. Sinon, l'application installée hors du magasin renvoie vers Google Play. La protection revient d'elle-même à l'envoi suivant.
 2. Dans "Tous les app bundles", ouvrir la version, onglet "Téléchargements", et prendre l'APK signé et non protégé.
