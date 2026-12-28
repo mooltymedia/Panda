@@ -14,6 +14,18 @@
             <Label Text="{x:Static text:Strings.Welcome_Title}" FontSize="28" FontAttributes="Bold" HorizontalTextAlignment="Center" />
             <Label Text="{x:Static text:Strings.Welcome_Subtitle}" Style="{StaticResource MutedText}" FontSize="15" HorizontalTextAlignment="Center" Margin="0,-8,0,6" />
 
+            <Border Style="{StaticResource CardBox}" IsVisible="{Binding Backup.HasOffer}">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="{x:Static text:Strings.Backup_Offer_Title}" Style="{StaticResource SectionTitle}" />
+                    <Label Text="{Binding Backup.OfferText}" FontSize="15" />
+                    <Label Text="{Binding Backup.OfferHint}" Style="{StaticResource MutedText}"
+                           IsVisible="{Binding Backup.OfferHint, Converter={StaticResource Exists}}" />
+                    <Label Text="{Binding Backup.Error}" TextColor="{StaticResource Danger}" FontSize="14"
+                           IsVisible="{Binding Backup.Error, Converter={StaticResource Exists}}" />
+                    <Button Style="{StaticResource PrimaryButton}" Text="{x:Static text:Strings.Backup_Restore}" Command="{Binding Backup.RestoreCommand}" Margin="0,4,0,0" />
+                </VerticalStackLayout>
+            </Border>
+
             <Border Style="{StaticResource CardBox}">
                 <views:ProfileEditor BindingContext="{Binding First}" Label="{x:Static text:Strings.Welcome_First_Label}" />
             </Border>

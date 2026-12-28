@@ -11,6 +11,11 @@ internal static class StorePackage
 
     public static string? DataDirectory { get; } = FindDataDirectory();
 
+    public static string? BackupDirectory =>
+        DataDirectory is not null && Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments) is { Length: > 0 } documents
+            ? Path.Combine(documents, "Panda")
+            : null;
+
     private static string? FindDataDirectory()
     {
         var length = FamilyNameCapacity;

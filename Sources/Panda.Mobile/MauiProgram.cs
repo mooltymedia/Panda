@@ -2,6 +2,7 @@ using System.Globalization;
 using System.Runtime.InteropServices;
 using Panda.Core.Catalog;
 using Panda.Core.Chores;
+using Panda.Core.Cloud;
 using Panda.Core.Configuration;
 using Panda.Core.Data;
 using Panda.Core.Data.Migrations;
@@ -22,6 +23,9 @@ public static class MauiProgram
     private const string ServerVariable = "Panda__SyncServer";
     private const string DemoVariable = "Panda__Demo";
     private const string DataVariable = "Panda__DataDirectory";
+#if DEBUG
+    private const string CloudVariable = "Panda__CloudDirectory";
+#endif
 
     public static MauiApp CreateMauiApp()
     {
@@ -91,6 +95,13 @@ public static class MauiProgram
             services.AddSingleton<ISyncServer, HttpSyncServer>();
         }
 
+        var installation = LoadInstallation(paths);
+        services.AddSingleton(installation);
+        if (!settings.Demo)
+        {
+            AddBackup(services, installation);
+        }
+
         services.AddSingleton<SyncStore>();
         services.AddSingleton(provider => new SyncService(
             provider.GetRequiredService<SyncStore>(),
@@ -100,6 +111,7 @@ public static class MauiProgram
             provider.GetRequiredService<TimeProvider>()));
         services.AddSingleton<SyncRunner>();
         services.AddSingleton<SharingViewModel>();
+        services.AddSingleton<BackupViewModel>();
         services.AddSingleton<HouseholdSession>();
         services.AddSingleton<DemoHousehold>();
         services.AddSingleton<AppPreferences>();
@@ -130,6 +142,39 @@ public static class MauiProgram
 #else
     private static string DataDirectory => FileSystem.AppDataDirectory;
 #endif
+
+    private static Installation LoadInstallation(PandaPaths paths)
+    {
+#if ANDROID
+        return Installation.Load(Path.Combine(Platform.AppContext.NoBackupFilesDir!.AbsolutePath, Installation.FileName));
+#else
+        var path = Path.Combine(paths.DataDirectory, Installation.FileName);
+        var installation = Installation.Load(path);
+#if IOS
+        Foundation.NSFileManager.SetSkipBackupAttribute(path, true);
+#endif
+        return installation;
+#endif
+    }
+
+    private static void AddBackup(IServiceCollection services, Installation installation)
+    {
+#if IOS
+        services.AddSingleton<ICloudStore, ICloudKeyValueStore>();
+#endif
+#if DEBUG
+        if (Read(CloudVariable) is { } directory)
+        {
+            services.AddSingleton<ICloudStore>(new FolderCloudStore(directory));
+        }
+#endif
+        if (services.Any(service => service.ServiceType == typeof(ICloudStore)))
+        {
+            services.AddSingleton(new CloudBackupOptions(
+                CloudBackupPlace.ICloud, installation.Id, Path.Combine(FileSystem.CacheDirectory, "backup")));
+            services.AddSingleton<CloudBackup>();
+        }
+    }
 
     private static string? Read(string variable) =>
         Environment.GetEnvironmentVariable(variable) is { Length: > 0 } value ? value : null;

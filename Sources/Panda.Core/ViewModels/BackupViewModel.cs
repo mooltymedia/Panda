@@ -1,0 +1,182 @@
+using System.Diagnostics;
+using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
+using Panda.Core.Cloud;
+using Panda.Core.Localization;
+
+namespace Panda.Core.ViewModels;
+
+public partial class BackupViewModel(TimeProvider timeProvider, CloudBackup? backup = null) : ObservableObject
+{
+    private CloudBackupEntry? _offer;
+
+    public event EventHandler? HouseholdRestored;
+
+    [ObservableProperty]
+    public partial bool IsAvailable { get; set; }
+
+    [ObservableProperty]
+    [NotifyCanExecuteChangedFor(nameof(RestoreCommand))]
+    public partial bool HasOffer { get; set; }
+
+    [ObservableProperty]
+    public partial string OfferText { get; set; } = string.Empty;
+
+    [ObservableProperty]
+    public partial string OfferHint { get; set; } = string.Empty;
+
+    [ObservableProperty]
+    public partial string Error { get; set; } = string.Empty;
+
+    [ObservableProperty]
+    public partial string Description { get; set; } = string.Empty;
+
+    [ObservableProperty]
+    public partial string Status { get; set; } = string.Empty;
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(CanAskErase))]
+    public partial bool IsOn { get; set; } = true;
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(CanAskErase))]
+    public partial bool IsEraseAsked { get; set; }
+
+    [ObservableProperty]
+    public partial string EraseError { get; set; } = string.Empty;
+
+    [ObservableProperty]
+    public partial string EraseText { get; set; } = string.Empty;
+
+    [ObservableProperty]
+    public partial string EraseWarning { get; set; } = string.Empty;
+
+    public bool CanAskErase => IsOn && !IsEraseAsked;
+
+    private bool CanRestore => HasOffer;
+
+    public async Task RefreshOfferAsync()
+    {
+        if (backup is null || RestoreCommand.IsRunning)
+        {
+            return;
+        }
+
+        _offer = await ReadAsync(backup.FindOther);
+        OfferText = _offer is { } entry
+            ? TextFormat.Fill(Strings.Backup_Offer_Format, string.Join(" · ", entry.Info.Members), ToLocal(entry.Info.SavedAt))
+            : string.Empty;
+        OfferHint = _offer is { Info: { WasShared: true, KeepsLink: false } } ? Strings.Backup_Offer_Shared : string.Empty;
+        HasOffer = _offer is not null;
+    }
+
+    public async Task RefreshStatusAsync()
+    {
+        if (backup is null)
+        {
+            return;
+        }
+
+        IsOn = backup.IsOn;
+        IsEraseAsked = false;
+        EraseError = string.Empty;
+        IsAvailable = await ReadAsync(() => (object?)(backup.IsSupported ? backup : null)) is not null;
+        var isICloud = backup.Place == CloudBackupPlace.ICloud;
+        Description = isICloud ? Strings.Backup_Place_ICloud : Strings.Backup_Place_Documents;
+        EraseText = isICloud ? Strings.Backup_Erase_ICloud : Strings.Backup_Erase;
+        EraseWarning = isICloud ? Strings.Backup_Erase_Confirm_ICloud : Strings.Backup_Erase_Confirm;
+        try
+        {
+            await Task.Run(() => backup.SaveAsync());
+        }
+        catch (Exception exception)
+        {
+            Trace.TraceError(exception.ToString());
+        }
+
+        var own = await ReadAsync(backup.FindOwn);
+        Status = !backup.IsOn
+            ? Strings.Backup_Off
+            : backup.IsFull
+            ? Strings.Backup_Full
+            : own is null ? Strings.Backup_Never : TextFormat.Fill(Strings.Backup_Last_Format, ToLocal(own.SavedAt));
+    }
+
+    private static async Task<T?> ReadAsync<T>(Func<T?> read)
+        where T : class
+    {
+        try
+        {
+            return await Task.Run(read);
+        }
+        catch (Exception exception)
+        {
+            Trace.TraceError(exception.ToString());
+            return null;
+        }
+    }
+
+    [RelayCommand(CanExecute = nameof(CanRestore))]
+    private async Task RestoreAsync()
+    {
+        if (backup is null || _offer is not { } entry)
+        {
+            return;
+        }
+
+        Error = string.Empty;
+        try
+        {
+            await Task.Run(() => backup.RestoreAsync(entry));
+        }
+        catch (Exception exception)
+        {
+            Trace.TraceError(exception.ToString());
+            Error = Strings.Backup_Error;
+            return;
+        }
+
+        _offer = null;
+        HasOffer = false;
+        HouseholdRestored?.Invoke(this, EventArgs.Empty);
+    }
+
+    [RelayCommand]
+    private void AskErase()
+    {
+        EraseError = string.Empty;
+        IsEraseAsked = true;
+    }
+
+    [RelayCommand]
+    private void CancelErase() => IsEraseAsked = false;
+
+    [RelayCommand]
+    private Task EraseAsync() => ChangeAsync(copy => copy.EraseAsync());
+
+    [RelayCommand]
+    private Task TurnOnAsync() => ChangeAsync(copy => copy.TurnOnAsync());
+
+    private async Task ChangeAsync(Func<CloudBackup, Task> change)
+    {
+        if (backup is null)
+        {
+            return;
+        }
+
+        try
+        {
+            await Task.Run(() => change(backup));
+        }
+        catch (Exception exception)
+        {
+            Trace.TraceError(exception.ToString());
+            EraseError = Strings.Backup_Change_Error;
+            return;
+        }
+
+        await RefreshStatusAsync();
+    }
+
+    private DateTimeOffset ToLocal(DateTimeOffset instant) => TimeZoneInfo.ConvertTime(instant, timeProvider.LocalTimeZone);
+}

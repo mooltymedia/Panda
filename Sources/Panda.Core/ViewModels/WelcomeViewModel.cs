@@ -13,9 +13,10 @@ public partial class WelcomeViewModel : ObservableObject
     private readonly IMemberRepository _members;
     private readonly IChoreRepository _chores;
 
-    public WelcomeViewModel(HouseholdSession session, IMemberRepository members, IChoreRepository chores, SharingViewModel sharing)
+    public WelcomeViewModel(HouseholdSession session, IMemberRepository members, IChoreRepository chores, SharingViewModel sharing, BackupViewModel backup)
     {
         Sharing = sharing;
+        Backup = backup;
         _session = session;
         _members = members;
         _chores = chores;
@@ -30,6 +31,8 @@ public partial class WelcomeViewModel : ObservableObject
     public event EventHandler? Completed;
 
     public SharingViewModel Sharing { get; }
+
+    public BackupViewModel Backup { get; }
 
     public ProfileDraftViewModel First { get; }
 
@@ -51,6 +54,8 @@ public partial class WelcomeViewModel : ObservableObject
         {
             OptionalCategories.Add(new OptionalCategoryViewModel(category));
         }
+
+        await Backup.RefreshOfferAsync();
     }
 
     [RelayCommand(CanExecute = nameof(CanStart))]

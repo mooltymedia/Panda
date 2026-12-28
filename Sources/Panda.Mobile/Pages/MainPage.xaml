@@ -93,6 +93,24 @@
                 </Grid>
                 <Label Text="{x:Static text:Strings.Settings_Language}" FontSize="16" />
                 <Grid x:Name="LanguageChips" ColumnDefinitions="*,*" ColumnSpacing="10" RowSpacing="10" Margin="0,-4,0,10" />
+                <VerticalStackLayout Spacing="3" Margin="0,0,0,8" IsVisible="{Binding Backup.IsAvailable}">
+                    <Label Text="{x:Static text:Strings.Backup_Title}" FontSize="16" />
+                    <Label Text="{Binding Backup.Description}" Style="{StaticResource MutedText}" IsVisible="{Binding Backup.IsOn}" />
+                    <Label Text="{Binding Backup.Status}" Style="{StaticResource MutedText}" />
+                    <Button Style="{StaticResource SoftButton}" Text="{Binding Backup.EraseText}" Command="{Binding Backup.AskEraseCommand}"
+                            Margin="0,8,0,0" IsVisible="{Binding Backup.CanAskErase}" />
+                    <VerticalStackLayout Spacing="10" Margin="0,8,0,0" IsVisible="{Binding Backup.IsEraseAsked}">
+                        <Label Text="{Binding Backup.EraseWarning}" Style="{StaticResource MutedText}" />
+                        <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                            <Button Style="{StaticResource SoftButton}" Text="{x:Static text:Strings.Common_Cancel}" Command="{Binding Backup.CancelEraseCommand}" />
+                            <Button Grid.Column="1" Style="{StaticResource DangerButton}" Text="{x:Static text:Strings.Backup_Erase_Yes}" Command="{Binding Backup.EraseCommand}" />
+                        </Grid>
+                    </VerticalStackLayout>
+                    <Button Style="{StaticResource SoftButton}" Text="{x:Static text:Strings.Backup_TurnOn}" Command="{Binding Backup.TurnOnCommand}"
+                            Margin="0,8,0,0" IsVisible="{Binding Backup.IsOn, Converter={StaticResource Exists}, ConverterParameter=invert}" />
+                    <Label Text="{Binding Backup.EraseError}" TextColor="{StaticResource Danger}" FontSize="13"
+                           IsVisible="{Binding Backup.EraseError, Converter={StaticResource Exists}}" />
+                </VerticalStackLayout>
                 <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
                     <Button Style="{StaticResource SoftButton}" Text="{x:Static text:Strings.About_Title}" Command="{Binding OpenAboutCommand}" />
                     <Button Grid.Column="1" Style="{StaticResource PrimaryButton}" MinimumHeightRequest="48" Text="{x:Static text:Strings.Common_Close}" Command="{Binding ClosePanelCommand}" />

@@ -48,6 +48,63 @@
   <data name="App_Name" xml:space="preserve">
     <value>Panda</value>
   </data>
+  <data name="Backup_Change_Error" xml:space="preserve">
+    <value>Non ha funzionato. Riprova tra un attimo.</value>
+  </data>
+  <data name="Backup_Erase" xml:space="preserve">
+    <value>Elimina la copia</value>
+  </data>
+  <data name="Backup_Erase_Confirm" xml:space="preserve">
+    <value>Tutte le copie di Panda in Documenti\Panda saranno eliminate e la copia automatica si fermerà. La tua famiglia resta su questo dispositivo, ma una reinstallazione non potrà più recuperarla. Un altro dispositivo con lo stesso account può rifare la propria copia.</value>
+  </data>
+  <data name="Backup_Erase_Confirm_ICloud" xml:space="preserve">
+    <value>Tutte le copie di Panda nel tuo iCloud saranno eliminate e la copia automatica si fermerà. La tua famiglia resta su questo dispositivo, ma una reinstallazione non potrà più recuperarla. Un altro dispositivo con lo stesso account può rifare la propria copia.</value>
+  </data>
+  <data name="Backup_Erase_ICloud" xml:space="preserve">
+    <value>Elimina la copia iCloud</value>
+  </data>
+  <data name="Backup_Erase_Yes" xml:space="preserve">
+    <value>Elimina</value>
+  </data>
+  <data name="Backup_Error" xml:space="preserve">
+    <value>Non è stato possibile recuperare la copia. Riprova o inizia una nuova famiglia.</value>
+  </data>
+  <data name="Backup_Full" xml:space="preserve">
+    <value>L'ultima copia non è riuscita: non c'è abbastanza spazio in iCloud.</value>
+  </data>
+  <data name="Backup_Last_Format" xml:space="preserve">
+    <value>Ultima copia: {0:d MMMM yyyy, HH:mm}</value>
+  </data>
+  <data name="Backup_Never" xml:space="preserve">
+    <value>Ancora nessuna copia.</value>
+  </data>
+  <data name="Backup_Off" xml:space="preserve">
+    <value>Copia di sicurezza disattivata su questo dispositivo.</value>
+  </data>
+  <data name="Backup_Offer_Format" xml:space="preserve">
+    <value>{0} · copia del {1:d MMMM yyyy}</value>
+  </data>
+  <data name="Backup_Offer_Shared" xml:space="preserve">
+    <value>Per condividere di nuovo, chiedi poi un invito al tuo o alla tua partner.</value>
+  </data>
+  <data name="Backup_Offer_Title" xml:space="preserve">
+    <value>Abbiamo ritrovato la tua famiglia!</value>
+  </data>
+  <data name="Backup_Place_Documents" xml:space="preserve">
+    <value>Panda conserva una copia in Documenti\Panda, per ritrovare la tua famiglia dopo una reinstallazione.</value>
+  </data>
+  <data name="Backup_Place_ICloud" xml:space="preserve">
+    <value>Panda conserva una copia nel tuo account iCloud, per ritrovare la tua famiglia dopo una reinstallazione.</value>
+  </data>
+  <data name="Backup_Restore" xml:space="preserve">
+    <value>Recupera questa famiglia</value>
+  </data>
+  <data name="Backup_Title" xml:space="preserve">
+    <value>Copia di sicurezza</value>
+  </data>
+  <data name="Backup_TurnOn" xml:space="preserve">
+    <value>Riattiva la copia di sicurezza</value>
+  </data>
   <data name="Celebration_Button" xml:space="preserve">
     <value>Complimenti!</value>
   </data>

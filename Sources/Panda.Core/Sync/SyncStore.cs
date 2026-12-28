@@ -218,6 +218,15 @@ public sealed class SyncStore(ISqliteConnectionFactory connectionFactory, TimePr
             cancellationToken: cancellationToken));
     }
 
+    public async Task RenewDeviceAsync(CancellationToken cancellationToken = default)
+    {
+        await using var connection = await connectionFactory.OpenConnectionAsync(cancellationToken);
+
+        await connection.ExecuteAsync(new CommandDefinition(
+            "UPDATE sync_state SET device_id = lower(hex(randomblob(16))) WHERE id = 1;",
+            cancellationToken: cancellationToken));
+    }
+
     public async Task<OutboxBatch> ReadOutboxAsync(int limit, CancellationToken cancellationToken = default)
     {
         await using var connection = await connectionFactory.OpenConnectionAsync(cancellationToken);

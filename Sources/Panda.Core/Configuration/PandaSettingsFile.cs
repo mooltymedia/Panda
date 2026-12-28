@@ -61,6 +61,7 @@ public static class PandaSettingsFile
         settings.Sounds = ReadFlag(section, nameof(PandaSettings.Sounds), settings.Sounds);
         settings.Animations = ReadFlag(section, nameof(PandaSettings.Animations), settings.Animations);
         settings.CheckForUpdates = ReadFlag(section, nameof(PandaSettings.CheckForUpdates), settings.CheckForUpdates);
+        settings.KeepsBackup = ReadFlag(section, nameof(PandaSettings.KeepsBackup), settings.KeepsBackup);
         settings.ActiveMemberId = ReadText(section, nameof(PandaSettings.ActiveMemberId), settings.ActiveMemberId);
         settings.CelebratedWeek = ReadText(section, nameof(PandaSettings.CelebratedWeek), settings.CelebratedWeek);
         return settings;
@@ -77,6 +78,7 @@ public static class PandaSettingsFile
             section[nameof(PandaSettings.Sounds)] = settings.Sounds;
             section[nameof(PandaSettings.Animations)] = settings.Animations;
             section[nameof(PandaSettings.CheckForUpdates)] = settings.CheckForUpdates;
+            section[nameof(PandaSettings.KeepsBackup)] = settings.KeepsBackup;
             section[nameof(PandaSettings.ActiveMemberId)] = settings.ActiveMemberId;
             section[nameof(PandaSettings.CelebratedWeek)] = settings.CelebratedWeek;
         });

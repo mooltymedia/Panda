@@ -18,10 +18,12 @@ public partial class MainViewModel : ObservableObject
         HouseholdViewModel household,
         WelcomeViewModel welcome,
         AboutViewModel about,
-        SharingViewModel sharing)
+        SharingViewModel sharing,
+        BackupViewModel backup)
     {
         ArgumentNullException.ThrowIfNull(welcome);
         ArgumentNullException.ThrowIfNull(sharing);
+        ArgumentNullException.ThrowIfNull(backup);
 
         _session = session;
         Preferences = preferences;
@@ -32,8 +34,10 @@ public partial class MainViewModel : ObservableObject
         Welcome = welcome;
         About = about;
         Sharing = sharing;
+        Backup = backup;
         Welcome.Completed += OnWelcomeCompleted;
         Sharing.HouseholdChanged += OnHouseholdChanged;
+        Backup.HouseholdRestored += OnHouseholdRestored;
     }
 
     public AppPreferences Preferences { get; }
@@ -51,6 +55,8 @@ public partial class MainViewModel : ObservableObject
     public AboutViewModel About { get; }
 
     public SharingViewModel Sharing { get; }
+
+    public BackupViewModel Backup { get; }
 
     [ObservableProperty]
     public partial AppScreen Screen { get; set; }
@@ -138,6 +144,7 @@ public partial class MainViewModel : ObservableObject
 
         IsAboutVisible = false;
         IsSettingsVisible = true;
+        _ = Backup.RefreshStatusAsync();
     }
 
     [RelayCommand]
@@ -164,6 +171,12 @@ public partial class MainViewModel : ObservableObject
     }
 
     private async void RefreshCurrentScreen() => await RefreshAsync();
+
+    private async void OnHouseholdRestored(object? sender, EventArgs e)
+    {
+        Sharing.Refresh();
+        await ReloadAsync();
+    }
 
     private async void OnHouseholdChanged(object? sender, EventArgs e) => await ReloadAsync();
 

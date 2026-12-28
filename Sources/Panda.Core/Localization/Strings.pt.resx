@@ -48,6 +48,63 @@
   <data name="App_Name" xml:space="preserve">
     <value>Panda</value>
   </data>
+  <data name="Backup_Change_Error" xml:space="preserve">
+    <value>Não funcionou. Tente de novo daqui a pouco.</value>
+  </data>
+  <data name="Backup_Erase" xml:space="preserve">
+    <value>Apagar a cópia</value>
+  </data>
+  <data name="Backup_Erase_Confirm" xml:space="preserve">
+    <value>Todas as cópias do Panda em Documentos\Panda serão apagadas e a cópia automática vai parar. O seu lar continua neste aparelho, mas não poderá mais ser recuperado depois de reinstalar. Outro aparelho com a mesma conta pode refazer a própria cópia.</value>
+  </data>
+  <data name="Backup_Erase_Confirm_ICloud" xml:space="preserve">
+    <value>Todas as cópias do Panda no seu iCloud serão apagadas e a cópia automática vai parar. O seu lar continua neste aparelho, mas não poderá mais ser recuperado depois de reinstalar. Outro aparelho com a mesma conta pode refazer a própria cópia.</value>
+  </data>
+  <data name="Backup_Erase_ICloud" xml:space="preserve">
+    <value>Apagar a cópia do iCloud</value>
+  </data>
+  <data name="Backup_Erase_Yes" xml:space="preserve">
+    <value>Apagar</value>
+  </data>
+  <data name="Backup_Error" xml:space="preserve">
+    <value>Não foi possível recuperar a cópia. Tente de novo ou comece um novo lar.</value>
+  </data>
+  <data name="Backup_Full" xml:space="preserve">
+    <value>A última cópia falhou: não há espaço suficiente no iCloud.</value>
+  </data>
+  <data name="Backup_Last_Format" xml:space="preserve">
+    <value>Última cópia: {0:d 'de' MMMM 'de' yyyy, HH:mm}</value>
+  </data>
+  <data name="Backup_Never" xml:space="preserve">
+    <value>Ainda não há cópia.</value>
+  </data>
+  <data name="Backup_Off" xml:space="preserve">
+    <value>Cópia de segurança desativada neste aparelho.</value>
+  </data>
+  <data name="Backup_Offer_Format" xml:space="preserve">
+    <value>{0} · cópia de {1:d 'de' MMMM 'de' yyyy}</value>
+  </data>
+  <data name="Backup_Offer_Shared" xml:space="preserve">
+    <value>Para voltar a compartilhar, peça depois um convite ao seu parceiro ou parceira.</value>
+  </data>
+  <data name="Backup_Offer_Title" xml:space="preserve">
+    <value>Encontramos o seu lar!</value>
+  </data>
+  <data name="Backup_Place_Documents" xml:space="preserve">
+    <value>O Panda guarda uma cópia em Documentos\Panda para você recuperar o seu lar depois de reinstalar.</value>
+  </data>
+  <data name="Backup_Place_ICloud" xml:space="preserve">
+    <value>O Panda guarda uma cópia na sua conta do iCloud para você recuperar o seu lar depois de reinstalar.</value>
+  </data>
+  <data name="Backup_Restore" xml:space="preserve">
+    <value>Recuperar este lar</value>
+  </data>
+  <data name="Backup_Title" xml:space="preserve">
+    <value>Cópia de segurança</value>
+  </data>
+  <data name="Backup_TurnOn" xml:space="preserve">
+    <value>Reativar a cópia de segurança</value>
+  </data>
   <data name="Celebration_Button" xml:space="preserve">
     <value>Parabéns!</value>
   </data>

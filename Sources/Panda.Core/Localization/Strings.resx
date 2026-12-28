@@ -48,6 +48,63 @@
   <data name="App_Name" xml:space="preserve">
     <value>Panda</value>
   </data>
+  <data name="Backup_Change_Error" xml:space="preserve">
+    <value>Ça n'a pas marché. Réessaie dans un instant.</value>
+  </data>
+  <data name="Backup_Erase" xml:space="preserve">
+    <value>Effacer la copie</value>
+  </data>
+  <data name="Backup_Erase_Confirm" xml:space="preserve">
+    <value>Toutes les copies de Panda dans Documents\Panda seront effacées et la copie automatique s'arrêtera. Ton foyer reste sur cet appareil, mais une réinstallation ne pourra plus le reprendre. Un autre appareil avec le même compte peut refaire sa propre copie.</value>
+  </data>
+  <data name="Backup_Erase_Confirm_ICloud" xml:space="preserve">
+    <value>Toutes les copies de Panda dans ton iCloud seront effacées et la copie automatique s'arrêtera. Ton foyer reste sur cet appareil, mais une réinstallation ne pourra plus le reprendre. Un autre appareil avec le même compte peut refaire sa propre copie.</value>
+  </data>
+  <data name="Backup_Erase_ICloud" xml:space="preserve">
+    <value>Effacer la copie iCloud</value>
+  </data>
+  <data name="Backup_Erase_Yes" xml:space="preserve">
+    <value>Effacer</value>
+  </data>
+  <data name="Backup_Error" xml:space="preserve">
+    <value>La copie n'a pas pu être reprise. Réessaie, ou commence un nouveau foyer.</value>
+  </data>
+  <data name="Backup_Full" xml:space="preserve">
+    <value>La dernière copie a échoué : il manque de la place dans iCloud.</value>
+  </data>
+  <data name="Backup_Last_Format" xml:space="preserve">
+    <value>Dernière copie : {0:d MMMM yyyy, HH:mm}</value>
+  </data>
+  <data name="Backup_Never" xml:space="preserve">
+    <value>Pas encore de copie.</value>
+  </data>
+  <data name="Backup_Off" xml:space="preserve">
+    <value>Sauvegarde arrêtée sur cet appareil.</value>
+  </data>
+  <data name="Backup_Offer_Format" xml:space="preserve">
+    <value>{0} · copie du {1:d MMMM yyyy}</value>
+  </data>
+  <data name="Backup_Offer_Shared" xml:space="preserve">
+    <value>Pour retrouver le partage, demande ensuite une invitation à ton ou ta partenaire.</value>
+  </data>
+  <data name="Backup_Offer_Title" xml:space="preserve">
+    <value>Ton foyer est retrouvé !</value>
+  </data>
+  <data name="Backup_Place_Documents" xml:space="preserve">
+    <value>Panda garde une copie dans Documents\Panda, pour retrouver ton foyer après une réinstallation.</value>
+  </data>
+  <data name="Backup_Place_ICloud" xml:space="preserve">
+    <value>Panda garde une copie dans ton compte iCloud, pour retrouver ton foyer après une réinstallation.</value>
+  </data>
+  <data name="Backup_Restore" xml:space="preserve">
+    <value>Reprendre ce foyer</value>
+  </data>
+  <data name="Backup_Title" xml:space="preserve">
+    <value>Copie de secours</value>
+  </data>
+  <data name="Backup_TurnOn" xml:space="preserve">
+    <value>Réactiver la sauvegarde</value>
+  </data>
   <data name="Celebration_Button" xml:space="preserve">
     <value>Bravo !</value>
   </data>

@@ -1,5 +1,6 @@
 using System.ComponentModel;
 using System.Diagnostics;
+using Panda.Core.Cloud;
 using Panda.Core.Configuration;
 using Panda.Core.Localization;
 using Panda.Core.Sync;
@@ -47,6 +48,7 @@ public partial class App : Application
         }
 
         window.Resumed += OnResumed;
+        window.Stopped += OnStopped;
         _window = window;
 
         if (_main is null)
@@ -78,6 +80,12 @@ public partial class App : Application
         var main = await _services.GetRequiredService<AppStartup>().RunAsync();
         main.Preferences.PropertyChanged += OnPreferencesChanged;
         _main = main;
+
+        if (_services.GetService<CloudBackup>() is { } backup)
+        {
+            backup.Changed += OnBackupChanged;
+            OnBackupChanged(this, EventArgs.Empty);
+        }
 
         var sync = _services.GetRequiredService<SyncService>();
         if (sync.IsAvailable)
@@ -134,7 +142,18 @@ public partial class App : Application
     private void OnRemoteChangesApplied(object? sender, EventArgs e) =>
         Dispatcher.Dispatch(() => _ = ReloadAsync());
 
+    private void OnBackupChanged(object? sender, EventArgs e) =>
+        Dispatcher.Dispatch(() => _ = _main is { IsWelcomeVisible: true } main ? main.Backup.RefreshOfferAsync() : Task.CompletedTask);
+
     private void OnResumed(object? sender, EventArgs e) => _ = ReloadAsync();
+
+    private void OnStopped(object? sender, EventArgs e)
+    {
+        if (_services.GetService<CloudBackup>() is { } backup)
+        {
+            _ = BackgroundWork.RunAsync(() => Task.Run(() => backup.SaveAsync()));
+        }
+    }
 
     private async Task ReloadAsync()
     {

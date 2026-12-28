@@ -88,6 +88,14 @@ public sealed class SyncService : IDisposable
     public async Task InitializeAsync(CancellationToken cancellationToken = default) =>
         _state = await _store.GetStateAsync(cancellationToken);
 
+    public async Task ReopenAsNewDeviceAsync(CancellationToken cancellationToken = default)
+    {
+        Interlocked.Increment(ref _generation);
+        _pendingJoin = null;
+        await _store.RenewDeviceAsync(cancellationToken);
+        await ReloadAsync(cancellationToken);
+    }
+
     public Task<bool> HasLocalHouseholdAsync(CancellationToken cancellationToken = default) => _store.HasMembersAsync(cancellationToken);
 
     public async Task ShareAsync(CancellationToken cancellationToken = default)

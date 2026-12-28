@@ -1,4 +1,5 @@
 using Panda.Core.Catalog;
+using Panda.Core.Cloud;
 using Panda.Core.Configuration;
 using Panda.Core.Data.Migrations;
 using Panda.Core.Demo;
@@ -7,7 +8,7 @@ using Panda.Core.ViewModels;
 
 namespace Panda.Mobile;
 
-public sealed class AppStartup(IServiceProvider services, PandaSettings settings)
+public sealed class AppStartup(IServiceProvider services, PandaSettings settings, Installation installation)
 {
     public async Task<MainViewModel> RunAsync()
     {
@@ -26,6 +27,11 @@ public sealed class AppStartup(IServiceProvider services, PandaSettings settings
         if (settings.Demo)
         {
             await services.GetRequiredService<DemoHousehold>().SeedAsync();
+        }
+
+        if (installation.IsNew)
+        {
+            await services.GetRequiredService<SyncStore>().RenewDeviceAsync();
         }
 
         await services.GetRequiredService<SyncService>().InitializeAsync();

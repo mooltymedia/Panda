@@ -1,4 +1,5 @@
 using Panda.Core.Chores;
+using Panda.Core.Cloud;
 using Panda.Core.Configuration;
 using Panda.Core.Household;
 using Panda.Core.Localization;
@@ -14,7 +15,7 @@ internal sealed class TestApp : IDisposable
 {
     public const string Collection = "Textes";
 
-    private TestApp(TestHousehold household, ISyncServer? server)
+    private TestApp(TestHousehold household, ISyncServer? server, Func<SyncService, IPandaSettingsStore, CloudBackup>? createBackup)
     {
         Household = household;
         Store = new RecordingSettingsStore();
@@ -32,13 +33,14 @@ internal sealed class TestApp : IDisposable
         Ranking = new RankingViewModel(Session, household.Chores, household.Stats, household.Clock);
         Sharing = new SharingViewModel(Sync, Session, household.Clock);
         Settings = new HouseholdViewModel(Session, household.Members, household.Chores, Sharing);
-        Welcome = new WelcomeViewModel(Session, household.Members, household.Chores, Sharing);
+        Backup = new BackupViewModel(household.Clock, createBackup?.Invoke(Sync, Store));
+        Welcome = new WelcomeViewModel(Session, household.Members, household.Chores, Sharing, Backup);
         Launcher = new RecordingLauncher();
         About = new AboutViewModel(
             new AppDetails("Panda", "1.2.3", "Auteur", "© Auteur", "Essai"),
             new PandaPaths(AppContext.BaseDirectory),
             Launcher);
-        Main = new MainViewModel(Session, Preferences, Home, Week, Ranking, Settings, Welcome, About, Sharing);
+        Main = new MainViewModel(Session, Preferences, Home, Week, Ranking, Settings, Welcome, About, Sharing, Backup);
     }
 
     public TestHousehold Household { get; }
@@ -69,17 +71,20 @@ internal sealed class TestApp : IDisposable
 
     public SharingViewModel Sharing { get; }
 
+    public BackupViewModel Backup { get; }
+
     public MainViewModel Main { get; }
 
     public Member Lea { get; private set; } = null!;
 
     public Member Tom { get; private set; } = null!;
 
-    public static async Task<TestApp> CreateAsync(bool withMembers = true, ISyncServer? server = null)
+    public static async Task<TestApp> CreateAsync(bool withMembers = true, ISyncServer? server = null, Func<TestHousehold, SyncService, IPandaSettingsStore, CloudBackup>? createBackup = null)
     {
         TextFormat.Use(AppLanguages.FromCode(AppLanguages.French));
 
-        var app = new TestApp(await TestHousehold.CreateAsync(), server);
+        var household = await TestHousehold.CreateAsync();
+        var app = new TestApp(household, server, createBackup is null ? null : (sync, store) => createBackup(household, sync, store));
         await app.Sync.InitializeAsync(TestContext.Current.CancellationToken);
         app.Sharing.Refresh();
         app.Store.Settings.Language = AppLanguages.French;

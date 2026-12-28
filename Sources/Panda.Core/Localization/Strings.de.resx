@@ -48,6 +48,63 @@
   <data name="App_Name" xml:space="preserve">
     <value>Panda</value>
   </data>
+  <data name="Backup_Change_Error" xml:space="preserve">
+    <value>Das hat nicht geklappt. Versuch es gleich noch einmal.</value>
+  </data>
+  <data name="Backup_Erase" xml:space="preserve">
+    <value>Kopie löschen</value>
+  </data>
+  <data name="Backup_Erase_Confirm" xml:space="preserve">
+    <value>Alle Panda-Kopien in Dokumente\Panda werden gelöscht, und die automatische Kopie wird beendet. Dein Haushalt bleibt auf diesem Gerät, lässt sich nach einer Neuinstallation aber nicht mehr wiederherstellen. Ein anderes Gerät mit demselben Account kann wieder eine eigene Kopie erstellen.</value>
+  </data>
+  <data name="Backup_Erase_Confirm_ICloud" xml:space="preserve">
+    <value>Alle Panda-Kopien in deiner iCloud werden gelöscht, und die automatische Kopie wird beendet. Dein Haushalt bleibt auf diesem Gerät, lässt sich nach einer Neuinstallation aber nicht mehr wiederherstellen. Ein anderes Gerät mit demselben Account kann wieder eine eigene Kopie erstellen.</value>
+  </data>
+  <data name="Backup_Erase_ICloud" xml:space="preserve">
+    <value>iCloud-Kopie löschen</value>
+  </data>
+  <data name="Backup_Erase_Yes" xml:space="preserve">
+    <value>Löschen</value>
+  </data>
+  <data name="Backup_Error" xml:space="preserve">
+    <value>Die Kopie konnte nicht wiederhergestellt werden. Versuch es noch einmal oder starte einen neuen Haushalt.</value>
+  </data>
+  <data name="Backup_Full" xml:space="preserve">
+    <value>Die letzte Kopie ist fehlgeschlagen: In iCloud ist nicht genug Platz.</value>
+  </data>
+  <data name="Backup_Last_Format" xml:space="preserve">
+    <value>Letzte Kopie: {0:d. MMMM yyyy, HH:mm}</value>
+  </data>
+  <data name="Backup_Never" xml:space="preserve">
+    <value>Noch keine Kopie.</value>
+  </data>
+  <data name="Backup_Off" xml:space="preserve">
+    <value>Sicherung auf diesem Gerät ausgeschaltet.</value>
+  </data>
+  <data name="Backup_Offer_Format" xml:space="preserve">
+    <value>{0} · Kopie vom {1:d. MMMM yyyy}</value>
+  </data>
+  <data name="Backup_Offer_Shared" xml:space="preserve">
+    <value>Um wieder zu teilen, bitte danach deinen Partner oder deine Partnerin um eine Einladung.</value>
+  </data>
+  <data name="Backup_Offer_Title" xml:space="preserve">
+    <value>Dein Haushalt ist wieder da!</value>
+  </data>
+  <data name="Backup_Place_Documents" xml:space="preserve">
+    <value>Panda bewahrt eine Kopie in Dokumente\Panda auf, damit du deinen Haushalt nach einer Neuinstallation zurückbekommst.</value>
+  </data>
+  <data name="Backup_Place_ICloud" xml:space="preserve">
+    <value>Panda bewahrt eine Kopie in deinem iCloud-Account auf, damit du deinen Haushalt nach einer Neuinstallation zurückbekommst.</value>
+  </data>
+  <data name="Backup_Restore" xml:space="preserve">
+    <value>Haushalt wiederherstellen</value>
+  </data>
+  <data name="Backup_Title" xml:space="preserve">
+    <value>Sicherungskopie</value>
+  </data>
+  <data name="Backup_TurnOn" xml:space="preserve">
+    <value>Sicherung wieder einschalten</value>
+  </data>
   <data name="Celebration_Button" xml:space="preserve">
     <value>Bravo!</value>
   </data>

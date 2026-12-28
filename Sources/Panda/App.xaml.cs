@@ -11,6 +11,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Panda.Core.Catalog;
 using Panda.Core.Chores;
+using Panda.Core.Cloud;
 using Panda.Core.Configuration;
 using Panda.Core.Data;
 using Panda.Core.Data.Migrations;
@@ -77,6 +78,11 @@ public partial class App : Application
         {
             var restarter = _host.Services.GetRequiredService<AppRestarter>();
             _host.StopAsync(StopTimeout).GetAwaiter().GetResult();
+            if (_host.Services.GetService<AutomaticBackup>() is { } backup)
+            {
+                Task.Run(backup.StopAsync).Wait(StopTimeout);
+            }
+
             _host.Dispose();
             RunningMutex.Dispose();
             restarter.StartNextIfRequested();
@@ -155,6 +161,10 @@ public partial class App : Application
 
         IPandaSettingsStore store = _isCapturing ? new MemorySettingsStore(settings) : new PandaSettingsStore(settings, settingsPath);
         ConfigureServices(builder.Services, settings, paths, store);
+        if (!_isCapturing && !settings.Demo)
+        {
+            AddBackup(builder.Services, settings, paths);
+        }
 
         var syncServer = string.IsNullOrWhiteSpace(settings.SyncServer) ? AppInfo.SyncServer : settings.SyncServer;
         if (HttpSyncServer.ParseAddress(syncServer) is { } serverAddress)
@@ -193,6 +203,8 @@ public partial class App : Application
             Shutdown();
             return;
         }
+
+        services.GetService<AutomaticBackup>()?.Start();
 
         if (sync.IsAvailable)
         {
@@ -235,6 +247,7 @@ public partial class App : Application
             provider.GetRequiredService<TimeProvider>()));
         services.AddSingleton<SyncRunner>();
         services.AddSingleton<SharingViewModel>();
+        services.AddSingleton<BackupViewModel>();
         services.AddSingleton<HouseholdSession>();
         services.AddSingleton<DemoHousehold>();
         services.AddSingleton<AppPreferences>();
@@ -257,6 +270,23 @@ public partial class App : Application
         services.AddSingleton<UpdateViewModel>();
         services.AddSingleton<AboutViewModel>();
         services.AddSingleton<MainViewModel>();
+    }
+
+    private static void AddBackup(IServiceCollection services, PandaSettings settings, PandaPaths paths)
+    {
+        var directory = string.IsNullOrWhiteSpace(settings.BackupDirectory) ? StorePackage.BackupDirectory : settings.BackupDirectory;
+        if (directory is null)
+        {
+            return;
+        }
+
+        services.AddSingleton<ICloudStore>(new FolderCloudStore(directory));
+        services.AddSingleton(_ => new CloudBackupOptions(
+            CloudBackupPlace.Documents,
+            Installation.Load(Path.Combine(paths.DataDirectory, Installation.FileName)).Id,
+            Path.Combine(paths.BackupsDirectory, "Travail")));
+        services.AddSingleton<CloudBackup>();
+        services.AddSingleton<AutomaticBackup>();
     }
 
     private static HttpClient CreateUpdateHttpClient()

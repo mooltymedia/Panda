@@ -49,6 +49,7 @@ if ($certificate.GetPublicKeyString() -ne $own.GetPublicKeyString()) { throw "Ce
 
 $profileText = $latin.GetString([IO.File]::ReadAllBytes($profilePath))
 if ($profileText -match '<key>ProvisionedDevices</key>|<key>ProvisionsAllDevices</key>') { throw "Ce profil n'est pas du type App Store Connect." }
+if ($profileText -notmatch 'com\.apple\.developer\.ubiquity-kvstore-identifier') { throw "iCloud n'est pas activé pour $bundleId : l'activer, puis refaire le profil." }
 
 $signing = [Security.Cryptography.X509Certificates.RSACertificateExtensions]::CopyWithPrivateKey($certificate, [Security.Cryptography.X509Certificates.RSACertificateExtensions]::GetRSAPrivateKey($own))
 $localProps = Join-Path $root 'Local.props'

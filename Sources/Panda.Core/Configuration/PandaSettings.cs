@@ -8,6 +8,10 @@ public sealed class PandaSettings
 
     public string DataDirectory { get; set; } = string.Empty;
 
+    public string BackupDirectory { get; set; } = string.Empty;
+
+    public bool KeepsBackup { get; set; } = true;
+
     public string Theme { get; set; } = AppThemes.Light;
 
     public bool Sounds { get; set; } = true;
