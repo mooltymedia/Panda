@@ -104,10 +104,11 @@ public sealed class SharingViewModelTests
         Assert.False(guest.Settings.IsMemberLocked);
         Assert.All(guest.Settings.Members, member => Assert.True(member.CanActivate));
 
-        guest.Settings.Members[0].ActivateCommand.Execute(null);
-        Assert.True(guest.Settings.IsMemberLocked);
         guest.Settings.Members[1].ActivateCommand.Execute(null);
-        Assert.Equal(host.Lea.Id, guest.Session.ActiveMemberId);
+        Assert.True(guest.Settings.IsMemberLocked);
+        Assert.Equal(["Tom", "Léa"], guest.Settings.Members.Select(member => member.Name));
+        guest.Settings.Members[1].ActivateCommand.Execute(null);
+        Assert.Equal(host.Tom.Id, guest.Session.ActiveMemberId);
     }
 
     [Fact]
@@ -182,7 +183,8 @@ public sealed class SharingViewModelTests
         Assert.Equal(tom.Id, app.Store.Settings.ActiveMemberId);
         Assert.True(app.Session.IsMemberLocked);
         await app.Settings.RefreshAsync(cancellationToken);
-        Assert.Equal([false, true], app.Settings.Members.Select(member => member.CanActivate));
+        Assert.Equal(["Tom", "Léa"], app.Settings.Members.Select(member => member.Name));
+        Assert.Equal([true, false], app.Settings.Members.Select(member => member.CanActivate));
     }
 
     [Fact]

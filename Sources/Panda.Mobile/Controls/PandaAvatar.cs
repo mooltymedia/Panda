@@ -52,8 +52,12 @@ public sealed class PandaAvatar : GraphicsView, IDrawable
     private static readonly Color DiscShadow = Color.FromArgb("#2E000000");
 
     private static readonly PathF DiscClip = CreateDiscClip();
-    private static readonly PathF Scarf = PathBuilder.Build("M78,388 Q226,506 374,388 L378,436 Q226,568 74,436 Z");
-    private static readonly PathF KnotTails = PathBuilder.Build("M314,440 l40,50 l-46,-8 z M314,440 l-6,58 l-28,-32 z");
+    private static readonly PathF Scarf = PathBuilder.Build("M96,366 C62,382 78,484 226,484 C374,484 390,382 356,366 Z");
+    private static readonly PathF ScarfFolds = PathBuilder.Build("M96,414 C122,446 168,464 216,465 M340,436 C350,428 358,418 362,408");
+    private static readonly PathF BackTail = PathBuilder.Build("M300,456 L332,452 L356,496 L326,510 Z");
+    private static readonly PathF FrontTail = PathBuilder.Build("M276,456 L318,456 L312,520 L264,516 Z");
+    private static readonly PathF Fringe = PathBuilder.Build("M268,498 L312,501 M276,503 L274,520 M289,504 L288,521 M302,505 L302,522");
+    private static readonly PathF Knot = PathBuilder.Build("M276,430 C290,420 318,418 330,426 C342,436 340,460 330,468 C316,476 288,474 278,466 C268,456 268,440 276,430 Z");
     private static readonly PathF HappyEyeLeft = PathBuilder.Build("M152,286 Q171,260 190,286");
     private static readonly PathF HappyEyeRight = PathBuilder.Build("M262,286 Q281,260 300,286");
     private static readonly PathF NoseLine = PathBuilder.Build("M226,338 V348");
@@ -271,6 +275,7 @@ public sealed class PandaAvatar : GraphicsView, IDrawable
         canvas.FillEllipse(122, 432, 208, 240);
         canvas.FillColor = main;
         canvas.FillPath(Scarf);
+        DrawRoundStroke(canvas, ScarfFolds, dark, 6);
 
         canvas.FillColor = Ink;
         canvas.FillEllipse(56, 122, 112, 112);
@@ -286,8 +291,14 @@ public sealed class PandaAvatar : GraphicsView, IDrawable
         canvas.RestoreState();
 
         canvas.FillColor = dark;
-        canvas.FillPath(KnotTails);
-        canvas.FillEllipse(297, 423, 34, 34);
+        canvas.FillPath(BackTail);
+        DrawRoundStroke(canvas, BackTail, dark, 8);
+        canvas.FillColor = main;
+        canvas.FillPath(FrontTail);
+        DrawRoundStroke(canvas, FrontTail, main, 8);
+        DrawRoundStroke(canvas, Fringe, dark, 5);
+        canvas.FillPath(Knot);
+        DrawRoundStroke(canvas, Knot, dark, 6);
 
         canvas.FillColor = Ink;
         DrawEyePatch(canvas, 164, 22);

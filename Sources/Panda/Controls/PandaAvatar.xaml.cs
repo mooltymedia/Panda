@@ -121,8 +121,14 @@ public partial class PandaAvatar : UserControl
         Scarf.Fill = main;
         Ring.Stroke = main;
         ActiveRing.Stroke = main;
-        KnotTails.Fill = dark;
-        Knot.Fill = dark;
+        ScarfFolds.Stroke = dark;
+        BackTail.Fill = dark;
+        BackTail.Stroke = dark;
+        FrontTail.Fill = main;
+        FrontTail.Stroke = main;
+        Fringe.Stroke = dark;
+        Knot.Fill = main;
+        Knot.Stroke = dark;
         DiscStop.Color = HexColors.ToColor(Light);
 
         ActiveRing.Visibility = Show(IsActive);

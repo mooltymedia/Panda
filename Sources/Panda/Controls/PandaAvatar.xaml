@@ -42,7 +42,8 @@
 
                     <Ellipse Canvas.Left="30" Canvas.Top="388" Width="392" Height="284" Fill="#23232B" />
                     <Ellipse Canvas.Left="122" Canvas.Top="432" Width="208" Height="240" Fill="#F4F6F8" />
-                    <Path x:Name="Scarf" Data="M78,388 Q226,506 374,388 L378,436 Q226,568 74,436 Z" Fill="#2FA872" />
+                    <Path x:Name="Scarf" Data="M96,366 C62,382 78,484 226,484 C374,484 390,382 356,366 Z" Fill="#2FA872" />
+                    <Path x:Name="ScarfFolds" Data="M96,414 C122,446 168,464 216,465 M340,436 C350,428 358,418 362,408" Stroke="#1F8257" StrokeThickness="6" StrokeStartLineCap="Round" StrokeEndLineCap="Round" />
 
                     <Ellipse Canvas.Left="56" Canvas.Top="122" Width="112" Height="112" Fill="#23232B" />
                     <Ellipse Canvas.Left="284" Canvas.Top="122" Width="112" Height="112" Fill="#23232B" />
@@ -58,8 +59,10 @@
                         </Ellipse.Fill>
                     </Ellipse>
 
-                    <Path x:Name="KnotTails" Data="M314,440 l40,50 l-46,-8 z M314,440 l-6,58 l-28,-32 z" Fill="#1F8257" />
-                    <Ellipse x:Name="Knot" Canvas.Left="297" Canvas.Top="423" Width="34" Height="34" Fill="#1F8257" />
+                    <Path x:Name="BackTail" Data="M300,456 L332,452 L356,496 L326,510 Z" Fill="#1F8257" Stroke="#1F8257" StrokeThickness="8" StrokeLineJoin="Round" />
+                    <Path x:Name="FrontTail" Data="M276,456 L318,456 L312,520 L264,516 Z" Fill="#2FA872" Stroke="#2FA872" StrokeThickness="8" StrokeLineJoin="Round" />
+                    <Path x:Name="Fringe" Data="M268,498 L312,501 M276,503 L274,520 M289,504 L288,521 M302,505 L302,522" Stroke="#1F8257" StrokeThickness="5" StrokeStartLineCap="Round" StrokeEndLineCap="Round" />
+                    <Path x:Name="Knot" Data="M276,430 C290,420 318,418 330,426 C342,436 340,460 330,468 C316,476 288,474 278,466 C268,456 268,440 276,430 Z" Fill="#2FA872" Stroke="#1F8257" StrokeThickness="6" StrokeLineJoin="Round" />
 
                     <Ellipse Canvas.Left="120" Canvas.Top="226" Width="88" Height="112" Fill="#23232B">
                         <Ellipse.RenderTransform>

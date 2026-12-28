@@ -8,22 +8,24 @@
              x:DataType="vm:ProfileDraftViewModel">
     <VerticalStackLayout Spacing="10">
         <Label x:Name="Caption" Style="{StaticResource MutedText}" IsVisible="False" />
-        <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="10">
+        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="10">
             <c:PandaAvatar WidthRequest="68" HeightRequest="68" Margin="-6,-8,-4,0"
                            Main="{Binding Color.Main}" Light="{Binding Color.Light}" Dark="{Binding Color.Dark}" />
             <Border Grid.Column="1" Style="{StaticResource Field}" VerticalOptions="Center">
                 <Entry Text="{Binding Name}" MaxLength="{Binding MaxNameLength}" ReturnType="Done" Keyboard="Text"
                        Completed="OnNameCommitted" Unfocused="OnNameUnfocused" />
             </Border>
-            <Grid x:Name="MeChip" Grid.Column="2" VerticalOptions="Center" IsVisible="False">
+            <Grid x:Name="MeChip" WidthRequest="78" Margin="-10,-8,-8,-6" IsVisible="False">
                 <Grid.GestureRecognizers>
                     <TapGestureRecognizer Command="{Binding ActivateCommand}" />
                 </Grid.GestureRecognizers>
-                <Border Style="{StaticResource ChipBox}" Padding="12,9" IsVisible="{Binding CanActivate}">
-                    <Label Text="{x:Static text:Strings.Household_Me}" FontSize="13" FontAttributes="Bold" />
+                <Border Style="{StaticResource ChipBox}" StrokeShape="RoundRectangle 10" Padding="8,2" HorizontalOptions="Center" VerticalOptions="End"
+                        IsVisible="{Binding CanActivate}">
+                    <Label Text="{x:Static text:Strings.Household_Me}" FontSize="11" FontAttributes="Bold" LineBreakMode="NoWrap" />
                 </Border>
-                <Border Background="{StaticResource AccentBrush}" StrokeThickness="0" StrokeShape="RoundRectangle 18" Padding="12,9" IsVisible="{Binding IsActive}">
-                    <Label Text="{x:Static text:Strings.Household_Me}" FontSize="13" FontAttributes="Bold" TextColor="White" />
+                <Border BackgroundColor="{Binding Color.Main, Converter={StaticResource Hex}}" StrokeThickness="0" StrokeShape="RoundRectangle 10" Padding="8,2"
+                        HorizontalOptions="Center" VerticalOptions="End" IsVisible="{Binding IsActive}">
+                    <Label Text="{x:Static text:Strings.Household_Me}" FontSize="11" FontAttributes="Bold" LineBreakMode="NoWrap" TextColor="White" />
                 </Border>
             </Grid>
         </Grid>

@@ -4,23 +4,50 @@
              xmlns:controls="clr-namespace:Panda.Controls"
              xmlns:text="clr-namespace:Panda.Core.Localization;assembly=Panda.Core"
              x:Name="Editor">
+    <UserControl.Resources>
+        <Style x:Key="MeToggle" TargetType="ToggleButton">
+            <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
+            <Setter Property="FontSize" Value="11" />
+            <Setter Property="FontWeight" Value="Bold" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ToggleButton">
+                        <Border x:Name="Back" CornerRadius="10" Background="{DynamicResource ChipBrush}" Padding="9,3">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Back" Property="Background" Value="{DynamicResource ChipHoverBrush}" />
+                            </Trigger>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter TargetName="Back" Property="Background" Value="{Binding Color.Main, Converter={StaticResource HexBrush}}" />
+                                <Setter Property="Foreground" Value="White" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </UserControl.Resources>
+
     <DockPanel>
-        <controls:PandaAvatar DockPanel.Dock="Left" Width="76" Height="76" Margin="0,0,16,0" VerticalAlignment="Center"
-                              Main="{Binding Color.Main}" Light="{Binding Color.Light}" Dark="{Binding Color.Dark}"
-                              IsActive="{Binding IsActive}" IsAnimated="{Binding IsAnimated, ElementName=Editor}" />
+        <StackPanel DockPanel.Dock="Left" Width="84" Margin="0,0,12,0" VerticalAlignment="Center">
+            <controls:PandaAvatar Width="76" Height="76"
+                                  Main="{Binding Color.Main}" Light="{Binding Color.Light}" Dark="{Binding Color.Dark}"
+                                  IsActive="{Binding IsActive}" IsAnimated="{Binding IsAnimated, ElementName=Editor}" />
+            <Border HorizontalAlignment="Center" Margin="0,3,0,0" Visibility="{Binding CanActivate, Converter={StaticResource Visible}}">
+                <controls:CommandToggle Style="{StaticResource MeToggle}"
+                              Content="{x:Static text:Strings.Household_Me}" ToolTip="{x:Static text:Strings.Household_Me_Tip}"
+                              IsChecked="{Binding IsActive, Mode=OneWay}" Command="{Binding ActivateCommand}"
+                              Visibility="{Binding ShowActivation, ElementName=Editor, Converter={StaticResource Visible}}" />
+            </Border>
+        </StackPanel>
         <StackPanel VerticalAlignment="Center">
             <TextBlock Text="{Binding Label, ElementName=Editor}" Style="{StaticResource Muted}" Margin="2,0,0,5"
                        Visibility="{Binding Label, ElementName=Editor, Converter={StaticResource Visible}}" />
-            <DockPanel>
-                <Border DockPanel.Dock="Right" VerticalAlignment="Center" Visibility="{Binding CanActivate, Converter={StaticResource Visible}}">
-                    <controls:CommandToggle Style="{StaticResource ChipToggle}" Margin="10,0,0,0"
-                                  Content="{x:Static text:Strings.Household_Me}" ToolTip="{x:Static text:Strings.Household_Me_Tip}"
-                                  IsChecked="{Binding IsActive, Mode=OneWay}" Command="{Binding ActivateCommand}"
-                                  Visibility="{Binding ShowActivation, ElementName=Editor, Converter={StaticResource Visible}}" />
-                </Border>
-                <TextBox Style="{StaticResource Field}" Text="{Binding Name, UpdateSourceTrigger=PropertyChanged}"
-                         MaxLength="{Binding MaxNameLength}" AutomationProperties.Name="{Binding Label, ElementName=Editor}" LostFocus="OnNameLostFocus" KeyDown="OnNameKeyDown" />
-            </DockPanel>
+            <TextBox Style="{StaticResource Field}" Text="{Binding Name, UpdateSourceTrigger=PropertyChanged}"
+                     MaxLength="{Binding MaxNameLength}" AutomationProperties.Name="{Binding Label, ElementName=Editor}" LostFocus="OnNameLostFocus" KeyDown="OnNameKeyDown" />
             <ItemsControl ItemsSource="{Binding Colors}" Focusable="False" Margin="0,10,0,0">
                 <ItemsControl.ItemsPanel>
                     <ItemsPanelTemplate>

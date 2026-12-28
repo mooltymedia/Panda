@@ -179,7 +179,7 @@ public partial class HouseholdViewModel : ObservableObject
     private void LoadMembers()
     {
         Members.Clear();
-        foreach (var member in _session.Members)
+        foreach (var member in _session.Players)
         {
             var draft = new ProfileDraftViewModel(member.Id, member.Name, member.Color);
             draft.NameCommitted += OnMemberChanged;
@@ -253,6 +253,16 @@ public partial class HouseholdViewModel : ObservableObject
         {
             draft.IsActive = draft.Id == _session.ActiveMemberId;
             draft.CanActivate = draft.IsActive || !IsMemberLocked;
+        }
+
+        var order = _session.Players.Select(member => member.Id).ToList();
+        for (var target = 0; target < order.Count; target++)
+        {
+            var current = Members.ToList().FindIndex(draft => draft.Id == order[target]);
+            if (current > target)
+            {
+                Members.Move(current, target);
+            }
         }
     }
 
