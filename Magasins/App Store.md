@@ -26,11 +26,14 @@ Le script vérifie que les fichiers vont ensemble, puis les envoie au dépôt en
 
 | Champ | Réponse |
 |---|---|
-| Nom | Panda Ménage à deux ; en anglais, Panda Chores for Two (à vérifier) |
+| Nom | Panda Ménage à deux ; en anglais, Panda Chores for Two |
 | Textes | [français](Fiche%20-%20français.md), [anglais](Fiche%20-%20anglais.md) |
 | Catégorie | Style de vie |
+| Âge | 13+ : tout à "Non" ou "Aucun", sauf "Concours" à "Fréquent", car le duel désigne un gagnant chaque semaine |
+| Prix et pays | Gratuit, partout sauf en Chine continentale, qui demande une évaluation de sécurité |
+| Sortie | Manuelle, après la validation d'Apple |
 | Confidentialité | `https://panda.mooltymedia.com/confidentialite` et `https://panda.mooltymedia.com/en/privacy` |
 | Captures | `Images/iphone-*` (1206 x 2622) |
-| Données collectées | Proposition, à relire devant le formulaire : "Identifiants", "Identifiant utilisateur", pour le fonctionnement de l'application, sans lien avec l'identité et sans suivi. Le serveur garde en clair l'identifiant de foyer et celui de l'appareil, tirés au hasard. Le contenu du foyer et la copie iCloud ne comptent pas : pour [Apple](https://developer.apple.com/app-store/app-privacy-details/), une donnée est collectée si elle est gardée sous une forme lisible, et MooltyMedia ne peut pas les lire |
+| Données collectées | "Identifiant de l'utilisateur" et "Identifiant de l'appareil", pour le fonctionnement de l'application, sans lien avec l'identité et sans suivi. Le serveur garde en clair l'identifiant de foyer et celui de l'appareil, tirés au hasard. Le contenu du foyer et la copie iCloud ne comptent pas : pour [Apple](https://developer.apple.com/app-store/app-privacy-details/), une donnée est collectée si elle est gardée sous une forme lisible, et MooltyMedia ne peut pas les lire |
 
 Note pour l'équipe de validation : l'application marche en entier sur un seul appareil, sans compte. Le partage se teste avec deux appareils, écran Foyer.
