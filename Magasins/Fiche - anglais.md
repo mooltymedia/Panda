@@ -53,6 +53,8 @@ In English, French, Spanish, Portuguese, German and Italian.
 
 Même description, avec "tap" remplacé par "click".
 
+Tant que les versions iPhone et Android ne sont pas publiées, la phrase "Your ticks show up on both sides, even between an iPhone, an Android phone and a PC." devient "Your ticks show up on both sides.".
+
 Mots-clés (7 au plus) : chores, couple, household, cleaning, home, points, housework
 
 ## Nouveautés de la version 1.0.0

@@ -53,6 +53,8 @@ En français, anglais, espagnol, portugais, allemand et italien.
 
 Même description, avec "Un appui" remplacé par "Un clic", "touche la tâche" par "clique sur la tâche" et "UN APPUI, C'EST COCHÉ" par "UN CLIC, C'EST COCHÉ".
 
+Tant que les versions iPhone et Android ne sont pas publiées, la phrase "Vos croix se retrouvent des deux côtés, même entre un iPhone, un Android et un PC." devient "Vos croix se retrouvent des deux côtés.".
+
 Mots-clés (7 au plus) : ménage, couple, tâches, maison, foyer, points, corvées
 
 ## Nouveautés de la version 1.0.0

@@ -5,13 +5,12 @@ Tout ce qu'il faut pour les fiches de l'App Store, de Google Play et du Microsof
 | Élément | Où |
 |---|---|
 | Textes | [français](Fiche%20-%20français.md), [anglais](Fiche%20-%20anglais.md) |
-| Confidentialité | [français](Confidentialité%20-%20français.md), [anglais](Confidentialité%20-%20anglais.md) |
+| Confidentialité | [français](Confidentialité%20-%20français.md), [anglais](Confidentialité%20-%20anglais.md) ; les mêmes textes sont sur le site, à changer des deux côtés |
 | Images | `Images`, créées par `build-images.ps1` |
 | Étapes | [App Store](App%20Store.md), [Google Play](Google%20Play.md), [Microsoft Store](Microsoft%20Store.md) |
 
 ## Ce qui manque avant la première sortie
 
-- Le paragraphe sur les mises à jour Windows, à ajouter aux pages `https://panda.mooltymedia.com/confidentialite` et `https://panda.mooltymedia.com/en/privacy`. Tout changement de texte se fait ici et sur le site.
 - Les captures d'iPhone.
 - Une relecture des textes espagnols, portugais, allemands et italiens de l'application.
 
