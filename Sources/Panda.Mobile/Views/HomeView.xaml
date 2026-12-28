@@ -94,7 +94,7 @@
                                         <Grid Padding="16,16,12,13" RowDefinitions="Auto,*">
                                             <c:Glyph Kind="{Binding Icon}" Stroke="White" WidthRequest="34" HeightRequest="34" HorizontalOptions="Start" />
                                             <VerticalStackLayout Grid.Row="1" VerticalOptions="End" Spacing="1">
-                                                <Label Text="{Binding Name}" TextColor="White" FontSize="17" FontAttributes="Bold" MaxLines="2" LineBreakMode="TailTruncation" />
+                                                <c:FittingLabel Text="{Binding Name}" TextColor="White" LargestFont="17" SmallestFont="13" FontAttributes="Bold" />
                                                 <Label Text="{Binding CountText}" TextColor="White" Opacity="0.85" FontSize="12" />
                                             </VerticalStackLayout>
                                         </Grid>

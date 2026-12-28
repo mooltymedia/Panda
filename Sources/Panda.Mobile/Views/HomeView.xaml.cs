@@ -11,7 +11,7 @@ public partial class HomeView : ContentView
     private const int LeadLeaves = 34;
     private const int BaseLeaves = 7;
     private const int TileColumns = 2;
-    private const double SmallestTile = 104;
+    private const double TileSpaceAroundText = 76;
     private const double TallestTile = 156;
     private const double TilesBottomMargin = 12;
     private const double SlideDistance = 36;
@@ -26,6 +26,7 @@ public partial class HomeView : ContentView
         InitializeComponent();
         Scroll.SizeChanged += OnLayoutChanged;
         Summary.SizeChanged += OnLayoutChanged;
+        CategoryGrid.PropertyChanged += OnCategoryGridChanged;
     }
 
     public bool ShowCategories()
@@ -88,7 +89,15 @@ public partial class HomeView : ContentView
         }
     }
 
-    private void OnLayoutChanged(object? sender, EventArgs e) => FitTiles();
+    private void OnLayoutChanged(object? sender, EventArgs e) => Dispatcher.Dispatch(FitTiles);
+
+    private void OnCategoryGridChanged(object? sender, PropertyChangedEventArgs e)
+    {
+        if (e.PropertyName == nameof(Y))
+        {
+            Dispatcher.Dispatch(FitTiles);
+        }
+    }
 
     private void OnTileAdded(object? sender, ElementEventArgs e)
     {
@@ -110,7 +119,8 @@ public partial class HomeView : ContentView
 
         var rows = (count + TileColumns - 1) / TileColumns;
         var available = Scroll.Height - CategoryGrid.Y - TilesBottomMargin;
-        var height = Math.Clamp(Math.Floor(available / rows), SmallestTile, TallestTile);
+        var smallest = Math.Ceiling(TileSpaceAroundText + MeasureTileText());
+        var height = Math.Max(smallest, Math.Min(Math.Floor(available / rows), TallestTile));
         if (Math.Abs(height - _tileHeight) < 1)
         {
             return;
@@ -122,6 +132,11 @@ public partial class HomeView : ContentView
             tile.HeightRequest = height;
         }
     }
+
+    private double MeasureTileText() =>
+        CategoryGrid.Children[0] is IVisualTreeElement tile && tile.GetVisualTreeDescendants().OfType<VerticalStackLayout>().FirstOrDefault() is { } text
+            ? text.Measure(double.PositiveInfinity, double.PositiveInfinity).Height
+            : 0;
 
     private async Task SwitchAsync(bool showChores)
     {
