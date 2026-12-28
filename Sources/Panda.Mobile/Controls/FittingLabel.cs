@@ -9,6 +9,7 @@ public sealed class FittingLabel : Label
         nameof(SmallestFont), typeof(double), typeof(FittingLabel), 13d, propertyChanged: (label, _, _) => ((FittingLabel)label).Refit());
 
     private const double RoundingMargin = 1;
+    private const double FontStep = 0.5;
 
     private double _fittedWidth;
     private string? _fittedText;
@@ -57,11 +58,13 @@ public sealed class FittingLabel : Label
 
         _fittedWidth = Width;
         _fittedText = Text;
-        FontSize = LargestFont;
-        var natural = Measure(double.PositiveInfinity, double.PositiveInfinity).Width + RoundingMargin;
-        if (natural > Width)
+        var available = Width;
+        var size = LargestFont;
+        FontSize = size;
+        while (size > SmallestFont && Measure(double.PositiveInfinity, double.PositiveInfinity).Width + RoundingMargin > available)
         {
-            FontSize = Math.Max(SmallestFont, Math.Floor(LargestFont * Width / natural * 2) / 2);
+            size = Math.Max(SmallestFont, size - FontStep);
+            FontSize = size;
         }
     }
 }
