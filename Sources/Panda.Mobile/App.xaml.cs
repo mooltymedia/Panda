@@ -65,7 +65,11 @@ public partial class App : Application
         {
             _startup ??= StartAsync();
             var main = await _startup;
-            window.Page = new MainPage(main, _scanner);
+            var page = new MainPage(main, _scanner);
+#if ANDROID
+            page.Loaded += (_, _) => Platform.CurrentActivity?.Window?.SetBackgroundDrawableResource(Android.Resource.Color.White);
+#endif
+            window.Page = page;
         }
         catch (Exception exception)
         {

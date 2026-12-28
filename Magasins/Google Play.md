@@ -6,7 +6,7 @@
 |---|---|
 | Nom | Panda Ménage à deux ; en anglais, Panda Chores for Two |
 | Type, prix | Application, gratuite (elle ne pourra plus devenir payante) |
-| Catégorie | Maison et décoration, ou Style de vie |
+| Catégorie | Maison et intérieur |
 | Textes | [français](Fiche%20-%20français.md), [anglais](Fiche%20-%20anglais.md) |
 | Icône | `Images/google-icon.png` |
 | Image de présentation | `Images/google-banner-fr.png`, `Images/google-banner-en.png` |
@@ -18,7 +18,9 @@
 |---|---|
 | Confidentialité | `https://panda.mooltymedia.com/en/privacy` |
 | Annonces | Non |
-| Accès | Tout est accessible sans identifiant |
+| Accès | Limité : le partage du foyer demande une invitation, sans compte ; instructions en anglais données à Google |
+| Classification d'âge | Tout public (PEGI 3) |
+| Images créées avec l'IA | Signalées : icône, bannières et captures |
 | Âge visé | 18 et plus : l'application s'adresse aux couples |
 | Création de compte | Non |
 | Suppression des données | Oui, dans l'application (Foyer, "Quitter et effacer du serveur") ; adresse : la page de confidentialité |
@@ -26,29 +28,28 @@
 
 ## Sécurité des données
 
-Les données du foyer sont chiffrées de bout en bout et illisibles pour MooltyMedia : Google ne les compte pas comme collectées. En revanche, le lecteur de QR code de Google envoie des informations techniques à Google. Sa [page](https://developers.google.com/ml-kit/android-data-disclosure) cite ce composant (`play-services-code-scanner`). Proposition, à relire devant le formulaire :
+Le contenu du foyer est chiffré de bout en bout et illisible pour MooltyMedia : Google ne le compte pas comme collecté. Les identifiants techniques du partage sont à déclarer. Le lecteur de QR code de Google envoie aussi des informations techniques à Google : sa [page](https://developers.google.com/ml-kit/android-data-disclosure) cite ce composant (`play-services-code-scanner`).
 
-| Question | Réponse |
-|---|---|
-| L'application collecte des données | Oui |
-| Types | "Diagnostics" et "Appareil ou autres ID" |
-| Pourquoi | Analyse et diagnostics |
-| Facultatif | Oui, seulement si on scanne un QR code |
-| Partagées avec un tiers | Non, selon Google |
-| Chiffrées pendant l'envoi | Oui |
+| Type de donnée | D'où elle vient | Pourquoi |
+|---|---|---|
+| ID utilisateur | Identifiant du foyer | Fonctionnement de l'application |
+| Appareil ou autres ID | Identifiant de l'appareil, lecteur de QR code | Fonctionnement de l'application, analyse |
+| Diagnostics | Lecteur de QR code | Analyse |
+
+Pour les trois : collectées, non partagées avec un tiers, chiffrées pendant l'envoi, facultatives (seulement si on partage le foyer ou si on scanne un QR code).
 
 ## Fichier à envoyer
 
-1. Créer la clé d'envoi, une seule fois, hors du dépôt, et en garder une copie en lieu sûr. `keytool` demande un mot de passe :
+1. Créer la clé d'envoi, une seule fois, hors du dépôt, depuis le dossier du dépôt, et en garder une copie en lieu sûr. `keytool` demande un mot de passe :
 
 ```powershell
-& "C:\Program Files\Android\openjdk\jdk-21.0.13.1\bin\keytool.exe" -genkeypair -keystore D:\Cles\panda-upload.jks -alias panda -keyalg RSA -keysize 4096 -validity 10000
+& "C:\Program Files\Android\openjdk\jdk-21.0.13.1\bin\keytool.exe" -genkeypair -keystore ..\..\Clés\Android\panda-upload.jks -alias panda -keyalg RSA -keysize 4096 -validity 10000
 ```
 
 2. Fabriquer le fichier `.aab` :
 
 ```powershell
-.\Magasins\build-android-bundle.ps1 -KeyStore D:\Cles\panda-upload.jks -OutputDirectory D:\Releases
+.\Magasins\build-android-bundle.ps1 -KeyStore ..\..\Clés\Android\panda-upload.jks -OutputDirectory D:\Releases
 ```
 
 À chaque nouvel envoi, augmenter `ApplicationVersion` dans `Panda.Mobile.csproj`.
