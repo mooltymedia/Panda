@@ -19,6 +19,8 @@ public sealed class CloudBackup : IDisposable
 
     private const string CountMembersSql = "SELECT COUNT(*) FROM members WHERE deleted_at IS NULL;";
 
+    private const string CountSharedSql = "SELECT COUNT(*) FROM sync_state WHERE household_id IS NOT NULL;";
+
     private const string ForgetActivitySql = "UPDATE sync_state SET last_synced_at = NULL, cursor_proof = NULL WHERE id = 1;";
 
     private const string ForgetLinkSql =
@@ -97,6 +99,12 @@ public sealed class CloudBackup : IDisposable
 
     public bool HasLockedCopy() => _store.IsSupported && OtherKeys().Any(key => IsLocked(_store.Read(key)));
 
+    public async Task<bool> IsSharedAsync(CancellationToken cancellationToken = default)
+    {
+        await using var connection = await _connectionFactory.OpenConnectionAsync(cancellationToken);
+        return await CountAsync(connection, CountSharedSql, cancellationToken) > 0;
+    }
+
     public async Task<CloudBackupSaveResult> SaveAsync(CancellationToken cancellationToken = default)
     {
         if (!_store.IsSupported)
@@ -172,6 +180,11 @@ public sealed class CloudBackup : IDisposable
                 await using var connection = await _connectionFactory.OpenConnectionAsync(cancellationToken);
                 if (await CountAsync(connection, CountMembersSql, cancellationToken) > 0)
                 {
+                    if (await CountAsync(connection, CountSharedSql, cancellationToken) > 0)
+                    {
+                        throw new InvalidOperationException("A shared household cannot be replaced.");
+                    }
+
                     await _localBackup.CreateAsync(BeforeRestoreLabel, cancellationToken);
                 }
 
@@ -364,7 +377,7 @@ public sealed class CloudBackup : IDisposable
 
             await using (var snapshot = await OpenFileAsync(path, cancellationToken))
             {
-                wasShared = await CountAsync(snapshot, "SELECT COUNT(*) FROM sync_state WHERE household_id IS NOT NULL;", cancellationToken) > 0;
+                wasShared = await CountAsync(snapshot, CountSharedSql, cancellationToken) > 0;
                 await snapshot.ExecuteAsync(new CommandDefinition(ForgetActivitySql, cancellationToken: cancellationToken));
                 if (!_options.KeepsLink)
                 {

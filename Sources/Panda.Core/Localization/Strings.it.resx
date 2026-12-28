@@ -79,7 +79,7 @@
     <value>Ultima copia preparata per iCloud: {0:d MMMM yyyy, HH:mm}</value>
   </data>
   <data name="Backup_Locked" xml:space="preserve">
-    <value>Questo dispositivo non ha ancora la chiave per leggerla. Controlla che il portachiavi iCloud sia attivo con lo stesso account Apple, aspetta un momento e riprova. Altrimenti puoi iniziare una nuova famiglia.</value>
+    <value>Questo dispositivo non ha ancora la chiave per leggerla. Controlla che il portachiavi iCloud sia attivo con lo stesso account Apple, aspetta un momento e riprova. Altrimenti, inizia una nuova famiglia: finché non è condivisa, potrai recuperare quella vecchia nelle Impostazioni quando arriva la chiave.</value>
   </data>
   <data name="Backup_Locked_Retry" xml:space="preserve">
     <value>Riprova</value>
@@ -107,6 +107,15 @@
   </data>
   <data name="Backup_Place_ICloud" xml:space="preserve">
     <value>Se iCloud è attivo per Panda, una copia cifrata viene conservata nel tuo account iCloud, per ritrovare la tua famiglia dopo una reinstallazione. Senza iCloud, Panda funziona allo stesso modo, ma senza questa copia. Per recuperarla su un altro dispositivo, attiva anche il portachiavi iCloud.</value>
+  </data>
+  <data name="Backup_Replace_Confirm" xml:space="preserve">
+    <value>Su questo dispositivo, la famiglia attuale e i suoi punti saranno sostituiti da quelli di questa copia.</value>
+  </data>
+  <data name="Backup_Replace_Title" xml:space="preserve">
+    <value>Nelle tue copie c'è un'altra famiglia</value>
+  </data>
+  <data name="Backup_Replace_Yes" xml:space="preserve">
+    <value>Sostituisci</value>
   </data>
   <data name="Backup_Restore" xml:space="preserve">
     <value>Recupera questa famiglia</value>

@@ -97,6 +97,23 @@
                     <Label Text="{x:Static text:Strings.Backup_Title}" FontSize="16" />
                     <Label Text="{Binding Backup.Description}" Style="{StaticResource MutedText}" IsVisible="{Binding Backup.IsOn}" />
                     <Label Text="{Binding Backup.Status}" Style="{StaticResource MutedText}" />
+                    <VerticalStackLayout Spacing="3" Margin="0,8,0,0" IsVisible="{Binding Backup.HasOffer}">
+                        <Label Text="{x:Static text:Strings.Backup_Replace_Title}" FontSize="16" />
+                        <Label Text="{Binding Backup.OfferText}" Style="{StaticResource MutedText}" />
+                        <Label Text="{Binding Backup.OfferHint}" Style="{StaticResource MutedText}"
+                               IsVisible="{Binding Backup.OfferHint, Converter={StaticResource Exists}}" />
+                        <Button Style="{StaticResource SoftButton}" Text="{x:Static text:Strings.Backup_Restore}" Command="{Binding Backup.AskReplaceCommand}"
+                                Margin="0,8,0,0" IsVisible="{Binding Backup.CanAskReplace}" />
+                        <VerticalStackLayout Spacing="10" Margin="0,8,0,0" IsVisible="{Binding Backup.IsReplaceAsked}">
+                            <Label Text="{x:Static text:Strings.Backup_Replace_Confirm}" Style="{StaticResource MutedText}" />
+                            <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                                <Button Style="{StaticResource SoftButton}" Text="{x:Static text:Strings.Common_Cancel}" Command="{Binding Backup.CancelReplaceCommand}" />
+                                <Button Grid.Column="1" Style="{StaticResource DangerButton}" Text="{x:Static text:Strings.Backup_Replace_Yes}" Command="{Binding Backup.RestoreCommand}" />
+                            </Grid>
+                        </VerticalStackLayout>
+                        <Label Text="{Binding Backup.Error}" TextColor="{StaticResource Danger}" FontSize="13"
+                               IsVisible="{Binding Backup.Error, Converter={StaticResource Exists}}" />
+                    </VerticalStackLayout>
                     <Button Style="{StaticResource SoftButton}" Text="{Binding Backup.EraseText}" Command="{Binding Backup.AskEraseCommand}"
                             Margin="0,8,0,0" IsVisible="{Binding Backup.CanAskErase}" />
                     <VerticalStackLayout Spacing="10" Margin="0,8,0,0" IsVisible="{Binding Backup.IsEraseAsked}">

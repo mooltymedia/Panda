@@ -276,6 +276,72 @@ public sealed class CloudBackupTests : IDisposable
     }
 
     [Fact]
+    public async Task Settings_OfferTheOlderHouseholdWhenItsKeyArrivesLate()
+    {
+        using var old = await CreateHouseholdAsync(null);
+        await SaveAsync(old, CloudBackupPlace.ICloud);
+        var (id, key) = Assert.Single(_keyring.Keys);
+        _keyring.Keys.Clear();
+
+        using var app = await TestApp.CreateAsync(
+            createBackup: (household, sync, store) => Create(household, sync, store, CloudBackupPlace.ICloud, "nouveau"));
+        await app.Main.InitializeAsync(CancellationToken);
+        await app.Household.Database.ExecuteScalarAsync("UPDATE members SET name = name || ' bis';");
+        await app.Backup.RefreshStatusAsync();
+        Assert.False(app.Backup.HasOffer);
+
+        _keyring.Keys.Add(id, key);
+        app.Main.OpenSettingsCommand.Execute(null);
+        await TestApp.WaitForAsync(() => app.Backup.HasOffer);
+        Assert.True(app.Backup.CanAskReplace);
+
+        app.Backup.AskReplaceCommand.Execute(null);
+        Assert.False(app.Backup.CanAskReplace);
+        app.Backup.CancelReplaceCommand.Execute(null);
+        Assert.True(app.Backup.CanAskReplace);
+        Assert.Equal(["Léa bis", "Tom bis"], await app.Household.Database.QueryStringsAsync("SELECT name FROM members ORDER BY position, id;"));
+
+        app.Backup.AskReplaceCommand.Execute(null);
+        await app.Backup.ShowStatusAsync();
+        Assert.True(app.Backup.IsReplaceAsked);
+        await app.Backup.RestoreCommand.ExecuteAsync(null);
+        await TestApp.WaitForAsync(() => app.Session.Members.Select(member => member.Name).SequenceEqual(["Léa", "Tom"]));
+
+        Assert.False(app.Main.IsSettingsVisible);
+        Assert.False(app.Backup.IsReplaceAsked);
+        Assert.Contains(
+            Directory.GetFiles(app.Household.Database.BackupsDirectory),
+            file => file.Contains(CloudBackup.BeforeRestoreLabel, StringComparison.Ordinal));
+        await app.Backup.RefreshStatusAsync();
+        Assert.False(app.Backup.HasOffer);
+        Assert.Single(Directory.GetFiles(_directory));
+    }
+
+    [Fact]
+    public async Task Settings_NeverReplaceASharedHousehold()
+    {
+        using var old = await CreateHouseholdAsync(null);
+        await SaveAsync(old, CloudBackupPlace.ICloud);
+
+        CloudBackup? copies = null;
+        using var app = await TestApp.CreateAsync(
+            createBackup: (household, sync, store) => copies = Create(household, sync, store, CloudBackupPlace.ICloud, "nouveau"));
+        await app.Main.InitializeAsync(CancellationToken);
+        await app.Backup.RefreshStatusAsync();
+        Assert.True(app.Backup.HasOffer);
+        app.Backup.AskReplaceCommand.Execute(null);
+
+        await app.Household.Database.ExecuteScalarAsync("UPDATE sync_state SET household_id = 'partage', household_key = randomblob(32) WHERE id = 1;");
+        await app.Backup.ShowStatusAsync();
+        Assert.False(app.Backup.HasOffer);
+        Assert.False(app.Backup.IsReplaceAsked);
+
+        var before = await app.Household.Database.QueryStringsAsync("SELECT id FROM members ORDER BY id;");
+        await Assert.ThrowsAsync<InvalidOperationException>(() => copies!.RestoreAsync(copies.FindOther()!, CancellationToken));
+        Assert.Equal(before, await app.Household.Database.QueryStringsAsync("SELECT id FROM members ORDER BY id;"));
+    }
+
+    [Fact]
     public async Task NewHousehold_LeavesACopyWithoutItsKeyAlone()
     {
         using var old = await CreateHouseholdAsync(null);

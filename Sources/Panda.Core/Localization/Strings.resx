@@ -79,7 +79,7 @@
     <value>Dernière copie préparée pour iCloud : {0:d MMMM yyyy, HH:mm}</value>
   </data>
   <data name="Backup_Locked" xml:space="preserve">
-    <value>Cet appareil n'a pas encore la clé pour la lire. Vérifie que le trousseau iCloud est activé avec le même compte Apple, patiente un peu, puis réessaie. Sinon, tu peux commencer un nouveau foyer.</value>
+    <value>Cet appareil n'a pas encore la clé pour la lire. Vérifie que le trousseau iCloud est activé avec le même compte Apple, patiente un peu, puis réessaie. Sinon, commence un nouveau foyer : tant qu'il n'est pas partagé, tu pourras reprendre l'ancien dans les Réglages une fois la clé arrivée.</value>
   </data>
   <data name="Backup_Locked_Retry" xml:space="preserve">
     <value>Réessayer</value>
@@ -107,6 +107,15 @@
   </data>
   <data name="Backup_Place_ICloud" xml:space="preserve">
     <value>Si iCloud est activé pour Panda, une copie chiffrée est gardée dans ton compte iCloud pour retrouver ton foyer après une réinstallation. Sans iCloud, Panda marche pareil, mais sans cette copie. Pour la reprendre sur un autre appareil, active aussi le trousseau iCloud.</value>
+  </data>
+  <data name="Backup_Replace_Confirm" xml:space="preserve">
+    <value>Sur cet appareil, le foyer actuel et ses points seront remplacés par ceux de cette copie.</value>
+  </data>
+  <data name="Backup_Replace_Title" xml:space="preserve">
+    <value>Un autre foyer est gardé dans tes copies</value>
+  </data>
+  <data name="Backup_Replace_Yes" xml:space="preserve">
+    <value>Remplacer</value>
   </data>
   <data name="Backup_Restore" xml:space="preserve">
     <value>Reprendre ce foyer</value>

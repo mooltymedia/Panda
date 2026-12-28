@@ -149,7 +149,7 @@ public partial class App : Application
 
     private void OnResumed(object? sender, EventArgs e)
     {
-        _ = ReloadAsync();
+        Dispatcher.Dispatch(() => _ = ReloadAsync());
         OnBackupChanged(this, EventArgs.Empty);
     }
 

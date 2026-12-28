@@ -175,6 +175,10 @@ public partial class MainViewModel : ObservableObject
     private async void OnHouseholdRestored(object? sender, EventArgs e)
     {
         Sharing.Refresh();
+        IsSettingsVisible = false;
+        _isNavigating = true;
+        Screen = AppScreen.Home;
+        _isNavigating = false;
         await ReloadAsync();
     }
 

@@ -17,7 +17,12 @@ public partial class BackupViewModel(TimeProvider timeProvider, CloudBackup? bac
 
     [ObservableProperty]
     [NotifyCanExecuteChangedFor(nameof(RestoreCommand))]
+    [NotifyPropertyChangedFor(nameof(CanAskReplace))]
     public partial bool HasOffer { get; set; }
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(CanAskReplace))]
+    public partial bool IsReplaceAsked { get; set; }
 
     [ObservableProperty]
     public partial bool IsLocked { get; set; }
@@ -56,6 +61,8 @@ public partial class BackupViewModel(TimeProvider timeProvider, CloudBackup? bac
 
     public bool CanAskErase => IsOn && !IsEraseAsked;
 
+    public bool CanAskReplace => HasOffer && !IsReplaceAsked;
+
     private bool CanRestore => HasOffer;
 
     [RelayCommand]
@@ -86,6 +93,8 @@ public partial class BackupViewModel(TimeProvider timeProvider, CloudBackup? bac
         }
 
         IsOn = backup.IsOn;
+        IsReplaceAsked = false;
+        Error = string.Empty;
         IsEraseAsked = false;
         EraseError = string.Empty;
         var isICloud = backup.Place == CloudBackupPlace.ICloud;
@@ -121,6 +130,41 @@ public partial class BackupViewModel(TimeProvider timeProvider, CloudBackup? bac
             : own is null ? Strings.Backup_Never : TextFormat.Fill(
                 backup.Place == CloudBackupPlace.ICloud ? Strings.Backup_Last_ICloud_Format : Strings.Backup_Last_Format,
                 ToLocal(own.SavedAt));
+        await ShowOtherHouseholdAsync(backup);
+    }
+
+    private async Task ShowOtherHouseholdAsync(CloudBackup copies)
+    {
+        if (RestoreCommand.IsRunning)
+        {
+            return;
+        }
+
+        if (IsAvailable && copies.IsOn && await IsAloneAsync(copies))
+        {
+            await ReadOfferAsync(copies);
+        }
+        else
+        {
+            _offer = null;
+            HasOffer = false;
+            IsLocked = false;
+        }
+
+        IsReplaceAsked = IsReplaceAsked && HasOffer;
+    }
+
+    private static async Task<bool> IsAloneAsync(CloudBackup copies)
+    {
+        try
+        {
+            return !await Task.Run(() => copies.IsSharedAsync());
+        }
+        catch (Exception exception)
+        {
+            Trace.TraceError(exception.ToString());
+            return false;
+        }
     }
 
     private static async Task<T?> ReadAsync<T>(Func<T?> read)
@@ -153,16 +197,28 @@ public partial class BackupViewModel(TimeProvider timeProvider, CloudBackup? bac
         catch (Exception exception)
         {
             Trace.TraceError(exception.ToString());
-            Error = Strings.Backup_Error;
+            Error = IsReplaceAsked ? Strings.Backup_Change_Error : Strings.Backup_Error;
             await ReadOfferAsync(backup);
+            IsReplaceAsked = false;
             return;
         }
 
+        IsReplaceAsked = false;
         _offer = null;
         HasOffer = false;
         IsLocked = false;
         HouseholdRestored?.Invoke(this, EventArgs.Empty);
     }
+
+    [RelayCommand]
+    private void AskReplace()
+    {
+        Error = string.Empty;
+        IsReplaceAsked = true;
+    }
+
+    [RelayCommand]
+    private void CancelReplace() => IsReplaceAsked = false;
 
     [RelayCommand]
     private void AskErase()

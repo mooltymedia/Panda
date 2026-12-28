@@ -79,7 +79,7 @@
     <value>Letzte für iCloud vorbereitete Kopie: {0:d. MMMM yyyy, HH:mm}</value>
   </data>
   <data name="Backup_Locked" xml:space="preserve">
-    <value>Dieses Gerät hat noch nicht den Schlüssel, um sie zu lesen. Prüfe, ob der iCloud-Schlüsselbund mit demselben Apple Account aktiviert ist, warte kurz und versuche es noch einmal. Sonst kannst du einen neuen Haushalt anlegen.</value>
+    <value>Dieses Gerät hat noch nicht den Schlüssel, um sie zu lesen. Prüfe, ob der iCloud-Schlüsselbund mit demselben Apple Account aktiviert ist, warte kurz und versuche es noch einmal. Sonst starte einen neuen Haushalt: Solange er nicht geteilt ist, kannst du den alten in den Einstellungen wiederherstellen, sobald der Schlüssel da ist.</value>
   </data>
   <data name="Backup_Locked_Retry" xml:space="preserve">
     <value>Noch einmal versuchen</value>
@@ -107,6 +107,15 @@
   </data>
   <data name="Backup_Place_ICloud" xml:space="preserve">
     <value>Wenn iCloud für Panda aktiviert ist, liegt eine verschlüsselte Kopie in deinem iCloud-Account, damit du deinen Haushalt nach einer Neuinstallation zurückbekommst. Ohne iCloud funktioniert Panda genauso, nur ohne diese Kopie. Um sie auf einem anderen Gerät zurückzubekommen, aktiviere auch den iCloud-Schlüsselbund.</value>
+  </data>
+  <data name="Backup_Replace_Confirm" xml:space="preserve">
+    <value>Auf diesem Gerät werden der aktuelle Haushalt und seine Punkte durch die aus dieser Kopie ersetzt.</value>
+  </data>
+  <data name="Backup_Replace_Title" xml:space="preserve">
+    <value>In deinen Kopien liegt ein anderer Haushalt</value>
+  </data>
+  <data name="Backup_Replace_Yes" xml:space="preserve">
+    <value>Ersetzen</value>
   </data>
   <data name="Backup_Restore" xml:space="preserve">
     <value>Haushalt wiederherstellen</value>
