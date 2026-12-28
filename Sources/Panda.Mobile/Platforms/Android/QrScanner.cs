@@ -1,4 +1,5 @@
 using Android.Content;
+using Android.Gms.Common;
 using Android.Gms.Common.ModuleInstall;
 using Android.Gms.Tasks;
 using Xamarin.Google.MLKit.Vision.Barcode.Common;
@@ -15,6 +16,11 @@ public sealed class QrScanner : IQrScanner
         try
         {
             var context = Platform.CurrentActivity ?? Android.App.Application.Context;
+            if (!HasGoogleServices(context))
+            {
+                return new QrScan(QrScanOutcome.Unavailable);
+            }
+
             var options = new GmsBarcodeScannerOptions.Builder()
                 .SetBarcodeFormats(Barcode.FormatQrCode)
                 .EnableAutoZoom()
@@ -32,6 +38,10 @@ public sealed class QrScanner : IQrScanner
             return new QrScan(QrScanOutcome.Unavailable);
         }
     }
+
+    private static bool HasGoogleServices(Context context) =>
+        GoogleApiAvailability.Instance.IsGooglePlayServicesAvailable(context)
+            is not (ConnectionResult.ServiceMissing or ConnectionResult.ServiceDisabled or ConnectionResult.ServiceInvalid);
 
     private static async Task<bool> PrepareAsync(Context context, IGmsBarcodeScanner scanner)
     {

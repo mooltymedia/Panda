@@ -52,6 +52,14 @@ Pour les trois : collectées, non partagées avec un tiers, chiffrées pendant l
 .\Magasins\build-android-bundle.ps1 -KeyStore ..\..\Clés\Android\panda-upload.jks -OutputDirectory D:\Releases
 ```
 
-À chaque nouvel envoi, augmenter `ApplicationVersion` dans `Panda.Mobile.csproj`.
+À chaque nouvel envoi, augmenter `ApplicationVersion` dans `Panda.Mobile.csproj`. Ce numéro termine le nom du fichier : `Panda-1.1.0-android-2.aab`.
 
 Un compte personnel récent doit d'abord faire un test fermé : 12 testeurs inscrits pendant 14 jours d'affilée.
+
+## Fichier d'installation hors de Google Play
+
+L'APK proposé sur GitHub vient de la Play Console, pas du PC : il porte la même signature que la version du magasin.
+
+1. En préparant la version, couper la [protection automatique](https://support.google.com/googleplay/android-developer/answer/10183279) avant d'envoyer le `.aab`. Sinon, l'application installée hors du magasin renvoie vers Google Play. La protection revient d'elle-même à l'envoi suivant.
+2. Dans "Tous les app bundles", ouvrir la version, onglet "Téléchargements", et prendre l'APK signé et non protégé.
+3. L'essayer sur un vrai téléphone avant de le joindre à la release.
