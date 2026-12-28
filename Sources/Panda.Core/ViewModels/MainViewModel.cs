@@ -37,6 +37,8 @@ public partial class MainViewModel : ObservableObject
         Backup = backup;
         Welcome.Completed += OnWelcomeCompleted;
         Sharing.HouseholdChanged += OnHouseholdChanged;
+        Sharing.Left += OnSharingLeft;
+        Household.WasReset += OnHouseholdReset;
         Backup.HouseholdRestored += OnHouseholdRestored;
     }
 
@@ -57,6 +59,9 @@ public partial class MainViewModel : ObservableObject
     public SharingViewModel Sharing { get; }
 
     public BackupViewModel Backup { get; }
+
+    public bool IsConfirming =>
+        Week.IsRemoveAsked || Backup.IsEraseAsked || Backup.IsReplaceAsked || Sharing.IsLeaveAsked || Household.IsResetAsked;
 
     [ObservableProperty]
     public partial AppScreen Screen { get; set; }
@@ -94,7 +99,7 @@ public partial class MainViewModel : ObservableObject
         {
             if (!wasWelcomeVisible)
             {
-                await Welcome.PrepareAsync(cancellationToken);
+                await Welcome.StartOverAsync(cancellationToken);
                 IsWelcomeVisible = true;
             }
 
@@ -142,6 +147,7 @@ public partial class MainViewModel : ObservableObject
             return;
         }
 
+        CancelConfirmation();
         IsAboutVisible = false;
         IsSettingsVisible = true;
         _ = Backup.RefreshStatusAsync();
@@ -150,6 +156,7 @@ public partial class MainViewModel : ObservableObject
     [RelayCommand]
     private void OpenAbout()
     {
+        CancelConfirmation();
         IsSettingsVisible = false;
         IsAboutVisible = true;
     }
@@ -157,9 +164,24 @@ public partial class MainViewModel : ObservableObject
     [RelayCommand]
     private void ClosePanel()
     {
+        if (IsConfirming)
+        {
+            CancelConfirmation();
+            return;
+        }
+
         IsSettingsVisible = false;
         IsAboutVisible = false;
         Sharing.CloseCommand.Execute(null);
+    }
+
+    private void CancelConfirmation()
+    {
+        Week.CancelRemoveCommand.Execute(null);
+        Backup.CancelEraseCommand.Execute(null);
+        Backup.CancelReplaceCommand.Execute(null);
+        Sharing.CancelLeaveCommand.Execute(null);
+        Household.CancelResetCommand.Execute(null);
     }
 
     partial void OnScreenChanged(AppScreen value)
@@ -176,10 +198,19 @@ public partial class MainViewModel : ObservableObject
     {
         Sharing.Refresh();
         IsSettingsVisible = false;
+        await ReopenAsync();
+    }
+
+    private void OnSharingLeft(object? sender, EventArgs e) => Household.AskResetAfterLeaving();
+
+    private async void OnHouseholdReset(object? sender, EventArgs e) => await ReopenAsync();
+
+    private Task ReopenAsync()
+    {
         _isNavigating = true;
         Screen = AppScreen.Home;
         _isNavigating = false;
-        await ReloadAsync();
+        return ReloadAsync();
     }
 
     private async void OnHouseholdChanged(object? sender, EventArgs e) => await ReloadAsync();

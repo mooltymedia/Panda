@@ -105,5 +105,7 @@
         <views:SettingsView Grid.ColumnSpan="2" Visibility="{Binding IsSettingsVisible, Converter={StaticResource Visible}}" />
 
         <views:AboutView Grid.ColumnSpan="2" Visibility="{Binding IsAboutVisible, Converter={StaticResource Visible}}" />
+
+        <views:ConfirmationView Grid.ColumnSpan="2" />
     </Grid>
 </Window>

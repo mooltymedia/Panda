@@ -22,6 +22,7 @@ public partial class WeekViewModel : ObservableObject
     private readonly TimeProvider _timeProvider;
     private Week _week;
     private string? _memberId;
+    private WeekTickViewModel? _removing;
 
     public WeekViewModel(
         HouseholdSession session,
@@ -61,6 +62,12 @@ public partial class WeekViewModel : ObservableObject
     [NotifyCanExecuteChangedFor(nameof(ShowCurrentCommand))]
     public partial bool IsPast { get; set; }
 
+    [ObservableProperty]
+    public partial bool IsRemoveAsked { get; set; }
+
+    [ObservableProperty]
+    public partial string RemoveText { get; set; } = string.Empty;
+
     public Task RefreshAsync(CancellationToken cancellationToken = default)
     {
         _week = CurrentWeek();
@@ -97,9 +104,31 @@ public partial class WeekViewModel : ObservableObject
     }
 
     [RelayCommand]
-    private async Task RemoveAsync(WeekTickViewModel? tick)
+    private void AskRemove(WeekTickViewModel? tick)
     {
-        if (tick is null)
+        if (tick is null || !CanRemove(tick.MemberId))
+        {
+            return;
+        }
+
+        _removing = tick;
+        RemoveText = string.Join(" · ", tick.ChoreName, tick.PointsText, tick.MemberName);
+        IsRemoveAsked = true;
+    }
+
+    [RelayCommand]
+    private void CancelRemove()
+    {
+        _removing = null;
+        IsRemoveAsked = false;
+    }
+
+    [RelayCommand]
+    private async Task RemoveAsync()
+    {
+        var tick = _removing;
+        CancelRemove();
+        if (tick is null || !CanRemove(tick.MemberId))
         {
             return;
         }
@@ -107,6 +136,8 @@ public partial class WeekViewModel : ObservableObject
         await _ticks.RemoveAsync(tick.Id);
         await LoadAsync(CancellationToken.None);
     }
+
+    private bool CanRemove(string memberId) => !_session.IsShared || memberId == _session.ActiveMemberId;
 
     private async Task LoadAsync(CancellationToken cancellationToken)
     {
@@ -169,6 +200,8 @@ public partial class WeekViewModel : ObservableObject
         return new WeekTickViewModel
         {
             Id = entry.Id,
+            MemberId = entry.MemberId,
+            CanRemove = CanRemove(entry.MemberId),
             ChoreName = entry.ChoreName,
             Icon = category?.Icon ?? string.Empty,
             Color = entry.Color,
@@ -194,6 +227,10 @@ public sealed record WeekDayViewModel(string Title, string PointsText, IReadOnly
 public sealed class WeekTickViewModel
 {
     public required string Id { get; init; }
+
+    public required string MemberId { get; init; }
+
+    public required bool CanRemove { get; init; }
 
     public required string ChoreName { get; init; }
 

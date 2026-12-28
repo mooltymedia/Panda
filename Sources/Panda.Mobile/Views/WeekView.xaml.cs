@@ -21,7 +21,7 @@ public partial class WeekView : ContentView
     {
         if (BindingContext is WeekViewModel week && sender is BindableObject { BindingContext: WeekTickViewModel tick })
         {
-            week.RemoveCommand.Execute(tick);
+            week.AskRemoveCommand.Execute(tick);
         }
     }
 }

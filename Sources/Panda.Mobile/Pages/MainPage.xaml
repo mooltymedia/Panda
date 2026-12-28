@@ -58,7 +58,7 @@
             </Grid>
 
             <Grid Grid.RowSpan="2" IsVisible="{Binding IsWelcomeVisible}">
-                <views:WelcomeView BindingContext="{Binding Welcome}" />
+                <views:WelcomeView x:Name="WelcomeScreen" BindingContext="{Binding Welcome}" />
             </Grid>
         </Grid>
 
@@ -103,26 +103,12 @@
                         <Label Text="{Binding Backup.OfferHint}" Style="{StaticResource MutedText}"
                                IsVisible="{Binding Backup.OfferHint, Converter={StaticResource Exists}}" />
                         <Button Style="{StaticResource SoftButton}" Text="{x:Static text:Strings.Backup_Restore}" Command="{Binding Backup.AskReplaceCommand}"
-                                Margin="0,8,0,0" IsVisible="{Binding Backup.CanAskReplace}" />
-                        <VerticalStackLayout Spacing="10" Margin="0,8,0,0" IsVisible="{Binding Backup.IsReplaceAsked}">
-                            <Label Text="{x:Static text:Strings.Backup_Replace_Confirm}" Style="{StaticResource MutedText}" />
-                            <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
-                                <Button Style="{StaticResource SoftButton}" Text="{x:Static text:Strings.Common_Cancel}" Command="{Binding Backup.CancelReplaceCommand}" />
-                                <Button Grid.Column="1" Style="{StaticResource DangerButton}" Text="{x:Static text:Strings.Backup_Replace_Yes}" Command="{Binding Backup.RestoreCommand}" />
-                            </Grid>
-                        </VerticalStackLayout>
+                                Margin="0,8,0,0" />
                         <Label Text="{Binding Backup.Error}" TextColor="{StaticResource Danger}" FontSize="13"
                                IsVisible="{Binding Backup.Error, Converter={StaticResource Exists}}" />
                     </VerticalStackLayout>
                     <Button Style="{StaticResource SoftButton}" Text="{Binding Backup.EraseText}" Command="{Binding Backup.AskEraseCommand}"
-                            Margin="0,8,0,0" IsVisible="{Binding Backup.CanAskErase}" />
-                    <VerticalStackLayout Spacing="10" Margin="0,8,0,0" IsVisible="{Binding Backup.IsEraseAsked}">
-                        <Label Text="{Binding Backup.EraseWarning}" Style="{StaticResource MutedText}" />
-                        <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
-                            <Button Style="{StaticResource SoftButton}" Text="{x:Static text:Strings.Common_Cancel}" Command="{Binding Backup.CancelEraseCommand}" />
-                            <Button Grid.Column="1" Style="{StaticResource DangerButton}" Text="{x:Static text:Strings.Backup_Erase_Yes}" Command="{Binding Backup.EraseCommand}" />
-                        </Grid>
-                    </VerticalStackLayout>
+                            Margin="0,8,0,0" IsVisible="{Binding Backup.IsOn}" />
                     <Button Style="{StaticResource SoftButton}" Text="{x:Static text:Strings.Backup_TurnOn}" Command="{Binding Backup.TurnOnCommand}"
                             Margin="0,8,0,0" IsVisible="{Binding Backup.IsOn, Converter={StaticResource Exists}, ConverterParameter=invert}" />
                     <Label Text="{Binding Backup.EraseError}" TextColor="{StaticResource Danger}" FontSize="13"
@@ -225,6 +211,86 @@
                         </DataTemplate>
                     </BindableLayout.ItemTemplate>
                 </FlexLayout>
+            </VerticalStackLayout>
+        </c:Sheet>
+
+        <c:Sheet IsOpen="{Binding Week.IsRemoveAsked}" CloseCommand="{Binding Week.CancelRemoveCommand}">
+            <VerticalStackLayout Spacing="12">
+                <Label Text="{x:Static text:Strings.Week_Remove_Title}" Style="{StaticResource SectionTitle}" />
+                <Label Text="{Binding Week.RemoveText}" Style="{StaticResource MutedText}" FontSize="14" />
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="10" Margin="0,8,0,0">
+                    <Button Style="{StaticResource SoftButton}" Text="{x:Static text:Strings.Common_Cancel}" Command="{Binding Week.CancelRemoveCommand}" />
+                    <Button Grid.Column="1" Style="{StaticResource DangerButton}" Text="{x:Static text:Strings.Week_Remove_Yes}" Command="{Binding Week.RemoveCommand}" />
+                </Grid>
+            </VerticalStackLayout>
+        </c:Sheet>
+
+        <c:Sheet IsOpen="{Binding Backup.IsEraseAsked}" CloseCommand="{Binding Backup.CancelEraseCommand}">
+            <VerticalStackLayout Spacing="12">
+                <Label Text="{Binding Backup.EraseText}" Style="{StaticResource SectionTitle}" />
+                <Label Text="{Binding Backup.EraseWarning}" Style="{StaticResource MutedText}" FontSize="14" />
+                <Label Text="{Binding Backup.EraseError}" TextColor="{StaticResource Danger}" FontSize="13"
+                       IsVisible="{Binding Backup.EraseError, Converter={StaticResource Exists}}" />
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="10" Margin="0,8,0,0">
+                    <Button Style="{StaticResource SoftButton}" Text="{x:Static text:Strings.Common_Cancel}" Command="{Binding Backup.CancelEraseCommand}" />
+                    <Button Grid.Column="1" Style="{StaticResource DangerButton}" Text="{x:Static text:Strings.Backup_Erase_Yes}" Command="{Binding Backup.EraseCommand}" />
+                </Grid>
+            </VerticalStackLayout>
+        </c:Sheet>
+
+        <c:Sheet IsOpen="{Binding Backup.IsReplaceAsked}" CloseCommand="{Binding Backup.CancelReplaceCommand}">
+            <VerticalStackLayout Spacing="12">
+                <Label Text="{x:Static text:Strings.Backup_Restore}" Style="{StaticResource SectionTitle}" />
+                <Label Text="{Binding Backup.OfferText}" Style="{StaticResource MutedText}" FontSize="14" />
+                <Label Text="{x:Static text:Strings.Backup_Replace_Confirm}" Style="{StaticResource MutedText}" FontSize="14" />
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="10" Margin="0,8,0,0">
+                    <Button Style="{StaticResource SoftButton}" Text="{x:Static text:Strings.Common_Cancel}" Command="{Binding Backup.CancelReplaceCommand}" />
+                    <Button Grid.Column="1" Style="{StaticResource DangerButton}" Text="{x:Static text:Strings.Backup_Replace_Yes}" Command="{Binding Backup.RestoreCommand}" />
+                </Grid>
+            </VerticalStackLayout>
+        </c:Sheet>
+
+        <c:Sheet IsOpen="{Binding Sharing.IsLeaveAsked}" CloseCommand="{Binding Sharing.CancelLeaveCommand}">
+            <VerticalStackLayout Spacing="12">
+                <Label Text="{x:Static text:Strings.Sharing_Leave}" Style="{StaticResource SectionTitle}" />
+                <Label Text="{x:Static text:Strings.Sharing_Leave_Confirm}" Style="{StaticResource MutedText}" FontSize="14" />
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="10" Margin="0,8,0,0">
+                    <Button Style="{StaticResource SoftButton}" Text="{x:Static text:Strings.Common_Cancel}" Command="{Binding Sharing.CancelLeaveCommand}" />
+                    <Button Grid.Column="1" Style="{StaticResource DangerButton}" Text="{x:Static text:Strings.Sharing_Leave_Yes}" Command="{Binding Sharing.LeaveCommand}" />
+                </Grid>
+                <BoxView HeightRequest="1" Color="{DynamicResource Line}" Margin="0,4" />
+                <Label Text="{x:Static text:Strings.Sharing_Erase_Hint}" Style="{StaticResource MutedText}" FontSize="14" />
+                <Button Style="{StaticResource SoftButton}" Text="{x:Static text:Strings.Sharing_Erase}" TextColor="{StaticResource Danger}" Command="{Binding Sharing.EraseCommand}" />
+                <Label Text="{Binding Sharing.LeaveError}" TextColor="{StaticResource Danger}" FontSize="13"
+                       IsVisible="{Binding Sharing.LeaveError, Converter={StaticResource Exists}}" />
+            </VerticalStackLayout>
+        </c:Sheet>
+
+        <c:Sheet IsOpen="{Binding Household.IsResetAsked}" CloseCommand="{Binding Household.CancelResetCommand}">
+            <VerticalStackLayout Spacing="12">
+                <Label Text="{Binding Household.ResetTitle}" Style="{StaticResource SectionTitle}" />
+                <Label Text="{Binding Household.ResetText}" Style="{StaticResource MutedText}" FontSize="14" />
+                <Border Style="{StaticResource ChipBox}" StrokeShape="RoundRectangle 18" Padding="16,13" SemanticProperties.Description="{x:Static text:Strings.Reset_Points}">
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding Household.ErasePointsCommand}" />
+                    </Border.GestureRecognizers>
+                    <VerticalStackLayout Spacing="3">
+                        <Label Text="{x:Static text:Strings.Reset_Points}" FontSize="16" FontAttributes="Bold" TextColor="{StaticResource Danger}" />
+                        <Label Text="{x:Static text:Strings.Reset_Points_Hint}" Style="{StaticResource MutedText}" />
+                    </VerticalStackLayout>
+                </Border>
+                <Border Style="{StaticResource ChipBox}" StrokeShape="RoundRectangle 18" Padding="16,13" SemanticProperties.Description="{x:Static text:Strings.Reset_Household}">
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding Household.EraseHouseholdCommand}" />
+                    </Border.GestureRecognizers>
+                    <VerticalStackLayout Spacing="3">
+                        <Label Text="{x:Static text:Strings.Reset_Household}" FontSize="16" FontAttributes="Bold" TextColor="{StaticResource Danger}" />
+                        <Label Text="{x:Static text:Strings.Reset_Household_Hint}" Style="{StaticResource MutedText}" />
+                    </VerticalStackLayout>
+                </Border>
+                <Label Text="{Binding Household.ResetError}" TextColor="{StaticResource Danger}" FontSize="13"
+                       IsVisible="{Binding Household.ResetError, Converter={StaticResource Exists}}" />
+                <Button Style="{StaticResource PrimaryButton}" MinimumHeightRequest="48" Text="{Binding Household.ResetCancelText}" Command="{Binding Household.CancelResetCommand}" Margin="0,6,0,0" />
             </VerticalStackLayout>
         </c:Sheet>
     </Grid>

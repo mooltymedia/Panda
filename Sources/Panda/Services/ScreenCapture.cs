@@ -55,12 +55,21 @@ public static class ScreenCapture
 
             await main.NavigateCommand.ExecuteAsync(AppScreen.Week);
             await SaveAsync(window, directory, "Semaine", theme);
+            if (main.Week.Days is [{ Ticks: [var tick, ..] }, ..])
+            {
+                main.Week.AskRemoveCommand.Execute(tick);
+                await SaveAsync(window, directory, "Semaine - suppression", theme);
+                main.ClosePanelCommand.Execute(null);
+            }
 
             await main.NavigateCommand.ExecuteAsync(AppScreen.Ranking);
             await SaveAsync(window, directory, "Classement", theme);
 
             await main.NavigateCommand.ExecuteAsync(AppScreen.Household);
             await SaveAsync(window, directory, "Foyer", theme);
+            main.Household.AskResetCommand.Execute(null);
+            await SaveAsync(window, directory, "Foyer - repartir de zéro", theme);
+            main.ClosePanelCommand.Execute(null);
 
             if (main.Sharing.IsAvailable)
             {
@@ -69,6 +78,12 @@ public static class ScreenCapture
 
             main.OpenSettingsCommand.Execute(null);
             await SaveAsync(window, directory, "Réglages", theme);
+
+            main.Backup.EraseText = Strings.Backup_Erase;
+            main.Backup.EraseWarning = Strings.Backup_Erase_Confirm;
+            main.Backup.IsEraseAsked = true;
+            await SaveAsync(window, directory, "Réglages - effacer la copie", theme);
+            main.ClosePanelCommand.Execute(null);
 
             main.OpenAboutCommand.Execute(null);
             await SaveAsync(window, directory, "À propos", theme);
@@ -105,6 +120,10 @@ public static class ScreenCapture
         sharing.IsWhoVisible = true;
         await SaveAsync(window, directory, "Qui es-tu", theme);
         sharing.CloseCommand.Execute(null);
+
+        sharing.AskLeaveCommand.Execute(null);
+        await SaveAsync(window, directory, "Quitter le partage", theme);
+        main.ClosePanelCommand.Execute(null);
     }
 
     private static Task SaveAsync(MainWindow window, string directory, string screen, string theme) =>

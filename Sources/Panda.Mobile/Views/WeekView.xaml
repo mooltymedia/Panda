@@ -103,7 +103,8 @@
                                                     <Label Text="{Binding Comment}" Style="{StaticResource MutedText}" FontAttributes="Italic" IsVisible="{Binding HasComment}" />
                                                 </VerticalStackLayout>
                                                 <Label Grid.Column="2" Text="{Binding PointsText}" FontSize="15" FontAttributes="Bold" VerticalOptions="Center" />
-                                                <Border Grid.Column="3" WidthRequest="34" HeightRequest="34" Padding="9" BackgroundColor="Transparent" StrokeThickness="0" VerticalOptions="Center">
+                                                <Border Grid.Column="3" WidthRequest="34" HeightRequest="34" Padding="9" BackgroundColor="Transparent" StrokeThickness="0" VerticalOptions="Center"
+                                                        IsVisible="{Binding CanRemove}">
                                                     <Border.GestureRecognizers>
                                                         <TapGestureRecognizer Tapped="OnRemoveTapped" />
                                                     </Border.GestureRecognizers>

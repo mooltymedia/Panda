@@ -1,4 +1,5 @@
 using System.Collections.ObjectModel;
+using System.Diagnostics;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Panda.Core.Catalog;
@@ -15,15 +16,19 @@ public partial class HouseholdViewModel : ObservableObject
     private readonly HouseholdSession _session;
     private readonly IMemberRepository _members;
     private readonly IChoreRepository _chores;
+    private readonly HouseholdReset _reset;
     private string? _selectedCategoryId;
 
-    public HouseholdViewModel(HouseholdSession session, IMemberRepository members, IChoreRepository chores, SharingViewModel sharing)
+    public HouseholdViewModel(HouseholdSession session, IMemberRepository members, IChoreRepository chores, SharingViewModel sharing, HouseholdReset reset)
     {
         Sharing = sharing;
         _session = session;
         _members = members;
         _chores = chores;
+        _reset = reset;
     }
+
+    public event EventHandler? WasReset;
 
     public SharingViewModel Sharing { get; }
 
@@ -48,6 +53,21 @@ public partial class HouseholdViewModel : ObservableObject
     [ObservableProperty]
     public partial string MemberError { get; set; } = string.Empty;
 
+    [ObservableProperty]
+    public partial bool IsResetAsked { get; set; }
+
+    [ObservableProperty]
+    public partial string ResetTitle { get; set; } = string.Empty;
+
+    [ObservableProperty]
+    public partial string ResetText { get; set; } = string.Empty;
+
+    [ObservableProperty]
+    public partial string ResetCancelText { get; set; } = string.Empty;
+
+    [ObservableProperty]
+    public partial string ResetError { get; set; } = string.Empty;
+
     private bool CanAddChore => SelectedCategory is not null && !string.IsNullOrWhiteSpace(NewChoreName);
 
     private bool CanIncreaseNewPoints => NewChorePoints < ChoreCatalog.MaxPoints;
@@ -59,6 +79,57 @@ public partial class HouseholdViewModel : ObservableObject
         await _session.ReloadAsync(cancellationToken);
         LoadMembers();
         await LoadCategoriesAsync(cancellationToken);
+    }
+
+    public void AskResetAfterLeaving() => ShowReset(Strings.Reset_Left_Title, Strings.Reset_Left_Text, Strings.Reset_Keep);
+
+    [RelayCommand]
+    private void AskReset() => ShowReset(Strings.Reset_Title, Strings.Reset_Question, Strings.Common_Cancel);
+
+    [RelayCommand]
+    private void CancelReset() => IsResetAsked = false;
+
+    [RelayCommand]
+    private Task ErasePointsAsync() => ResetAsync(() => _reset.ErasePointsAsync());
+
+    [RelayCommand]
+    private Task EraseHouseholdAsync() => ResetAsync(() => _reset.EraseHouseholdAsync());
+
+    private void ShowReset(string title, string text, string cancelText)
+    {
+        if (_session.IsShared)
+        {
+            return;
+        }
+
+        ResetTitle = title;
+        ResetText = text;
+        ResetCancelText = cancelText;
+        ResetError = string.Empty;
+        IsResetAsked = true;
+    }
+
+    private async Task ResetAsync(Func<Task> erase)
+    {
+        if (!IsResetAsked)
+        {
+            return;
+        }
+
+        ResetError = string.Empty;
+        try
+        {
+            await Task.Run(erase);
+        }
+        catch (Exception exception)
+        {
+            Trace.TraceError(exception.ToString());
+            ResetError = Strings.Reset_Error;
+            return;
+        }
+
+        IsResetAsked = false;
+        WasReset?.Invoke(this, EventArgs.Empty);
     }
 
     [RelayCommand]

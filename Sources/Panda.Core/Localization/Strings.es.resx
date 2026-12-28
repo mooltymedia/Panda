@@ -363,6 +363,45 @@
   <data name="Ranking_Weekly_Title" xml:space="preserve">
     <value>Puntos por semana</value>
   </data>
+  <data name="Reset_Error" xml:space="preserve">
+    <value>Panda no ha podido terminar. Inténtalo de nuevo.</value>
+  </data>
+  <data name="Reset_Household" xml:space="preserve">
+    <value>Nuevo hogar</value>
+  </data>
+  <data name="Reset_Household_Hint" xml:space="preserve">
+    <value>Se borran las marcas, los nombres y las tareas personalizadas. Panda vuelve a la pantalla de bienvenida.</value>
+  </data>
+  <data name="Reset_Intro" xml:space="preserve">
+    <value>Para volver a empezar en pareja o cambiar de hogar.</value>
+  </data>
+  <data name="Reset_Keep" xml:space="preserve">
+    <value>Conservar mis puntos</value>
+  </data>
+  <data name="Reset_Left_Text" xml:space="preserve">
+    <value>Ya no compartes el hogar. Este dispositivo lo conserva todo, salvo que prefieras empezar de cero.</value>
+  </data>
+  <data name="Reset_Left_Title" xml:space="preserve">
+    <value>¿Y tus puntos?</value>
+  </data>
+  <data name="Reset_Linked" xml:space="preserve">
+    <value>Deja primero de compartir para empezar de cero en este dispositivo.</value>
+  </data>
+  <data name="Reset_Open" xml:space="preserve">
+    <value>Elegir qué borrar</value>
+  </data>
+  <data name="Reset_Points" xml:space="preserve">
+    <value>Poner los puntos a cero</value>
+  </data>
+  <data name="Reset_Points_Hint" xml:space="preserve">
+    <value>Se borran todas las marcas de los dos. Los nombres y las tareas se quedan.</value>
+  </data>
+  <data name="Reset_Question" xml:space="preserve">
+    <value>¿Qué quieres borrar en este dispositivo?</value>
+  </data>
+  <data name="Reset_Title" xml:space="preserve">
+    <value>Empezar de cero</value>
+  </data>
   <data name="Settings_Animations" xml:space="preserve">
     <value>Animaciones</value>
   </data>
@@ -491,6 +530,12 @@
   </data>
   <data name="Week_Remove_Tip" xml:space="preserve">
     <value>Eliminar esta marca</value>
+  </data>
+  <data name="Week_Remove_Title" xml:space="preserve">
+    <value>¿Eliminar esta marca?</value>
+  </data>
+  <data name="Week_Remove_Yes" xml:space="preserve">
+    <value>Eliminar</value>
   </data>
   <data name="Week_Title_Current" xml:space="preserve">
     <value>Esta semana</value>

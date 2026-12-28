@@ -8,7 +8,7 @@
              x:Class="Panda.Mobile.Views.WelcomeView"
              x:DataType="vm:WelcomeViewModel"
              BackgroundColor="{DynamicResource Background}">
-    <ScrollView VerticalScrollBarVisibility="Never">
+    <ScrollView x:Name="Scroll" VerticalScrollBarVisibility="Never">
         <VerticalStackLayout Padding="20,24,20,32" Spacing="16">
             <c:PandaAvatar WidthRequest="150" HeightRequest="150" HorizontalOptions="Center" Mood="Delighted" />
             <Label Text="{x:Static text:Strings.Welcome_Title}" FontSize="28" FontAttributes="Bold" HorizontalTextAlignment="Center" />

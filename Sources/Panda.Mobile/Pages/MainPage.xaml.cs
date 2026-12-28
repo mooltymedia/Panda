@@ -36,6 +36,7 @@ public partial class MainPage : ContentPage
 
         main.PropertyChanged += OnMainChanged;
         main.Home.PropertyChanged += OnHomeChanged;
+        main.Household.WasReset += OnHouseholdReset;
         Track(AppScreen.Home, HomeScreen);
         Track(AppScreen.Week, WeekScreen);
         Track(AppScreen.Ranking, RankingScreen);
@@ -48,6 +49,7 @@ public partial class MainPage : ContentPage
     {
         _main.PropertyChanged -= OnMainChanged;
         _main.Home.PropertyChanged -= OnHomeChanged;
+        _main.Household.WasReset -= OnHouseholdReset;
         HomeScreen.Detach();
 
         foreach (var scroll in _scrolls.Values)
@@ -62,7 +64,7 @@ public partial class MainPage : ContentPage
         {
             _main.Home.DismissCelebrationCommand.Execute(null);
         }
-        else if (_main.IsSettingsVisible || _main.IsAboutVisible || _main.Sharing.IsPanelOpen)
+        else if (_main.IsConfirming || _main.IsSettingsVisible || _main.IsAboutVisible || _main.Sharing.IsPanelOpen)
         {
             _main.ClosePanelCommand.Execute(null);
         }
@@ -120,7 +122,13 @@ public partial class MainPage : ContentPage
         {
             ShowScreen();
         }
+        else if (e.PropertyName == nameof(MainViewModel.IsWelcomeVisible) && _main.IsWelcomeVisible)
+        {
+            WelcomeScreen.ScrollToTop();
+        }
     }
+
+    private void OnHouseholdReset(object? sender, EventArgs e) => HomeScreen.ShowCategories();
 
     private void OnHomeChanged(object? sender, PropertyChangedEventArgs e)
     {

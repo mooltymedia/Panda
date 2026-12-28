@@ -21,10 +21,8 @@ public partial class WelcomeViewModel : ObservableObject
         _members = members;
         _chores = chores;
 
-        First = new ProfileDraftViewModel(string.Empty, string.Empty, MemberColors.Bamboo);
-        Second = new ProfileDraftViewModel(string.Empty, string.Empty, MemberColors.Mandarin);
-        First.PropertyChanged += (_, _) => Synchronize();
-        Second.PropertyChanged += (_, _) => Synchronize();
+        First = CreateDraft(MemberColors.Bamboo);
+        Second = CreateDraft(MemberColors.Mandarin);
         Synchronize();
     }
 
@@ -34,9 +32,11 @@ public partial class WelcomeViewModel : ObservableObject
 
     public BackupViewModel Backup { get; }
 
-    public ProfileDraftViewModel First { get; }
+    [ObservableProperty]
+    public partial ProfileDraftViewModel First { get; private set; }
 
-    public ProfileDraftViewModel Second { get; }
+    [ObservableProperty]
+    public partial ProfileDraftViewModel Second { get; private set; }
 
     public ObservableCollection<OptionalCategoryViewModel> OptionalCategories { get; } = [];
 
@@ -44,6 +44,15 @@ public partial class WelcomeViewModel : ObservableObject
     public partial string Error { get; set; } = string.Empty;
 
     private bool CanStart => !string.IsNullOrWhiteSpace(First.Name) && !string.IsNullOrWhiteSpace(Second.Name);
+
+    public Task StartOverAsync(CancellationToken cancellationToken = default)
+    {
+        First = CreateDraft(MemberColors.Bamboo);
+        Second = CreateDraft(MemberColors.Mandarin);
+        Error = string.Empty;
+        Synchronize();
+        return PrepareAsync(cancellationToken);
+    }
 
     public async Task PrepareAsync(CancellationToken cancellationToken = default)
     {
@@ -79,6 +88,13 @@ public partial class WelcomeViewModel : ObservableObject
         await _session.ReloadAsync();
         _session.SetActive(first.Id);
         Completed?.Invoke(this, EventArgs.Empty);
+    }
+
+    private ProfileDraftViewModel CreateDraft(string color)
+    {
+        var draft = new ProfileDraftViewModel(string.Empty, string.Empty, color);
+        draft.PropertyChanged += (_, _) => Synchronize();
+        return draft;
     }
 
     private void Synchronize()

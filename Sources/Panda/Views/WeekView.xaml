@@ -105,7 +105,8 @@
                                                     </Border>
                                                     <Button DockPanel.Dock="Right" Style="{StaticResource IconButton}" Margin="8,0,0,0"
                                                             ToolTip="{x:Static text:Strings.Week_Remove_Tip}" AutomationProperties.Name="{x:Static text:Strings.Week_Remove_Tip}"
-                                                            Command="{Binding DataContext.RemoveCommand, ElementName=Root}" CommandParameter="{Binding}">
+                                                            Command="{Binding DataContext.AskRemoveCommand, ElementName=Root}" CommandParameter="{Binding}"
+                                                            Visibility="{Binding CanRemove, Converter={StaticResource Visible}}">
                                                         <controls:Glyph Kind="close" Width="14" Height="14" Thickness="2.4"
                                                                         Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
                                                     </Button>

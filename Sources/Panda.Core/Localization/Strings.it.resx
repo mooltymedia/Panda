@@ -363,6 +363,45 @@
   <data name="Ranking_Weekly_Title" xml:space="preserve">
     <value>Punti per settimana</value>
   </data>
+  <data name="Reset_Error" xml:space="preserve">
+    <value>Panda non è riuscito a finire. Riprova.</value>
+  </data>
+  <data name="Reset_Household" xml:space="preserve">
+    <value>Nuova famiglia</value>
+  </data>
+  <data name="Reset_Household_Hint" xml:space="preserve">
+    <value>Spunte, nomi e faccende personalizzate vengono eliminati. Panda torna alla schermata di benvenuto.</value>
+  </data>
+  <data name="Reset_Intro" xml:space="preserve">
+    <value>Per ricominciare in due o cambiare famiglia.</value>
+  </data>
+  <data name="Reset_Keep" xml:space="preserve">
+    <value>Conserva i miei punti</value>
+  </data>
+  <data name="Reset_Left_Text" xml:space="preserve">
+    <value>La condivisione è interrotta. Questo dispositivo conserva tutto, a meno che tu non preferisca ricominciare da zero.</value>
+  </data>
+  <data name="Reset_Left_Title" xml:space="preserve">
+    <value>E i tuoi punti?</value>
+  </data>
+  <data name="Reset_Linked" xml:space="preserve">
+    <value>Interrompi prima la condivisione per ricominciare da zero su questo dispositivo.</value>
+  </data>
+  <data name="Reset_Open" xml:space="preserve">
+    <value>Scegli cosa eliminare</value>
+  </data>
+  <data name="Reset_Points" xml:space="preserve">
+    <value>Azzera i punti</value>
+  </data>
+  <data name="Reset_Points_Hint" xml:space="preserve">
+    <value>Tutte le spunte di entrambi vengono eliminate. Nomi e faccende restano.</value>
+  </data>
+  <data name="Reset_Question" xml:space="preserve">
+    <value>Cosa vuoi eliminare su questo dispositivo?</value>
+  </data>
+  <data name="Reset_Title" xml:space="preserve">
+    <value>Ricomincia da zero</value>
+  </data>
   <data name="Settings_Animations" xml:space="preserve">
     <value>Animazioni</value>
   </data>
@@ -491,6 +530,12 @@
   </data>
   <data name="Week_Remove_Tip" xml:space="preserve">
     <value>Rimuovi questa spunta</value>
+  </data>
+  <data name="Week_Remove_Title" xml:space="preserve">
+    <value>Rimuovere questa spunta?</value>
+  </data>
+  <data name="Week_Remove_Yes" xml:space="preserve">
+    <value>Rimuovi</value>
   </data>
   <data name="Week_Title_Current" xml:space="preserve">
     <value>Questa settimana</value>

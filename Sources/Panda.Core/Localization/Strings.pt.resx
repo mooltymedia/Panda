@@ -363,6 +363,45 @@
   <data name="Ranking_Weekly_Title" xml:space="preserve">
     <value>Pontos por semana</value>
   </data>
+  <data name="Reset_Error" xml:space="preserve">
+    <value>O Panda não conseguiu terminar. Tente de novo.</value>
+  </data>
+  <data name="Reset_Household" xml:space="preserve">
+    <value>Novo lar</value>
+  </data>
+  <data name="Reset_Household_Hint" xml:space="preserve">
+    <value>As marcas, os nomes e as tarefas personalizadas são apagados. O Panda volta à tela de boas-vindas.</value>
+  </data>
+  <data name="Reset_Intro" xml:space="preserve">
+    <value>Para recomeçar a dois ou mudar de lar.</value>
+  </data>
+  <data name="Reset_Keep" xml:space="preserve">
+    <value>Manter meus pontos</value>
+  </data>
+  <data name="Reset_Left_Text" xml:space="preserve">
+    <value>O compartilhamento parou. Este dispositivo mantém tudo, a menos que você prefira começar do zero.</value>
+  </data>
+  <data name="Reset_Left_Title" xml:space="preserve">
+    <value>E os seus pontos?</value>
+  </data>
+  <data name="Reset_Linked" xml:space="preserve">
+    <value>Pare de compartilhar primeiro para começar do zero neste dispositivo.</value>
+  </data>
+  <data name="Reset_Open" xml:space="preserve">
+    <value>Escolher o que apagar</value>
+  </data>
+  <data name="Reset_Points" xml:space="preserve">
+    <value>Zerar os pontos</value>
+  </data>
+  <data name="Reset_Points_Hint" xml:space="preserve">
+    <value>Todas as marcas dos dois são apagadas. Os nomes e as tarefas ficam.</value>
+  </data>
+  <data name="Reset_Question" xml:space="preserve">
+    <value>O que você quer apagar neste dispositivo?</value>
+  </data>
+  <data name="Reset_Title" xml:space="preserve">
+    <value>Começar do zero</value>
+  </data>
   <data name="Settings_Animations" xml:space="preserve">
     <value>Animações</value>
   </data>
@@ -491,6 +530,12 @@
   </data>
   <data name="Week_Remove_Tip" xml:space="preserve">
     <value>Remover esta marca</value>
+  </data>
+  <data name="Week_Remove_Title" xml:space="preserve">
+    <value>Remover esta marca?</value>
+  </data>
+  <data name="Week_Remove_Yes" xml:space="preserve">
+    <value>Remover</value>
   </data>
   <data name="Week_Title_Current" xml:space="preserve">
     <value>Esta semana</value>

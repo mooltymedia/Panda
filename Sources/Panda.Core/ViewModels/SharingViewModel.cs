@@ -24,6 +24,8 @@ public partial class SharingViewModel : ObservableObject, IDisposable
 
     public event EventHandler? HouseholdChanged;
 
+    public event EventHandler? Left;
+
     public ObservableCollection<PlayerViewModel> Profiles { get; } = [];
 
     public bool IsAvailable => _sync.IsAvailable;
@@ -280,6 +282,7 @@ public partial class SharingViewModel : ObservableObject, IDisposable
         CancelInvitation();
         await _sync.LeaveAsync();
         Refresh();
+        Left?.Invoke(this, EventArgs.Empty);
     }
 
     [RelayCommand]
@@ -295,9 +298,12 @@ public partial class SharingViewModel : ObservableObject, IDisposable
         catch (SyncServerException exception)
         {
             LeaveError = Describe(exception);
+            Refresh();
+            return;
         }
 
         Refresh();
+        Left?.Invoke(this, EventArgs.Empty);
     }
 
     [RelayCommand]

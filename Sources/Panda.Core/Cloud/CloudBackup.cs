@@ -150,6 +150,22 @@ public sealed class CloudBackup : IDisposable
         }
     }
 
+    public async Task ForgetOwnAsync(CancellationToken cancellationToken = default)
+    {
+        await _gate.WaitAsync(cancellationToken);
+        try
+        {
+            if (_store.IsSupported)
+            {
+                _store.Remove(OwnKey);
+            }
+        }
+        finally
+        {
+            _gate.Release();
+        }
+    }
+
     public async Task TurnOnAsync(CancellationToken cancellationToken = default)
     {
         _settings.Settings.KeepsBackup = true;

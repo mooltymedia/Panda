@@ -293,12 +293,12 @@ public sealed class CloudBackupTests : IDisposable
         _keyring.Keys.Add(id, key);
         app.Main.OpenSettingsCommand.Execute(null);
         await TestApp.WaitForAsync(() => app.Backup.HasOffer);
-        Assert.True(app.Backup.CanAskReplace);
+        Assert.False(app.Backup.IsReplaceAsked);
 
         app.Backup.AskReplaceCommand.Execute(null);
-        Assert.False(app.Backup.CanAskReplace);
+        Assert.True(app.Backup.IsReplaceAsked);
         app.Backup.CancelReplaceCommand.Execute(null);
-        Assert.True(app.Backup.CanAskReplace);
+        Assert.False(app.Backup.IsReplaceAsked);
         Assert.Equal(["Léa bis", "Tom bis"], await app.Household.Database.QueryStringsAsync("SELECT name FROM members ORDER BY position, id;"));
 
         app.Backup.AskReplaceCommand.Execute(null);
@@ -663,24 +663,22 @@ public sealed class CloudBackupTests : IDisposable
             createBackup: (household, sync, store) => Create(household, sync, store, place, "nouveau"));
         await app.Main.InitializeAsync(CancellationToken);
         await app.Backup.RefreshStatusAsync();
-        Assert.True(app.Backup.CanAskErase);
+        Assert.True(app.Backup.IsOn);
         Assert.Equal(erase, app.Backup.EraseText);
         Assert.Contains("réinstallation", app.Backup.EraseWarning, StringComparison.Ordinal);
 
         app.Backup.AskEraseCommand.Execute(null);
         Assert.True(app.Backup.IsEraseAsked);
-        Assert.False(app.Backup.CanAskErase);
         app.Backup.CancelEraseCommand.Execute(null);
         Assert.Single(Directory.GetFiles(_directory));
 
         await app.Backup.EraseCommand.ExecuteAsync(null);
         Assert.Empty(Directory.GetFiles(_directory));
         Assert.False(app.Backup.IsOn);
-        Assert.False(app.Backup.CanAskErase);
         Assert.Equal(Strings.Backup_Off, app.Backup.Status);
 
         await app.Backup.TurnOnCommand.ExecuteAsync(null);
-        Assert.True(app.Backup.CanAskErase);
+        Assert.True(app.Backup.IsOn);
         Assert.Single(Directory.GetFiles(_directory));
         Assert.StartsWith("Dernière copie", app.Backup.Status, StringComparison.Ordinal);
     }

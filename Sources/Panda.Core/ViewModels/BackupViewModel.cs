@@ -17,11 +17,9 @@ public partial class BackupViewModel(TimeProvider timeProvider, CloudBackup? bac
 
     [ObservableProperty]
     [NotifyCanExecuteChangedFor(nameof(RestoreCommand))]
-    [NotifyPropertyChangedFor(nameof(CanAskReplace))]
     public partial bool HasOffer { get; set; }
 
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(CanAskReplace))]
     public partial bool IsReplaceAsked { get; set; }
 
     [ObservableProperty]
@@ -43,11 +41,9 @@ public partial class BackupViewModel(TimeProvider timeProvider, CloudBackup? bac
     public partial string Status { get; set; } = string.Empty;
 
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(CanAskErase))]
     public partial bool IsOn { get; set; } = true;
 
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(CanAskErase))]
     public partial bool IsEraseAsked { get; set; }
 
     [ObservableProperty]
@@ -58,10 +54,6 @@ public partial class BackupViewModel(TimeProvider timeProvider, CloudBackup? bac
 
     [ObservableProperty]
     public partial string EraseWarning { get; set; } = string.Empty;
-
-    public bool CanAskErase => IsOn && !IsEraseAsked;
-
-    public bool CanAskReplace => HasOffer && !IsReplaceAsked;
 
     private bool CanRestore => HasOffer;
 

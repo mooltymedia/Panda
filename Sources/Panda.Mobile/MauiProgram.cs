@@ -115,6 +115,7 @@ public static class MauiProgram
         services.AddSingleton<SharingViewModel>();
         services.AddSingleton<BackupViewModel>();
         services.AddSingleton<HouseholdSession>();
+        services.AddSingleton<HouseholdReset>();
         services.AddSingleton<DemoHousehold>();
         services.AddSingleton<AppPreferences>();
         services.AddSingleton<HomeViewModel>();

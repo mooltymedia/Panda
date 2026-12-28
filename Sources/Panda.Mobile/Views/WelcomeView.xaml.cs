@@ -6,4 +6,6 @@ public partial class WelcomeView : ContentView
     {
         InitializeComponent();
     }
+
+    public async void ScrollToTop() => await Scroll.ScrollToAsync(0, 0, false);
 }

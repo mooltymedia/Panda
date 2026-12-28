@@ -32,8 +32,14 @@ internal sealed class TestApp : IDisposable
         Week = new WeekViewModel(Session, household.Chores, household.Ticks, household.Stats, household.Clock);
         Ranking = new RankingViewModel(Session, household.Chores, household.Stats, household.Clock);
         Sharing = new SharingViewModel(Sync, Session, household.Clock);
-        Settings = new HouseholdViewModel(Session, household.Members, household.Chores, Sharing);
-        Backup = new BackupViewModel(household.Clock, createBackup?.Invoke(Sync, Store));
+        var copies = createBackup?.Invoke(Sync, Store);
+        Backup = new BackupViewModel(household.Clock, copies);
+        Settings = new HouseholdViewModel(Session, household.Members, household.Chores, Sharing, new HouseholdReset(
+            household.Database.ConnectionFactory,
+            new CatalogSynchronizer(household.Database.ConnectionFactory, ChoreCatalog.Embedded, household.Clock),
+            new DatabaseBackup(household.Database.ConnectionFactory, household.Database.BackupsDirectory, household.Clock),
+            Store,
+            copies));
         Welcome = new WelcomeViewModel(Session, household.Members, household.Chores, Sharing, Backup);
         Launcher = new RecordingLauncher();
         About = new AboutViewModel(

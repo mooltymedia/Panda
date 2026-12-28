@@ -46,17 +46,6 @@
                             IsVisible="{Binding Sharing.IsLinked}" />
                     <Button Style="{StaticResource SoftButton}" Text="{x:Static text:Strings.Sharing_Leave}" TextColor="{StaticResource Danger}"
                             Command="{Binding Sharing.AskLeaveCommand}" IsVisible="{Binding Sharing.IsLinked}" />
-                    <VerticalStackLayout Spacing="10" IsVisible="{Binding Sharing.IsLeaveAsked}">
-                        <Label Text="{x:Static text:Strings.Sharing_Leave_Confirm}" Style="{StaticResource MutedText}" FontSize="14" />
-                        <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
-                            <Button Style="{StaticResource SoftButton}" Text="{x:Static text:Strings.Common_Cancel}" Command="{Binding Sharing.CancelLeaveCommand}" />
-                            <Button Grid.Column="1" Style="{StaticResource DangerButton}" Text="{x:Static text:Strings.Sharing_Leave_Yes}" Command="{Binding Sharing.LeaveCommand}" />
-                        </Grid>
-                        <Label Text="{x:Static text:Strings.Sharing_Erase_Hint}" Style="{StaticResource MutedText}" FontSize="14" Margin="0,8,0,0" />
-                        <Button Style="{StaticResource SoftButton}" Text="{x:Static text:Strings.Sharing_Erase}" TextColor="{StaticResource Danger}" Command="{Binding Sharing.EraseCommand}" />
-                        <Label Text="{Binding Sharing.LeaveError}" TextColor="{StaticResource Danger}" FontSize="13"
-                               IsVisible="{Binding Sharing.LeaveError, Converter={StaticResource Exists}}" />
-                    </VerticalStackLayout>
                 </VerticalStackLayout>
             </Border>
 
@@ -156,6 +145,17 @@
                         </HorizontalStackLayout>
                     </Grid>
                     <Button Style="{StaticResource PrimaryButton}" Text="{x:Static text:Strings.Household_NewChore_Add}" Command="{Binding AddChoreCommand}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Border Style="{StaticResource CardBox}">
+                <VerticalStackLayout Spacing="12">
+                    <Label Text="{x:Static text:Strings.Reset_Title}" Style="{StaticResource SectionTitle}" />
+                    <Label Text="{x:Static text:Strings.Reset_Linked}" Style="{StaticResource MutedText}" FontSize="14" IsVisible="{Binding Sharing.IsLinked}" />
+                    <Label Text="{x:Static text:Strings.Reset_Intro}" Style="{StaticResource MutedText}" FontSize="14"
+                           IsVisible="{Binding Sharing.IsLinked, Converter={StaticResource Exists}, ConverterParameter=invert}" />
+                    <Button Style="{StaticResource SoftButton}" Text="{x:Static text:Strings.Reset_Open}" Command="{Binding AskResetCommand}"
+                            IsVisible="{Binding Sharing.IsLinked, Converter={StaticResource Exists}, ConverterParameter=invert}" />
                 </VerticalStackLayout>
             </Border>
         </VerticalStackLayout>

@@ -363,6 +363,45 @@
   <data name="Ranking_Weekly_Title" xml:space="preserve">
     <value>Points par semaine</value>
   </data>
+  <data name="Reset_Error" xml:space="preserve">
+    <value>Panda n'a pas pu terminer. Réessaie.</value>
+  </data>
+  <data name="Reset_Household" xml:space="preserve">
+    <value>Nouveau foyer</value>
+  </data>
+  <data name="Reset_Household_Hint" xml:space="preserve">
+    <value>Croix, prénoms et tâches personnalisées sont effacés. Panda revient à l'écran de bienvenue.</value>
+  </data>
+  <data name="Reset_Intro" xml:space="preserve">
+    <value>Pour recommencer la partie à deux, ou changer de foyer.</value>
+  </data>
+  <data name="Reset_Keep" xml:space="preserve">
+    <value>Garder mes points</value>
+  </data>
+  <data name="Reset_Left_Text" xml:space="preserve">
+    <value>Le partage est arrêté. Cet appareil garde tout, sauf si tu préfères repartir de zéro.</value>
+  </data>
+  <data name="Reset_Left_Title" xml:space="preserve">
+    <value>Et tes points ?</value>
+  </data>
+  <data name="Reset_Linked" xml:space="preserve">
+    <value>Quitte d'abord le partage pour repartir de zéro sur cet appareil.</value>
+  </data>
+  <data name="Reset_Open" xml:space="preserve">
+    <value>Choisir quoi effacer</value>
+  </data>
+  <data name="Reset_Points" xml:space="preserve">
+    <value>Remettre les points à zéro</value>
+  </data>
+  <data name="Reset_Points_Hint" xml:space="preserve">
+    <value>Toutes les croix des deux sont effacées. Les prénoms et les tâches restent.</value>
+  </data>
+  <data name="Reset_Question" xml:space="preserve">
+    <value>Que veux-tu effacer sur cet appareil ?</value>
+  </data>
+  <data name="Reset_Title" xml:space="preserve">
+    <value>Repartir de zéro</value>
+  </data>
   <data name="Settings_Animations" xml:space="preserve">
     <value>Animations</value>
   </data>
@@ -491,6 +530,12 @@
   </data>
   <data name="Week_Remove_Tip" xml:space="preserve">
     <value>Supprimer cette croix</value>
+  </data>
+  <data name="Week_Remove_Title" xml:space="preserve">
+    <value>Supprimer cette croix ?</value>
+  </data>
+  <data name="Week_Remove_Yes" xml:space="preserve">
+    <value>Supprimer</value>
   </data>
   <data name="Week_Title_Current" xml:space="preserve">
     <value>Cette semaine</value>
