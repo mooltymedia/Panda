@@ -1,5 +1,7 @@
 # Microsoft Store, prêt à copier
 
+Fiche publique : https://apps.microsoft.com/detail/9P7NVN0SLQST
+
 1. Réserver le nom dans le Partner Center (compte MooltyMedia), puis noter l'identité donnée dans "Identité du produit" (`Package/Identity/Name`).
 2. Fabriquer le paquet. Le nom affiché doit être exactement le nom réservé :
 

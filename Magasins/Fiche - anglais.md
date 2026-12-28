@@ -61,6 +61,15 @@ Tant que les versions iPhone et Android ne sont pas publiées, la phrase "Your t
 
 Mots-clés (7 au plus) : chores, couple, household, cleaning, home, points, housework
 
+## Nouveautés de la version 1.2.0, Microsoft Store (depuis la 1.0.0)
+
+- An invitation now survives a dropped connection, and the same code can usually be tried again.
+- Panda keeps a backup copy of your household in your Documents, and offers to restore it after a reinstall.
+- Panda now asks before removing a tick, and in a shared household you can only remove your own.
+- New "Start over" in Household: reset the points only, or begin a new household.
+- In a shared household, everyone stays on their own profile, chosen before the first invitation.
+- Your own profile now comes first in Household, and the pandas have a brand new scarf.
+
 ## Nouveautés de la version 1.1.0
 
 Panda keeps a copy of your household and offers to bring it back after reinstalling: encrypted in your iCloud on iPhone, in your Documents with the Microsoft Store version.

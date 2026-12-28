@@ -10,7 +10,7 @@
 
 Tu as fait la vaisselle, passé l'aspirateur ou sorti les poubelles ? Coche, gagne des points,<br>et chaque semaine a son gagnant.
 
-**[Télécharger](https://github.com/mooltymedia/Panda/releases/latest)** · **[Site](https://panda.mooltymedia.com/)** · [Confidentialité](https://panda.mooltymedia.com/confidentialite) · [Développer Panda](Documentation/D%C3%A9veloppement.md)
+**[Microsoft Store](https://apps.microsoft.com/detail/9P7NVN0SLQST)** · **[Télécharger](https://github.com/mooltymedia/Panda/releases/latest)** · **[Site](https://panda.mooltymedia.com/)** · [Confidentialité](https://panda.mooltymedia.com/confidentialite) · [Développer Panda](Documentation/D%C3%A9veloppement.md)
 
 <br>
 
@@ -65,10 +65,12 @@ Le même foyer, dans ta poche. Les versions Android et iPhone arrivent bientôt.
 
 ## Commencer
 
-1. Télécharge la [dernière version](https://github.com/mooltymedia/Panda/releases/latest) : c'est gratuit.
+1. Installe Panda depuis le [Microsoft Store](https://apps.microsoft.com/detail/9P7NVN0SLQST) : c'est gratuit, sans avertissement de Windows, et les mises à jour se font toutes seules.
 2. Donne un nom à vos deux pandas, et coche ta première tâche !
 
-Il faut Windows 10 ou 11, en 64 bits. Trois fichiers au choix :
+Il faut Windows 10 ou 11, en 64 bits.
+
+Tu préfères te passer du Store ? La [dernière version](https://github.com/mooltymedia/Panda/releases/latest) existe aussi en trois fichiers :
 
 | Fichier | Pour qui |
 |---|---|

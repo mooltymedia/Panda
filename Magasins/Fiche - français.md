@@ -61,6 +61,15 @@ Tant que les versions iPhone et Android ne sont pas publiées, la phrase "Vos cr
 
 Mots-clés (7 au plus) : ménage, couple, tâches, maison, foyer, points, corvées
 
+## Nouveautés de la version 1.2.0, Microsoft Store (depuis la 1.0.0)
+
+- Une invitation résiste maintenant à une coupure de connexion, et on peut en général réessayer avec le même code.
+- Panda garde une copie de ton foyer dans tes Documents et propose de la reprendre après une réinstallation.
+- Panda demande confirmation avant de retirer une croix, et dans un foyer partagé on ne peut retirer que les siennes.
+- Nouveau "Repartir de zéro" dans Foyer : remettre seulement les points à zéro, ou commencer un nouveau foyer.
+- Dans un foyer partagé, chacun reste sur son profil, choisi avant la première invitation.
+- Ton profil passe en premier dans Foyer, et les pandas ont une toute nouvelle écharpe.
+
 ## Nouveautés de la version 1.1.0
 
 Sur l'App Store, c'est la première version : Apple ne demande pas ce texte.

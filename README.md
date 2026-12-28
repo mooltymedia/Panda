@@ -10,7 +10,7 @@
 
 Done the dishes, vacuumed or taken out the trash? Tick it off, earn points,<br>and every week has its winner.
 
-**[Download](https://github.com/mooltymedia/Panda/releases/latest)** · **[Website](https://panda.mooltymedia.com/en/)** · [Privacy](https://panda.mooltymedia.com/en/privacy) · [Developing Panda (in French)](Documentation/D%C3%A9veloppement.md)
+**[Microsoft Store](https://apps.microsoft.com/detail/9P7NVN0SLQST)** · **[Download](https://github.com/mooltymedia/Panda/releases/latest)** · **[Website](https://panda.mooltymedia.com/en/)** · [Privacy](https://panda.mooltymedia.com/en/privacy) · [Developing Panda (in French)](Documentation/D%C3%A9veloppement.md)
 
 <br>
 
@@ -65,10 +65,12 @@ The same household, in your pocket. The Android and iPhone versions are coming s
 
 ## Get started
 
-1. Download the [latest version](https://github.com/mooltymedia/Panda/releases/latest): it's free.
+1. Install Panda from the [Microsoft Store](https://apps.microsoft.com/detail/9P7NVN0SLQST): it's free, with no Windows warning, and it updates itself.
 2. Give your two pandas a name, and tick off your first chore!
 
-You need Windows 10 or 11, 64-bit. Choose from three files:
+You need Windows 10 or 11, 64-bit.
+
+Rather skip the Store? The [latest version](https://github.com/mooltymedia/Panda/releases/latest) also comes as three files:
 
 | File | Who it's for |
 |---|---|
