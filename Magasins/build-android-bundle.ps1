@@ -15,7 +15,8 @@ $localProps = Join-Path $root 'Local.props'
 if (-not (Test-Path $localProps) -or -not ([xml](Get-Content $localProps -Raw -Encoding UTF8)).SelectSingleNode('//PandaSyncServer').InnerText) { throw "L'adresse du serveur (PandaSyncServer) manque dans Local.props." }
 
 $version = ([xml](Get-Content "$root\Directory.Build.props" -Raw)).SelectSingleNode('//Version').InnerText
-$code = ([xml](Get-Content $project -Raw)).SelectSingleNode('//ApplicationVersion').InnerText
+$code = dotnet msbuild $project -p:TargetFramework=net11.0-android -getProperty:ApplicationVersion
+if ($LASTEXITCODE -ne 0 -or $code -notmatch '^[1-9]\d*$') { throw "Le numéro Android est illisible : $code" }
 $output = (New-Item -ItemType Directory -Force $OutputDirectory).FullName
 $target = Join-Path $output "Panda-$version-android-$code.aab"
 if (Test-Path $target) { throw "Le fichier existe déjà : $target" }

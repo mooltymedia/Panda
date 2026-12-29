@@ -52,7 +52,7 @@ Pour les trois : collectées, non partagées avec un tiers, chiffrées pendant l
 .\Magasins\build-android-bundle.ps1 -KeyStore ..\..\Clés\Android\panda-upload.jks -OutputDirectory D:\Releases
 ```
 
-À chaque nouvel envoi, augmenter `ApplicationVersion` dans `Panda.Mobile.csproj`. Ce numéro termine le nom du fichier : `Panda-1.1.0-android-2.aab`.
+À chaque nouvel envoi, augmenter `<Version>` dans `Directory.Build.props` : le numéro interne d'Android se calcule tout seul et termine le nom du fichier, par exemple `Panda-1.3.0-android-10300.aab`.
 
 Un compte personnel récent doit d'abord faire un test fermé : 12 testeurs inscrits pendant 14 jours d'affilée.
 
