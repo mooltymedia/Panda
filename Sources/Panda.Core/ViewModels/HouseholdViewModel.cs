@@ -65,6 +65,9 @@ public partial class HouseholdViewModel : ObservableObject
     public partial bool IsMemberLocked { get; set; }
 
     [ObservableProperty]
+    public partial string MemberHint { get; set; } = string.Empty;
+
+    [ObservableProperty]
     public partial bool IsResetAsked { get; set; }
 
     [ObservableProperty]
@@ -249,6 +252,7 @@ public partial class HouseholdViewModel : ObservableObject
     private void ShowActiveMember()
     {
         IsMemberLocked = _session.IsMemberLocked;
+        MemberHint = !IsMemberLocked ? string.Empty : _session.IsShared ? Strings.Household_Me_Locked : Strings.Household_Me_Alone;
         foreach (var draft in Members)
         {
             draft.IsActive = draft.Id == _session.ActiveMemberId;

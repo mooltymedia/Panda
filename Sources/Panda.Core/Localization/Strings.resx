@@ -177,9 +177,6 @@
   <data name="Home_NoCategory" xml:space="preserve">
     <value>Toutes les catégories sont masquées. Va dans Foyer pour en afficher.</value>
   </data>
-  <data name="Home_Player_Tip" xml:space="preserve">
-    <value>Cliquer pour cocher à la place de ce profil</value>
-  </data>
   <data name="Home_Points_Unit" xml:space="preserve">
     <value>pts</value>
   </data>
@@ -224,6 +221,9 @@
   </data>
   <data name="Household_Me" xml:space="preserve">
     <value>C'est moi</value>
+  </data>
+  <data name="Household_Me_Alone" xml:space="preserve">
+    <value>Sur cet appareil, tu coches pour toi. Invite ton ou ta partenaire pour cocher à deux, chacun sur le sien.</value>
   </data>
   <data name="Household_Me_Locked" xml:space="preserve">
     <value>Foyer partagé : chacun reste sur son profil. Pour en changer, quitte le partage puis rejoins-le.</value>

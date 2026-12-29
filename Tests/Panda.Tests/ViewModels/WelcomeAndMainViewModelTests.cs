@@ -156,6 +156,7 @@ public sealed class WelcomeAndMainViewModelTests
     public async Task Preferences_SaveEachChange()
     {
         using var app = await TestApp.CreateAsync();
+        var savesBefore = app.Store.SaveCount;
 
         app.Preferences.ToggleThemeCommand.Execute(null);
         app.Preferences.Sounds = false;
@@ -164,7 +165,7 @@ public sealed class WelcomeAndMainViewModelTests
         Assert.Equal(AppThemes.Dark, app.Store.Settings.Theme);
         Assert.False(app.Store.Settings.Sounds);
         Assert.False(app.Store.Settings.Animations);
-        Assert.Equal(3, app.Store.SaveCount);
+        Assert.Equal(3, app.Store.SaveCount - savesBefore);
     }
 
     [Fact]

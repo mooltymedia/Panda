@@ -64,9 +64,6 @@ public partial class HomeViewModel : ObservableObject, IDisposable
     public partial CategoryTileViewModel? SelectedCategory { get; set; }
 
     [ObservableProperty]
-    public partial bool CanSwitchPlayer { get; set; } = true;
-
-    [ObservableProperty]
     public partial string Dates { get; set; } = string.Empty;
 
     [ObservableProperty]
@@ -115,7 +112,6 @@ public partial class HomeViewModel : ObservableObject, IDisposable
         var players = _session.Players;
         Left = players.Count > 0 ? new PlayerViewModel(players[0]) : null;
         Right = players.Count > 1 ? new PlayerViewModel(players[1]) : null;
-        CanSwitchPlayer = !_session.IsShared;
 
         var categories = await _chores.GetCategoriesAsync(_session.Language, cancellationToken: cancellationToken);
         Categories.Clear();
@@ -182,18 +178,6 @@ public partial class HomeViewModel : ObservableObject, IDisposable
 
         SelectedCategory = category;
         _selectedCategoryId = category?.Id ?? _selectedCategoryId;
-    }
-
-    [RelayCommand]
-    private void SelectPlayer(PlayerViewModel? player)
-    {
-        if (player is null || _session.IsShared)
-        {
-            return;
-        }
-
-        _session.SetActive(player.MemberId);
-        ApplyActivePlayer();
     }
 
     [RelayCommand]

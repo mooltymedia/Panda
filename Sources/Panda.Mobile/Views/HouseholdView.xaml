@@ -21,7 +21,7 @@
                             </DataTemplate>
                         </BindableLayout.ItemTemplate>
                     </VerticalStackLayout>
-                    <Label Text="{x:Static text:Strings.Household_Me_Locked}" Style="{StaticResource MutedText}" IsVisible="{Binding IsMemberLocked}" />
+                    <Label Text="{Binding MemberHint}" Style="{StaticResource MutedText}" IsVisible="{Binding MemberHint, Converter={StaticResource Exists}}" />
                     <Label Text="{Binding MemberError}" TextColor="{StaticResource Danger}" FontSize="13"
                            IsVisible="{Binding MemberError, Converter={StaticResource Exists}}" />
                 </VerticalStackLayout>

@@ -15,9 +15,9 @@ public sealed class HouseholdSession(IMemberRepository members, IPandaSettingsSt
 
     public bool IsShared => sync.IsLinked;
 
-    public bool IsMemberLocked => IsShared && !store.Settings.IsMemberUnconfirmed;
+    public bool IsMemberLocked => !store.Settings.IsMemberUnconfirmed;
 
-    public IReadOnlyList<Member> Players => IsShared ? [.. Members.OrderByDescending(member => member.Id == ActiveMemberId)] : Members;
+    public IReadOnlyList<Member> Players => [.. Members.OrderByDescending(member => member.Id == ActiveMemberId)];
 
     public async Task ReloadAsync(CancellationToken cancellationToken = default)
     {
@@ -25,6 +25,7 @@ public sealed class HouseholdSession(IMemberRepository members, IPandaSettingsSt
 
         var saved = store.Settings.ActiveMemberId;
         ActiveMemberId = Members.Any(member => member.Id == saved) ? saved : Members.Count > 0 ? Members[0].Id : null;
+        Settle();
     }
 
     public void ExpectChoice()
@@ -42,7 +43,25 @@ public sealed class HouseholdSession(IMemberRepository members, IPandaSettingsSt
 
         ActiveMemberId = memberId;
         store.Settings.ActiveMemberId = memberId;
+        store.Settings.IsMemberSettled = true;
         store.Settings.IsMemberUnconfirmed = false;
+        store.Save();
+    }
+
+    private void Settle()
+    {
+        if (Members.Count == 0 || store.Settings.IsMemberSettled || store.Settings.IsMemberUnconfirmed)
+        {
+            return;
+        }
+
+        if (!IsShared)
+        {
+            ActiveMemberId = Members[0].Id;
+        }
+
+        store.Settings.ActiveMemberId = ActiveMemberId ?? string.Empty;
+        store.Settings.IsMemberSettled = true;
         store.Save();
     }
 }

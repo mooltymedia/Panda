@@ -177,9 +177,6 @@
   <data name="Home_NoCategory" xml:space="preserve">
     <value>Alle Kategorien sind ausgeblendet. Unter Haushalt kannst du welche einblenden.</value>
   </data>
-  <data name="Home_Player_Tip" xml:space="preserve">
-    <value>Klicken, um für dieses Profil abzuhaken</value>
-  </data>
   <data name="Home_Points_Unit" xml:space="preserve">
     <value>Pkt.</value>
   </data>
@@ -224,6 +221,9 @@
   </data>
   <data name="Household_Me" xml:space="preserve">
     <value>Das bin ich</value>
+  </data>
+  <data name="Household_Me_Alone" xml:space="preserve">
+    <value>Auf diesem Gerät hakst du für dich ab. Lade deinen Partner oder deine Partnerin ein, damit ihr beide abhaken könnt, jeder auf dem eigenen Gerät.</value>
   </data>
   <data name="Household_Me_Locked" xml:space="preserve">
     <value>Geteilter Haushalt: Jeder bleibt bei seinem Profil. Zum Wechseln beende das Teilen und tritt wieder bei.</value>

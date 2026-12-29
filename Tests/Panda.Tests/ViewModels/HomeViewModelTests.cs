@@ -92,22 +92,22 @@ public sealed class HomeViewModelTests
     }
 
     [Fact]
-    public async Task SelectPlayerCommand_ChangesWhoTicksAndRemembersIt()
+    public async Task WithoutSharing_TheFirstProfileTicksAndStaysOnTheLeft()
     {
         using var app = await TestApp.CreateAsync();
         await app.Home.RefreshAsync(TestContext.Current.CancellationToken);
         var chore = app.Home.SelectedCategory!.Chores[0];
 
-        app.Home.SelectPlayerCommand.Execute(app.Home.Right);
         await app.Home.TickCommand.ExecuteAsync(chore);
 
-        Assert.True(app.Home.Right!.IsActive);
-        Assert.False(app.Home.Left!.IsActive);
-        Assert.Equal(chore.Points, app.Home.Right.Points);
-        Assert.Equal(0, app.Home.Left.Points);
-        Assert.Equal(app.Tom.Id, app.Store.Settings.ActiveMemberId);
-        Assert.Contains("Tom", app.Home.Hint, StringComparison.Ordinal);
-        Assert.Contains("Tom", app.Home.TouchHint, StringComparison.Ordinal);
+        Assert.Equal("Léa", app.Home.Left?.Name);
+        Assert.True(app.Home.Left!.IsActive);
+        Assert.False(app.Home.Right!.IsActive);
+        Assert.Equal(chore.Points, app.Home.Left.Points);
+        Assert.Equal(0, app.Home.Right.Points);
+        Assert.Equal(app.Lea.Id, app.Store.Settings.ActiveMemberId);
+        Assert.Contains("Léa", app.Home.Hint, StringComparison.Ordinal);
+        Assert.Contains("Léa", app.Home.TouchHint, StringComparison.Ordinal);
     }
 
     [Fact]
@@ -118,8 +118,7 @@ public sealed class HomeViewModelTests
         var cancellationToken = TestContext.Current.CancellationToken;
         app.Session.SetActive(app.Tom.Id);
         await app.Home.RefreshAsync(cancellationToken);
-        Assert.Equal("Léa", app.Home.Left?.Name);
-        Assert.True(app.Home.CanSwitchPlayer);
+        Assert.Equal("Tom", app.Home.Left?.Name);
 
         using var invitation = await app.Sync.InviteAsync(cancellationToken);
         await app.Home.RefreshAsync(cancellationToken);
@@ -127,9 +126,7 @@ public sealed class HomeViewModelTests
         Assert.Equal("Tom", app.Home.Left?.Name);
         Assert.Equal("Léa", app.Home.Right?.Name);
         Assert.True(app.Home.Left!.IsActive);
-        Assert.False(app.Home.CanSwitchPlayer);
 
-        app.Home.SelectPlayerCommand.Execute(app.Home.Right);
         await app.Home.TickCommand.ExecuteAsync(app.Home.SelectedCategory!.Chores[0]);
 
         Assert.Equal(app.Tom.Id, app.Session.ActiveMemberId);

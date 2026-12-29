@@ -144,7 +144,7 @@ public partial class SharingViewModel : ObservableObject, IDisposable
             return;
         }
 
-        if (!_sync.IsLinked && _session.Members.Count > 1)
+        if (!_sync.IsLinked && !_session.IsMemberLocked && _session.Members.Count > 1)
         {
             _isInvitingAfterChoice = true;
             AskWho();

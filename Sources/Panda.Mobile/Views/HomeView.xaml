@@ -19,9 +19,6 @@
                         <c:BubbleLayer Kind="Hero" Fill="{DynamicResource HeroBubble}" />
                         <Grid Padding="10,8" ColumnDefinitions="Auto,*,Auto" ColumnSpacing="10">
                             <Grid x:Name="LeftSide" ColumnDefinitions="Auto,Auto" ColumnSpacing="9">
-                                <Grid.GestureRecognizers>
-                                    <TapGestureRecognizer Tapped="OnLeftTapped" />
-                                </Grid.GestureRecognizers>
                                 <c:PandaAvatar x:Name="LeftAvatar" WidthRequest="46" HeightRequest="46" VerticalOptions="Center"
                                                Main="{Binding Left.Main}" Light="{Binding Left.Light}" Dark="{Binding Left.Dark}"
                                                Mood="{Binding Left.Mood}" IsActive="{Binding Left.IsActive}" ShowCrown="{Binding Left.IsLeader}" />
@@ -48,9 +45,6 @@
                             </VerticalStackLayout>
 
                             <Grid x:Name="RightSide" Grid.Column="2" ColumnDefinitions="Auto,Auto" ColumnSpacing="9">
-                                <Grid.GestureRecognizers>
-                                    <TapGestureRecognizer Tapped="OnRightTapped" />
-                                </Grid.GestureRecognizers>
                                 <VerticalStackLayout VerticalOptions="Center" Spacing="-3" MaximumWidthRequest="86">
                                     <Grid HorizontalOptions="End">
                                         <Label Text="{Binding Right.Name}" TextColor="{DynamicResource HeroText}" FontSize="12" FontAttributes="Bold" LineBreakMode="TailTruncation"

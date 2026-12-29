@@ -215,6 +215,7 @@ public sealed class CloudBackup : IDisposable
             await _migrator.MigrateAsync(cancellationToken);
             await _catalog.SynchronizeAsync(cancellationToken);
             _settings.Settings.ActiveMemberId = info.ActiveMemberId;
+            _settings.Settings.IsMemberSettled = true;
             _settings.Save();
             await _sync.ReopenAsNewDeviceAsync(cancellationToken);
 

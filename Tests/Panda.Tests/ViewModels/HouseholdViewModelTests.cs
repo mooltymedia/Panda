@@ -144,15 +144,17 @@ public sealed class HouseholdViewModelTests
     }
 
     [Fact]
-    public async Task ActivateCommand_ChoosesTheProfileThatTicksOnThisDevice()
+    public async Task WithoutSharing_NobodyCanChangeProfile()
     {
         using var app = await TestApp.CreateAsync();
         await app.Settings.RefreshAsync(TestContext.Current.CancellationToken);
 
         app.Settings.Members[1].ActivateCommand.Execute(null);
 
-        Assert.Equal(app.Tom.Id, app.Session.ActiveMemberId);
-        Assert.Equal(app.Tom.Id, app.Store.Settings.ActiveMemberId);
-        Assert.Equal([false, true], app.Settings.Members.Select(member => member.IsActive));
+        Assert.True(app.Settings.IsMemberLocked);
+        Assert.Equal(Strings.Household_Me_Alone, app.Settings.MemberHint);
+        Assert.Equal(app.Lea.Id, app.Session.ActiveMemberId);
+        Assert.Equal([true, false], app.Settings.Members.Select(member => member.IsActive));
+        Assert.Equal([true, false], app.Settings.Members.Select(member => member.CanActivate));
     }
 }

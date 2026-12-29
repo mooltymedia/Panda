@@ -2,7 +2,7 @@
 
 Le numéro de version est le même partout : Windows, Microsoft Store, Android et iPhone.
 
-## 1.3.0 - en préparation
+## 1.3.1 - en préparation
 
 Première version commune à Windows, au Microsoft Store, à Android et à l'iPhone.
 
@@ -18,8 +18,7 @@ Première version commune à Windows, au Microsoft Store, à Android et à l'iPh
 
 - Un foyer partagé entre plusieurs appareils, PC ou téléphone, avec un code à scanner ou à taper. Les données sont chiffrées avant de partir.
 - L'invitation résiste à une coupure de connexion.
-- Chacun reste sur son profil et ne supprime que ses propres croix.
-- Son profil est toujours en premier.
+- Chaque appareil a son profil, toujours affiché en premier : on coche pour soi, jamais à la place de l'autre. Dans un foyer partagé, on ne supprime que ses propres croix.
 
 ### Windows
 

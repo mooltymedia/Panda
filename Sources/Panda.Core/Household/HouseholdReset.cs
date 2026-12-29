@@ -38,6 +38,7 @@ public sealed class HouseholdReset(
         await UpdateCopyAsync(copy => copy.ForgetOwnAsync(cancellationToken));
         await catalog.SynchronizeAsync(cancellationToken);
         settings.Settings.ActiveMemberId = string.Empty;
+        settings.Settings.IsMemberSettled = false;
         settings.Settings.CelebratedWeek = string.Empty;
         settings.Save();
     }

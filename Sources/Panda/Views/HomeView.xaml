@@ -97,13 +97,12 @@
                     </Grid.ColumnDefinitions>
 
                     <StackPanel Orientation="Horizontal" Visibility="{Binding Left, Converter={StaticResource Visible}}">
-                        <Button Style="{StaticResource LiftButton}" Command="{Binding SelectPlayerCommand}" CommandParameter="{Binding Left}" AutomationProperties.Name="{Binding Left.Name}"
-                                ToolTip="{x:Static text:Strings.Home_Player_Tip}" IsHitTestVisible="{Binding CanSwitchPlayer}" Focusable="{Binding CanSwitchPlayer}" Padding="8">
+                        <Border Padding="8">
                             <controls:PandaAvatar x:Name="LeftAvatar" Width="140" Height="140"
                                                   Main="{Binding Left.Main}" Light="{Binding Left.Light}" Dark="{Binding Left.Dark}"
                                                   Mood="{Binding Left.Mood}" IsActive="{Binding Left.IsActive}" ShowCrown="{Binding Left.IsLeader}"
                                                   IsAnimated="{Binding IsAnimated, ElementName=Root}" />
-                        </Button>
+                        </Border>
                         <StackPanel Margin="18,0,0,0" VerticalAlignment="Center">
                             <StackPanel Orientation="Horizontal">
                                 <TextBlock Text="{Binding Left.Name}" FontSize="20" FontWeight="Bold" />
@@ -147,13 +146,12 @@
                             </StackPanel>
                             <TextBlock Text="{Binding Right.TodayText}" FontSize="13" Opacity="0.8" HorizontalAlignment="Right" />
                         </StackPanel>
-                        <Button Style="{StaticResource LiftButton}" Command="{Binding SelectPlayerCommand}" CommandParameter="{Binding Right}" AutomationProperties.Name="{Binding Right.Name}"
-                                ToolTip="{x:Static text:Strings.Home_Player_Tip}" IsHitTestVisible="{Binding CanSwitchPlayer}" Focusable="{Binding CanSwitchPlayer}" Padding="8">
+                        <Border Padding="8">
                             <controls:PandaAvatar x:Name="RightAvatar" Width="140" Height="140"
                                                   Main="{Binding Right.Main}" Light="{Binding Right.Light}" Dark="{Binding Right.Dark}"
                                                   Mood="{Binding Right.Mood}" IsActive="{Binding Right.IsActive}" ShowCrown="{Binding Right.IsLeader}"
                                                   IsAnimated="{Binding IsAnimated, ElementName=Root}" />
-                        </Button>
+                        </Border>
                     </StackPanel>
                 </Grid>
             </Grid>

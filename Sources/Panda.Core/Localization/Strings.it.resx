@@ -177,9 +177,6 @@
   <data name="Home_NoCategory" xml:space="preserve">
     <value>Tutte le categorie sono nascoste. Vai in Famiglia per mostrarne qualcuna.</value>
   </data>
-  <data name="Home_Player_Tip" xml:space="preserve">
-    <value>Clicca per spuntare come questo profilo</value>
-  </data>
   <data name="Home_Points_Unit" xml:space="preserve">
     <value>pt</value>
   </data>
@@ -224,6 +221,9 @@
   </data>
   <data name="Household_Me" xml:space="preserve">
     <value>Sono io</value>
+  </data>
+  <data name="Household_Me_Alone" xml:space="preserve">
+    <value>Su questo dispositivo spunti solo per te. Invita il tuo o la tua partner per spuntare in due, ognuno sul proprio.</value>
   </data>
   <data name="Household_Me_Locked" xml:space="preserve">
     <value>Famiglia condivisa: ognuno resta sul proprio profilo. Per cambiarlo, interrompi la condivisione e unisciti di nuovo.</value>

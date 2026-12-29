@@ -177,9 +177,6 @@
   <data name="Home_NoCategory" xml:space="preserve">
     <value>Todas las categorías están ocultas. Ve a Hogar para mostrar alguna.</value>
   </data>
-  <data name="Home_Player_Tip" xml:space="preserve">
-    <value>Haz clic para marcar como este perfil</value>
-  </data>
   <data name="Home_Points_Unit" xml:space="preserve">
     <value>pts</value>
   </data>
@@ -224,6 +221,9 @@
   </data>
   <data name="Household_Me" xml:space="preserve">
     <value>Soy yo</value>
+  </data>
+  <data name="Household_Me_Alone" xml:space="preserve">
+    <value>En este dispositivo marcas solo lo tuyo. Invita a tu pareja para marcar los dos, cada uno en el suyo.</value>
   </data>
   <data name="Household_Me_Locked" xml:space="preserve">
     <value>Hogar compartido: cada uno sigue con su perfil. Para cambiarlo, deja de compartir y vuelve a unirte.</value>

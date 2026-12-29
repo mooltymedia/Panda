@@ -174,10 +174,6 @@ public partial class HomeView : ContentView
         FitTiles();
     }
 
-    private void OnLeftTapped(object? sender, TappedEventArgs e) => _viewModel?.SelectPlayerCommand.Execute(_viewModel.Left);
-
-    private void OnRightTapped(object? sender, TappedEventArgs e) => _viewModel?.SelectPlayerCommand.Execute(_viewModel.Right);
-
     private async void OnCategoryTapped(object? sender, TappedEventArgs e)
     {
         if (_viewModel is null || sender is not View { BindingContext: CategoryTileViewModel category } tile)

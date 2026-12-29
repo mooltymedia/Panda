@@ -53,37 +53,27 @@ public sealed class SharingViewModelTests
     }
 
     [Fact]
-    public async Task Invite_AsksWhoFirst_ThenKeepsThatPerson()
+    public async Task Invite_NeverAsksWho_AndKeepsMyProfileEvenAfterLeaving()
     {
         await using var server = await LocalServer.StartAsync();
         using var app = await TestApp.CreateAsync(server: server.CreateClient());
         await app.Settings.RefreshAsync(TestContext.Current.CancellationToken);
-        app.Session.SetActive(app.Tom.Id);
 
-        await app.Sharing.InviteCommand.ExecuteAsync(null);
-        Assert.True(app.Sharing.IsWhoVisible);
-        app.Main.ClosePanelCommand.Execute(null);
-        Assert.False(app.Sharing.IsWhoVisible);
-        Assert.False(app.Sharing.IsLinked);
-        Assert.Equal(app.Tom.Id, app.Session.ActiveMemberId);
-
-        await app.Sharing.InviteCommand.ExecuteAsync(null);
-        var inviting = app.Sharing.ChooseCommand.ExecuteAsync(app.Sharing.Profiles.Single(profile => profile.MemberId == app.Lea.Id));
+        var inviting = app.Sharing.InviteCommand.ExecuteAsync(null);
         await TestApp.WaitForAsync(() => app.Sharing.InviteCode.Length > 0);
         Assert.False(app.Sharing.IsWhoVisible);
         Assert.True(app.Settings.IsMemberLocked);
-        Assert.Equal([true, false], app.Settings.Members.Select(member => member.IsActive));
+        Assert.Equal(Strings.Household_Me_Locked, app.Settings.MemberHint);
         Assert.Equal([true, false], app.Settings.Members.Select(member => member.CanActivate));
-
-        app.Settings.Members[1].ActivateCommand.Execute(null);
-        Assert.Equal(app.Lea.Id, app.Session.ActiveMemberId);
 
         app.Sharing.CloseCommand.Execute(null);
         await inviting.WaitAsync(TimeSpan.FromSeconds(10), TestContext.Current.CancellationToken);
         await app.Sharing.LeaveCommand.ExecuteAsync(null);
-        Assert.False(app.Settings.IsMemberLocked);
+
         app.Settings.Members[1].ActivateCommand.Execute(null);
-        Assert.Equal(app.Tom.Id, app.Session.ActiveMemberId);
+        Assert.True(app.Settings.IsMemberLocked);
+        Assert.Equal(Strings.Household_Me_Alone, app.Settings.MemberHint);
+        Assert.Equal(app.Lea.Id, app.Session.ActiveMemberId);
     }
 
     [Fact]
@@ -109,6 +99,11 @@ public sealed class SharingViewModelTests
         Assert.Equal(["Tom", "Léa"], guest.Settings.Members.Select(member => member.Name));
         guest.Settings.Members[1].ActivateCommand.Execute(null);
         Assert.Equal(host.Tom.Id, guest.Session.ActiveMemberId);
+
+        await guest.Sharing.LeaveCommand.ExecuteAsync(null);
+        await guest.Session.ReloadAsync(TestContext.Current.CancellationToken);
+        Assert.Equal(host.Tom.Id, guest.Session.ActiveMemberId);
+        Assert.Equal("Tom", guest.Session.Players[0].Name);
     }
 
     [Fact]
