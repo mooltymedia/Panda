@@ -35,8 +35,9 @@ public partial class App : Application
 
     private static readonly TimeSpan StopTimeout = TimeSpan.FromSeconds(5);
 
-    private static readonly Mutex RunningMutex = new(false, "MooltyMedia.Panda");
+    private static readonly TimeSpan InstanceTimeout = TimeSpan.FromSeconds(12);
 
+    private InstanceLock? _instanceLock;
     private IHost? _host;
     private PandaPaths? _paths;
     private ResourceDictionary? _palette;
@@ -52,7 +53,6 @@ public partial class App : Application
         ArgumentNullException.ThrowIfNull(e);
 
         base.OnStartup(e);
-        GC.KeepAlive(RunningMutex);
         DispatcherUnhandledException += OnUnhandledException;
 
         try
@@ -63,7 +63,10 @@ public partial class App : Application
                 return;
             }
 
-            await StartAsync(e.Args);
+            if (await AcquireInstanceAsync(e.Args))
+            {
+                await StartAsync(e.Args);
+            }
         }
         catch (Exception exception)
         {
@@ -84,7 +87,7 @@ public partial class App : Application
             }
 
             _host.Dispose();
-            RunningMutex.Dispose();
+            _instanceLock?.Dispose();
             restarter.StartNextIfRequested();
         }
 
@@ -93,6 +96,70 @@ public partial class App : Application
 
     private static bool IsMissingFile(Exception exception) =>
         exception is FileNotFoundException or DirectoryNotFoundException or TypeLoadException or DllNotFoundException;
+
+    private static void UseSavedLanguage(string[] arguments)
+    {
+        PandaSettings? settings = null;
+        try
+        {
+            var configuration = new ConfigurationBuilder()
+                .AddJsonFile(Path.Combine(HomeDirectory, PandaSettingsFile.FileName), optional: true, reloadOnChange: false)
+                .AddEnvironmentVariables()
+                .AddCommandLine(arguments);
+            settings = configuration.Build().GetSection(PandaSettings.SectionName).Get<PandaSettings>() ?? new PandaSettings();
+            var dataDirectory = PandaPaths.FromSettings(settings, HomeDirectory).DataDirectory;
+            settings = configuration
+                .AddJsonFile(Path.Combine(dataDirectory, PandaSettingsFile.FileName), optional: true, reloadOnChange: false)
+                .Build().GetSection(PandaSettings.SectionName).Get<PandaSettings>() ?? settings;
+        }
+        catch (Exception exception) when (exception is IOException or InvalidDataException or UnauthorizedAccessException)
+        {
+        }
+
+        TextFormat.Use(AppLanguages.Resolve(settings?.Language, hasExistingData: false, CultureInfo.CurrentUICulture));
+    }
+
+    private async Task<bool> AcquireInstanceAsync(string[] arguments)
+    {
+        var options = new ConfigurationBuilder().AddEnvironmentVariables().AddCommandLine(arguments).Build();
+        if (!string.IsNullOrWhiteSpace(options[$"{PandaSettings.SectionName}:{nameof(PandaSettings.CaptureDirectory)}"]))
+        {
+            return true;
+        }
+
+        ForegroundWindow.AllowOtherProcesses();
+        var result = await Task.Run(() => InstanceLock.AcquireOrShowExisting(AppInfo.InstanceName, InstanceTimeout));
+        if (result.Lock is null)
+        {
+            if (!result.ExistingWasShown)
+            {
+                UseSavedLanguage(arguments);
+                MessageBox.Show(Strings.Startup_AlreadyOpen, AppInfo.Name, MessageBoxButton.OK, MessageBoxImage.Information);
+            }
+
+            Shutdown();
+            return false;
+        }
+
+        _instanceLock = result.Lock;
+        _instanceLock.OnShowRequested(confirm => Dispatcher.BeginInvoke(() => ShowExisting(confirm)));
+        return true;
+    }
+
+    private void ShowExisting(Action confirm)
+    {
+        if (_window is { IsLoaded: false })
+        {
+            return;
+        }
+
+        if (_window is not null)
+        {
+            ForegroundWindow.Show(_window);
+        }
+
+        confirm();
+    }
 
     private async Task InstallUpdateAsync(UpdateCommand command)
     {

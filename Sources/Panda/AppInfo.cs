@@ -11,6 +11,8 @@ public static class AppInfo
 
     private const string SyncServerKey = "PandaSyncServer";
 
+    private const string InstanceNameKey = "PandaInstanceName";
+
     public static string Copyright { get; } =
         typeof(AppInfo).Assembly.GetCustomAttribute<AssemblyCopyrightAttribute>()?.Copyright ?? $"© {Author}";
 
@@ -20,9 +22,13 @@ public static class AppInfo
 
     public static bool HasOwnUpdates { get; } = StorePackage.DataDirectory is null;
 
-    public static string SyncServer { get; } =
+    public static string SyncServer { get; } = ReadMetadata(SyncServerKey) ?? string.Empty;
+
+    public static string InstanceName { get; } = ReadMetadata(InstanceNameKey) ?? "MooltyMedia.Panda";
+
+    private static string? ReadMetadata(string key) =>
         typeof(AppInfo).Assembly.GetCustomAttributes<AssemblyMetadataAttribute>()
-            .FirstOrDefault(metadata => metadata.Key == SyncServerKey)?.Value ?? string.Empty;
+            .FirstOrDefault(metadata => metadata.Key == key)?.Value;
 
     private static string ReadVersion()
     {

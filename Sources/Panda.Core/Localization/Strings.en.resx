@@ -465,6 +465,9 @@
   <data name="Settings_Updates" xml:space="preserve">
     <value>Check for updates</value>
   </data>
+  <data name="Startup_AlreadyOpen" xml:space="preserve">
+    <value>Panda is already open, but its window could not be shown. Close it, then start it again.</value>
+  </data>
   <data name="Startup_Failed_Format" xml:space="preserve">
     <value>Panda could not start: {0}</value>
   </data>

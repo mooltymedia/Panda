@@ -9,6 +9,8 @@
     <ApplicationTitle>Panda</ApplicationTitle>
     <ApplicationIcon>Assets\panda.ico</ApplicationIcon>
     <NoWarn>$(NoWarn);WPF0001</NoWarn>
+    <PandaInstanceName Condition="'$(PandaInstanceName)' == '' And '$(Configuration)' == 'Debug'">MooltyMedia.Panda.Dev</PandaInstanceName>
+    <PandaInstanceName Condition="'$(PandaInstanceName)' == ''">MooltyMedia.Panda</PandaInstanceName>
   </PropertyGroup>
 
   <ItemGroup>
@@ -18,6 +20,7 @@
 
   <ItemGroup>
     <AssemblyMetadata Include="PandaSyncServer" Value="$(PandaSyncServer)" />
+    <AssemblyMetadata Include="PandaInstanceName" Value="$(PandaInstanceName)" />
   </ItemGroup>
 
   <ItemGroup>

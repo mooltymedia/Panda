@@ -465,6 +465,9 @@
   <data name="Settings_Updates" xml:space="preserve">
     <value>Procurar atualizações</value>
   </data>
+  <data name="Startup_AlreadyOpen" xml:space="preserve">
+    <value>O Panda já está aberto, mas não foi possível mostrar a janela. Feche-o e abra-o de novo.</value>
+  </data>
   <data name="Startup_Failed_Format" xml:space="preserve">
     <value>O Panda não conseguiu iniciar: {0}</value>
   </data>
