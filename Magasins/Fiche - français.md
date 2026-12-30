@@ -42,7 +42,7 @@ Points par semaine, cumul, qui fait quoi par catégorie : de quoi rééquilibrer
 Change les points, masque ce qui ne vous concerne pas, ajoute vos propres tâches et choisis la couleur de ton panda.
 
 CHACUN SON APPAREIL, UN SEUL FOYER
-Invite ton ou ta partenaire avec un QR code ou un code de 8 caractères. Vos croix se retrouvent des deux côtés, même entre un iPhone, un Android et un PC. Sans connexion, Panda continue de marcher et se met à jour au retour du réseau. Un seul appareil pour deux ? Ça marche aussi.
+Invite ton ou ta partenaire avec un QR code ou un code de 8 caractères. Vos croix se retrouvent des deux côtés, même entre un iPhone, un Android et un PC. Sans connexion, Panda continue de marcher et se met à jour au retour du réseau. Chaque appareil garde son profil : chacun coche pour soi.
 
 VOS DONNÉES RESTENT À VOUS
 Pas de compte, pas de publicité, pas d'achat. Le partage est chiffré de bout en bout : le serveur ne peut lire ni vos prénoms ni vos tâches, et vous pouvez tout y effacer depuis l'application.

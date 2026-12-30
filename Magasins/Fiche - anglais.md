@@ -42,7 +42,7 @@ MAKE IT YOURS
 Change the points, hide what doesn't concern you, add your own chores and choose your panda's color.
 
 TWO DEVICES, ONE HOUSEHOLD
-Invite your partner with a QR code or an 8-character code. Your ticks show up on both sides, even between an iPhone, an Android phone and a PC. Without a connection, Panda keeps working and catches up when you're back online. Sharing a single device? That works too.
+Invite your partner with a QR code or an 8-character code. Your ticks show up on both sides, even between an iPhone, an Android phone and a PC. Without a connection, Panda keeps working and catches up when you're back online. Each device keeps its own profile, so you each tick for yourself.
 
 YOUR DATA STAYS YOURS
 No account, no ads, no purchases. Sharing is end-to-end encrypted: the server can't read your names or your chores, and you can erase everything on it from the app.

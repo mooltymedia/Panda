@@ -10,7 +10,7 @@
 
 Tu as fait la vaisselle, passé l'aspirateur ou sorti les poubelles ? Coche, gagne des points,<br>et chaque semaine a son gagnant.
 
-**[Microsoft Store](https://apps.microsoft.com/detail/9P7NVN0SLQST)** · **[Télécharger](https://github.com/mooltymedia/Panda/releases/latest)** · **[Site](https://panda.mooltymedia.com/)** · [Confidentialité](https://panda.mooltymedia.com/confidentialite) · [Développer Panda](Documentation/D%C3%A9veloppement.md)
+**[Microsoft Store](https://apps.microsoft.com/detail/9P7NVN0SLQST)** · **[App Store](https://apps.apple.com/app/id6852779142)** · **[Télécharger](https://github.com/mooltymedia/Panda/releases/latest)** · **[Site](https://panda.mooltymedia.com/)** · [Confidentialité](https://panda.mooltymedia.com/confidentialite) · [Développer Panda](Documentation/D%C3%A9veloppement.md)
 
 <br>
 
@@ -43,7 +43,7 @@ Points par semaine, cumul, qui fait quoi par catégorie : de quoi rééquilibrer
 
 ## Deux appareils, un seul foyer
 
-Invite ton ou ta partenaire avec un QR code ou un code de 8 caractères. Vos croix se retrouvent des deux côtés, et Panda continue de marcher sans connexion. Le partage est chiffré de bout en bout : le serveur ne peut lire ni vos prénoms ni vos tâches, et vous pouvez tout y effacer depuis l'application. Un seul appareil pour deux ? Ça marche aussi.
+Invite ton ou ta partenaire avec un QR code ou un code de 8 caractères. Vos croix se retrouvent des deux côtés, et Panda continue de marcher sans connexion. Le partage est chiffré de bout en bout : le serveur ne peut lire ni vos prénoms ni vos tâches, et vous pouvez tout y effacer depuis l'application. Chaque appareil garde son profil : chacun coche pour soi.
 
 <div align="center">
 <picture>
@@ -54,7 +54,7 @@ Invite ton ou ta partenaire avec un QR code ou un code de 8 caractères. Vos cro
 
 ## Sur téléphone aussi
 
-Le même foyer, dans ta poche. Les versions Android et iPhone arrivent bientôt.
+Le même foyer, dans ta poche. Panda est sur l'[App Store](https://apps.apple.com/app/id6852779142) pour iPhone, et la version Android arrive bientôt.
 
 <div align="center">
 <img src="Magasins/Images/android-fr-1-home.png" width="195" alt="L'accueil sur Android">
@@ -80,7 +80,9 @@ Tu préfères te passer du Store ? La [dernière version](https://github.com/moo
 
 Ces fichiers ne sont pas signés : au lancement du setup ou de Panda, Windows peut afficher "Windows a protégé votre ordinateur". Clique sur "Informations complémentaires", puis sur "Exécuter quand même".
 
-Panda te prévient quand une nouvelle version sort. Les versions Android et iPhone arrivent bientôt.
+Panda te prévient quand une nouvelle version sort.
+
+Sur iPhone, installe Panda depuis l'[App Store](https://apps.apple.com/app/id6852779142). La version Android arrive bientôt.
 
 ## En savoir plus
 

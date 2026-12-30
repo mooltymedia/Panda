@@ -10,7 +10,7 @@
 
 Done the dishes, vacuumed or taken out the trash? Tick it off, earn points,<br>and every week has its winner.
 
-**[Microsoft Store](https://apps.microsoft.com/detail/9P7NVN0SLQST)** · **[Download](https://github.com/mooltymedia/Panda/releases/latest)** · **[Website](https://panda.mooltymedia.com/en/)** · [Privacy](https://panda.mooltymedia.com/en/privacy) · [Developing Panda (in French)](Documentation/D%C3%A9veloppement.md)
+**[Microsoft Store](https://apps.microsoft.com/detail/9P7NVN0SLQST)** · **[App Store](https://apps.apple.com/app/id6852779142)** · **[Download](https://github.com/mooltymedia/Panda/releases/latest)** · **[Website](https://panda.mooltymedia.com/en/)** · [Privacy](https://panda.mooltymedia.com/en/privacy) · [Developing Panda (in French)](Documentation/D%C3%A9veloppement.md)
 
 <br>
 
@@ -43,7 +43,7 @@ Points per week, running total, who does what by category: all you need to even 
 
 ## Two devices, one household
 
-Invite your partner with a QR code or an 8-character code. Your ticks show up on both sides, and Panda keeps working without a connection. Sharing is end-to-end encrypted: the server can't read your names or your chores, and you can erase everything on it from the app. Sharing a single device? That works too.
+Invite your partner with a QR code or an 8-character code. Your ticks show up on both sides, and Panda keeps working without a connection. Sharing is end-to-end encrypted: the server can't read your names or your chores, and you can erase everything on it from the app. Each device keeps its own profile, so you each tick for yourself.
 
 <div align="center">
 <picture>
@@ -54,7 +54,7 @@ Invite your partner with a QR code or an 8-character code. Your ticks show up on
 
 ## On your phone too
 
-The same household, in your pocket. The Android and iPhone versions are coming soon.
+The same household, in your pocket. Panda is on the [App Store](https://apps.apple.com/app/id6852779142) for iPhone, and the Android version is coming soon.
 
 <div align="center">
 <img src="Magasins/Images/android-en-1-home.png" width="195" alt="Home on Android">
@@ -80,7 +80,9 @@ Rather skip the Store? The [latest version](https://github.com/mooltymedia/Panda
 
 These files are not signed: when you run the setup or Panda, Windows may say "Windows protected your PC". Click "More info", then "Run anyway".
 
-Panda tells you when a new version is out. The Android and iPhone versions are coming soon.
+Panda tells you when a new version is out.
+
+On iPhone, install Panda from the [App Store](https://apps.apple.com/app/id6852779142). The Android version is coming soon.
 
 ## Learn more
 
