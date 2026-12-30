@@ -61,6 +61,19 @@ Tant que les versions iPhone et Android ne sont pas publiées, la phrase "Your t
 
 Mots-clés (7 au plus) : chores, couple, household, cleaning, home, points, housework
 
+## Nouveautés de la version 1.3.2, Google Play (depuis la 1.1.0, 500 caractères)
+
+- Each device keeps its own profile, always shown first, so you each tick for yourself.
+- Panda asks before removing a tick, and in a shared household you can only remove your own.
+- New "Start over" in Household: reset the points only, or begin a new household.
+- The keyboard now closes by itself after the welcome screen and the invitation.
+- The pandas have a brand new scarf.
+
+## Nouveautés de la version 1.3.2, Microsoft Store (depuis la 1.2.0)
+
+- Each device keeps its own profile, always shown first, even without a shared household: you each tick for yourself.
+- One Panda window at a time: opening it again brings back the one already open.
+
 ## Nouveautés de la version 1.2.0, Microsoft Store (depuis la 1.0.0)
 
 - An invitation now survives a dropped connection, and the same code can usually be tried again.
