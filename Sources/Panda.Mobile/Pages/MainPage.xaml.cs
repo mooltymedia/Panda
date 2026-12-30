@@ -36,6 +36,7 @@ public partial class MainPage : ContentPage
 
         main.PropertyChanged += OnMainChanged;
         main.Home.PropertyChanged += OnHomeChanged;
+        main.Sharing.PropertyChanged += OnSharingChanged;
         main.Household.WasReset += OnHouseholdReset;
         Track(AppScreen.Home, HomeScreen);
         Track(AppScreen.Week, WeekScreen);
@@ -49,6 +50,7 @@ public partial class MainPage : ContentPage
     {
         _main.PropertyChanged -= OnMainChanged;
         _main.Home.PropertyChanged -= OnHomeChanged;
+        _main.Sharing.PropertyChanged -= OnSharingChanged;
         _main.Household.WasReset -= OnHouseholdReset;
         HomeScreen.Detach();
 
@@ -120,11 +122,27 @@ public partial class MainPage : ContentPage
     {
         if (e.PropertyName == nameof(MainViewModel.Screen))
         {
+            SoftKeyboard.Hide();
             ShowScreen();
         }
-        else if (e.PropertyName == nameof(MainViewModel.IsWelcomeVisible) && _main.IsWelcomeVisible)
+        else if (e.PropertyName == nameof(MainViewModel.IsWelcomeVisible))
         {
-            WelcomeScreen.ScrollToTop();
+            if (_main.IsWelcomeVisible)
+            {
+                WelcomeScreen.ScrollToTop();
+            }
+            else
+            {
+                SoftKeyboard.Hide();
+            }
+        }
+    }
+
+    private void OnSharingChanged(object? sender, PropertyChangedEventArgs e)
+    {
+        if (e.PropertyName == nameof(SharingViewModel.IsJoinVisible) && !_main.Sharing.IsJoinVisible)
+        {
+            SoftKeyboard.Hide();
         }
     }
 

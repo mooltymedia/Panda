@@ -6,7 +6,7 @@ Panda se compose d'une application Windows, d'une application mobile (Android et
 
 | Écran | Ce qu'on y fait |
 |---|---|
-| Accueil | Le duel de la semaine, les catégories et les tâches : un clic sur une tâche = une croix. Sur un appareil commun, un clic sur un panda change de personne ; quand le foyer est partagé, chacun est à gauche sur son appareil et ne coche que pour lui |
+| Accueil | Le duel de la semaine, les catégories et les tâches : un clic sur une tâche = une croix. Chaque appareil garde son profil, affiché à gauche, et ne coche que pour lui |
 | Semaine | Les croix jour par jour, filtrées par profil, avec la possibilité d'en supprimer une |
 | Classement | Les points par semaine, le cumul et qui fait quoi par catégorie |
 | Foyer | Les profils, le partage du foyer avec un autre appareil, et les catégories et tâches à masquer, noter ou ajouter |

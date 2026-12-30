@@ -2,6 +2,12 @@
 
 Le numéro de version est le même partout : Windows, Microsoft Store, Android et iPhone.
 
+## 1.3.2 - en préparation
+
+### Android
+
+- Le clavier se referme tout seul après l'écran de bienvenue, quand on rejoint un foyer et quand on change d'écran.
+
 ## 1.3.1 - en préparation
 
 Première version commune à Windows, au Microsoft Store, à Android et à l'iPhone.
