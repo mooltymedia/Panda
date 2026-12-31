@@ -47,6 +47,51 @@ appId: com.mooltymedia.panda
 - extendedWaitUntil:
     visible: "J'ai un code d'invitation"
     timeout: 15000
+- tapOn:
+    text: "Tom"
+    index: 0
+- waitForAnimationToEnd:
+    timeout: 3000
+- takeScreenshot: 16-household-name
+- assertVisible: "[Ee]space|[Ss]pace|Terminé|[Dd]one"
+- tapOn: "Semaine"
+- waitForAnimationToEnd:
+    timeout: 3000
+- takeScreenshot: 17-week
+- assertNotVisible: "[Ee]space|[Ss]pace|Terminé|[Dd]one"
+- tapOn: "Foyer"
+- scrollUntilVisible:
+    element: "Maison"
+    direction: DOWN
+    timeout: 40000
+- waitForAnimationToEnd:
+    timeout: 3000
+- tapOn: "Maison"
+- scrollUntilVisible:
+    element: "Nouvelle tâche"
+    direction: DOWN
+    timeout: 40000
+- waitForAnimationToEnd:
+    timeout: 3000
+- tapOn: "Nouvelle tâche"
+- inputText: "Vitres"
+- waitForAnimationToEnd:
+    timeout: 3000
+- takeScreenshot: 18-new-chore
+- assertVisible: "[Ee]space|[Ss]pace|Terminé|[Dd]one"
+- tapOn: "Semaine"
+- waitForAnimationToEnd:
+    timeout: 3000
+- tapOn: "Foyer"
+- scrollUntilVisible:
+    element: "J'ai un code d'invitation"
+    direction: UP
+    timeout: 40000
+- waitForAnimationToEnd:
+    timeout: 3000
+- extendedWaitUntil:
+    visible: "J'ai un code d'invitation"
+    timeout: 15000
 - tapOn: "J'ai un code d'invitation"
 - extendedWaitUntil:
     visible: "Scanner le QR code"

@@ -12,7 +12,7 @@
             <c:PandaAvatar WidthRequest="68" HeightRequest="68" Margin="-6,-8,-4,0"
                            Main="{Binding Color.Main}" Light="{Binding Color.Light}" Dark="{Binding Color.Dark}" />
             <Border Grid.Column="1" Style="{StaticResource Field}" VerticalOptions="Center">
-                <Entry Text="{Binding Name}" MaxLength="{Binding MaxNameLength}" ReturnType="Done" Keyboard="Text"
+                <Entry x:Name="NameBox" Text="{Binding Name}" MaxLength="{Binding MaxNameLength}" ReturnType="Done" Keyboard="Text"
                        Completed="OnNameCommitted" Unfocused="OnNameUnfocused" />
             </Border>
             <Grid x:Name="MeChip" WidthRequest="78" Margin="-10,-8,-8,-6" IsVisible="False">

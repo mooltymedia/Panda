@@ -125,8 +125,8 @@
                     </VerticalStackLayout>
                     <BoxView HeightRequest="1" Color="{DynamicResource Line}" />
                     <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
-                        <Border Style="{StaticResource Field}">
-                            <Entry Placeholder="{x:Static text:Strings.Household_NewChore_Placeholder}" Text="{Binding NewChoreName}"
+                        <Border x:Name="NewChoreField" Style="{StaticResource Field}">
+                            <Entry x:Name="NewChoreBox" Placeholder="{x:Static text:Strings.Household_NewChore_Placeholder}" Text="{Binding NewChoreName}"
                                    MaxLength="{Binding MaxChoreNameLength}" ReturnType="Done" Keyboard="Text" />
                         </Border>
                         <HorizontalStackLayout Grid.Column="1" Spacing="4" VerticalOptions="Center">

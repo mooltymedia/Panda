@@ -1,4 +1,5 @@
 using Panda.Core.ViewModels;
+using Panda.Mobile.Services;
 
 namespace Panda.Mobile.Views;
 
@@ -13,6 +14,7 @@ public partial class ProfileEditor : ContentView
     public ProfileEditor()
     {
         InitializeComponent();
+        FieldReveal.Follow(NameBox, this);
     }
 
     public string Label

@@ -1,4 +1,5 @@
 using Panda.Core.ViewModels;
+using Panda.Mobile.Services;
 
 namespace Panda.Mobile.Views;
 
@@ -7,6 +8,7 @@ public partial class HouseholdView : ContentView
     public HouseholdView()
     {
         InitializeComponent();
+        FieldReveal.Follow(NewChoreBox, NewChoreField);
     }
 
     private void OnCategoryTapped(object? sender, TappedEventArgs e)

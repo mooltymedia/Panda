@@ -2,6 +2,12 @@
 
 Le numéro de version est le même partout : Windows, Microsoft Store, Android et iPhone.
 
+## 1.3.3 - en préparation
+
+### iPhone
+
+- Le champ où l'on écrit reste visible au-dessus du clavier, par exemple pour le second prénom au premier lancement.
+
 ## 1.3.2 - en préparation
 
 ### Android et iPhone
